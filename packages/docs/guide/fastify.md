@@ -315,7 +315,7 @@ The Bull Board dashboard mounts through `@bull-board/fastify` at `QUEUE_UI` (def
 
 ## Static files and SPA fallback
 
-`@fastify/static` serves `src/storage/app/public` under `/storage/` and the built UI from `public/`. The UI mount uses `wildcard: false`, so only real build files get a route; unknown `/api/*` paths fall through to the JSON 404 handler, while other `GET` paths fall back to `public/index.html` for client-side routing.
+`@fastify/static` serves `src/storage/app/public` under `/storage/` and the built UI from `public/`. The UI mount uses `wildcard: false, redirect: false`, so only real build files get a route (and mounting a root `index.html` cannot trigger an empty-path redirect crash); unknown `/api/*` paths fall through to the JSON 404 handler, while other `GET` paths fall back to `public/index.html` for client-side routing. The SPA registration uses `decorateReply: true` so the not-found handler can call `reply.sendFile("index.html")`; the storage mount keeps `decorateReply: false`, so only one registration decorates the reply.
 
 ## Coexistence with Hono and Express
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.4.8] — 2026-11-30
+
+### Fixed
+- **Template (Fastify): `reply.sendFile` missing for the SPA fallback** - `registerStatic` in `src/framework/http/static.ts` (template and `packages/create-nexwire/fastify` scaffolder) now sets `decorateReply: true` on the built-UI `@fastify/static` registration. The 4.4.7 fix set `decorateReply: false` on both registrations to avoid duplicate `reply.sendFile` decoration, but that also removed the decorator the not-found handler needs: a client-side route then called `reply.sendFile("index.html")` and failed with `reply.sendFile is not a function`. The storage mount under `/storage/` keeps `decorateReply: false`, so only one registration decorates the reply; `wildcard: false, redirect: false` still prevents the empty-path redirect crash and keeps `/api/*` JSON 404s. Fastify-only: Express uses `express.static` and Hono uses `serveStatic`. Both template and scaffolder copies are byte-identical (`static.ts` SHA-256 `6AA20777A3BC67587C2D6FF831218A6C27ACCF1143E605AD0EC176EA86AFFFAC`); Express and Hono static files are unchanged. `guide/fastify.md` documents the decoration split.
+
 ## [4.4.7] - 2026-11-29
 
 ### Fixed
