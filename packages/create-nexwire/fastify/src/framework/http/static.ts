@@ -35,7 +35,7 @@ export function registerStatic(app: FastifyInstance) {
   }
 
   if (hasUiBuild()) {
-    app.register(fastifyStatic, { root: publicDir, wildcard: false, redirect: true });
+    app.register(fastifyStatic, { root: publicDir, wildcard: false, redirect: false, decorateReply: false });
   }
 }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.4.7] - 2026-11-29
+
+### Fixed
+- **Template (Fastify): SPA static registration crash with `@fastify/static`** - `registerStatic` in `src/framework/http/static.ts` (template and `packages/create-nexwire/fastify` scaffolder) now registers the SPA public dir with `redirect: false, decorateReply: false` (was `redirect: true`). With `wildcard: false, redirect: true` and a root `index.html`, `@fastify/static` v10 generates a no-trailing-slash redirect for `/` as an empty path, causing `AssertionError: The path could not be empty` in find-my-way and crashing the API on boot. `decorateReply: false` is also set for safe multiple `@fastify/static` registrations. SPA fallback still serves `index.html`. Fastify-only: Express uses `express.static` and Hono uses `serveStatic`; they are not affected by this `@fastify/static` behavior.
+
 ## [4.4.6] - 2026-11-21
 
 ### Fixed
