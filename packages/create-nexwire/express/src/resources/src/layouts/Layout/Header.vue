@@ -3,7 +3,7 @@
 <template>
   <header :class="{ scrolled: isScrolled }">
     <nav class="navbar bg-transparent p-0">
-      <div class="container-fluid p-0 row-gap-2 column-gap-1">
+      <div class="container-fluid p-0 row-gap-2 column-gap-2">
         <button id="off-canvas" type="button" class="nav-btn order-0" title="Toggle Button" @click="props.onToggleSidebar">
           <i class="bi bi-layout-text-sidebar-reverse"></i>
         </button>

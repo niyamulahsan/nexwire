@@ -21,7 +21,7 @@ export const openApiConfig = {
     docsPath: "/api-docs", // URL path to the interactive docs UI
     layout: "classic" as const, // UI layout: "classic" or "modern"
     /** UI theme: "default", "moon", "purple", "solarized", "bluePlanet", "fastify", "kepler", "mars", "nebula", "none" */
-    theme: "moon" as const,
+    theme: "fastify" as const,
     pageTitle: `${appConfig.name} API`, // HTML page title for the /api-docs page
     /** Favicon file (project-relative) served at /favicon.ico for the /api-docs page */
     favicon: "src/resources/src/assets/images/favicon/favicon.ico",
