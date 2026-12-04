@@ -8,7 +8,7 @@
           <span class="text-capitalize" v-html="inputLabel"></span>
           <span class="position-absolute text-danger rounded-circle bg-danger must" :class="{ 'd-none': !props.must }"></span>
         </div>
-        <div :class="hoodClass" style="font-size: 12px; margin-top: 0.15rem" v-html="hoodHtml"></div>
+        <div :class="hoodClass" style="font-size: 12px; margin-top: 0.15rem;" v-html="hoodHtml"></div>
       </label>
       <div class="input-group">
         <div class="position-relative" :style="props.half ? 'width: 50%;' : 'width: 35%;'">

@@ -8,7 +8,26 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("../fonts/public-sans/public-sans-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
 }
 
 @font-face {
@@ -17,7 +36,24 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("../fonts/public-sans/public-sans-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA,
+    U+02BD-02C5,
+    U+02C7-02CC,
+    U+02CE-02D7,
+    U+02DD-02FF,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+1D00-1DBF,
+    U+1E00-1E9F,
+    U+1EF2-1EFF,
+    U+2020,
+    U+20A0-20AB,
+    U+20AD-20C0,
+    U+2113,
+    U+2C60-2C7F,
+    U+A720-A7FF;
 }
 
 /*
@@ -42,7 +78,8 @@ body {
 }
 
 $themes: (
-  light: (bg: #f5f5f9,
+  light: (
+    bg: #f5f5f9,
     bg-white: #ffffff,
     text-color: #495057,
     gray-700: $gray-700,
@@ -58,7 +95,7 @@ $themes: (
     success: $success,
     info: $info,
     dark-color: $dark,
-    input-bg: #FFFFFF,
+    input-bg: #ffffff,
     skeleton: #efefef,
     skeleton-hi: #f8f8f8,
     border-custom: #cdcdcd,
@@ -67,11 +104,15 @@ $themes: (
     sidebar-link-bg: rgba(59, 142, 237, 0.16),
     backdrop: rgba(0, 0, 0, 0.5),
     shadow-custom: rgba(34, 48, 62, 0.08),
-    accordion-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"),
-    accordion-icon-active: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e")),
-  dark: (bg: #121212,
-    bg-white: #1B1B1F,
-    text-color: #E5E5E5,
+    accordion-icon:
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"),
+    accordion-icon-active:
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e"),
+  ),
+  dark: (
+    bg: #121212,
+    bg-white: #1b1b1f,
+    text-color: #e5e5e5,
     // surface
     gray-700: #e5e5e5,
     // body text
@@ -99,8 +140,11 @@ $themes: (
     sidebar-link-bg: rgba(59, 142, 237, 0.22),
     backdrop: rgba(0, 0, 0, 0.6),
     shadow-custom: rgba(34, 48, 62, 0.08),
-    accordion-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"),
-    accordion-icon-active: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e"))
+    accordion-icon:
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"),
+    accordion-icon-active:
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e"),
+  ),
 );
 
 $sidebar-width: 16.25rem;
@@ -164,7 +208,7 @@ $sidebar-width: 16.25rem;
 
   // Ensure modal close icon visible in each theme
   .btn-close {
-    @if $theme-name ==dark {
+    @if $theme-name == dark {
       filter: invert(1) grayscale(100%) brightness(200%) !important;
     }
 
@@ -181,10 +225,10 @@ $sidebar-width: 16.25rem;
 
   // Outline-dark becomes warning color; datatable pagination follows the same variants
   @each $btn-variant in (primary, secondary, success, danger, warning, info, dark) {
-    $pagination-color: if(sass($btn-variant ==dark): dark-color; else: $btn-variant);
+    $pagination-color: if(sass($btn-variant == dark): dark-color; else: $btn-variant);
 
     .btn-outline-#{$btn-variant} {
-      @if $btn-variant ==dark {
+      @if $btn-variant == dark {
         color: map.get($theme, dark-color) !important;
         border-color: map.get($theme, dark-color) !important;
 
@@ -200,9 +244,8 @@ $sidebar-width: 16.25rem;
     }
 
     // Datatable pagination per variant (dark theme only; light theme stays default)
-    @if $theme-name ==dark {
+    @if $theme-name == dark {
       & .datatable-pagination.pagination-#{$btn-variant} {
-
         & input,
         & input:hover {
           border: 1px solid map.get($theme, $pagination-color) !important;
@@ -243,7 +286,7 @@ $sidebar-width: 16.25rem;
   }
 
   // Skeleton / placeholder shimmer (dark theme only; light keeps component defaults)
-  @if $theme-name ==dark {
+  @if $theme-name == dark {
     & .skeleton {
       & .bg-custom {
         animation: skeleton-shimmer 3s infinite;
@@ -314,7 +357,7 @@ $sidebar-width: 16.25rem;
     // line-height: 1.375;
     background: map.get($theme, input-bg);
 
-    @if $theme-name ==dark {
+    @if $theme-name == dark {
       color-scheme: dark;
     }
 
@@ -358,11 +401,9 @@ $sidebar-width: 16.25rem;
     &:read-only,
     &[readonly],
     &:disabled {
-      @if $theme-name ==light {
+      @if $theme-name == light {
         background: #f6f6f6;
-      }
-
-      @else {
+      } @else {
         color: map.get($theme, gray-500);
         background-color: map.get($theme, gray-200);
       }
@@ -372,7 +413,7 @@ $sidebar-width: 16.25rem;
       background: #f6f6f6;
       border-left: 1px solid map.get($theme, border-custom) !important;
 
-      @if $theme-name ==dark {
+      @if $theme-name == dark {
         background-color: map.get($theme, gray-200);
       }
     }
@@ -422,7 +463,7 @@ $sidebar-width: 16.25rem;
       border-right: 1px solid map.get($theme, border-custom) !important;
     }
 
-    input.form-control+input.form-control {
+    input.form-control + input.form-control {
       border-left: 1px solid map.get($theme, border-custom) !important;
     }
   }
@@ -446,7 +487,7 @@ $sidebar-width: 16.25rem;
 
   // select infinite custom
   .v-select {
-    @if $theme-name ==dark {
+    @if $theme-name == dark {
       --vs-controls-color: #fff;
       /* icons (arrow/clear) use this */
       background: map.get($theme, input-bg);
@@ -479,7 +520,7 @@ $sidebar-width: 16.25rem;
   .vs__selected {
     margin: 0;
 
-    @if $theme-name ==dark {
+    @if $theme-name == dark {
       color: map.get($theme, gray-700) !important;
     }
   }
@@ -496,7 +537,7 @@ $sidebar-width: 16.25rem;
   .vs--disabled .vs__search,
   .vs--disabled .vs__selected,
   .vs--disabled .vs__open-indicator {
-    @if $theme-name ==dark {
+    @if $theme-name == dark {
       background-color: map.get($theme, gray-200) !important;
       color: map.get($theme, gray-500) !important;
     }
@@ -582,7 +623,6 @@ $sidebar-width: 16.25rem;
     border-radius: 5px;
   }
 
-
   .fs-mini {
     font-size: 10px;
   }
@@ -619,7 +659,7 @@ $sidebar-width: 16.25rem;
       overflow: hidden;
       justify-content: center;
 
-      >a {
+      > a {
         text-decoration: none;
         color: map.get($theme, gray-900);
       }
@@ -729,7 +769,7 @@ $sidebar-width: 16.25rem;
           }
 
           // Normal hover for top-level
-          &:hover>a {
+          &:hover > a {
             background: map.get($theme, gray-200);
             transition: all 0.2s ease-in-out;
             border-radius: 0.375rem;
@@ -740,7 +780,7 @@ $sidebar-width: 16.25rem;
           &.accordion-item {
             padding: 0;
 
-            &>a {
+            & > a {
               &:hover {
                 background: map.get($theme, gray-200);
               }
@@ -770,15 +810,15 @@ $sidebar-width: 16.25rem;
             }
 
             // Nested list hover -> 2nd level
-            &>ul {
+            & > ul {
               padding-left: 0;
               padding-right: 0;
 
-              &>li {
+              & > li {
                 margin-top: 0.25rem;
                 position: relative;
 
-                &>a {
+                & > a {
                   // vertical-align: middle;
                   padding: 0.5rem 1rem 0.5rem 3rem;
                 }
@@ -811,7 +851,7 @@ $sidebar-width: 16.25rem;
                   }
                 }
 
-                >ul li {
+                > ul li {
                   &::after {
                     content: "";
                     position: absolute;
@@ -1002,7 +1042,6 @@ $sidebar-width: 16.25rem;
       transition: padding-left 0.3s ease-in-out;
     }
   }
-
 }
 
 // .datatable {
@@ -1073,18 +1112,18 @@ $sidebar-width: 16.25rem;
 //   }
 // }
 
-.datatable thead tr>th,
-.datatable tbody tr>td {
+.datatable thead tr > th,
+.datatable tbody tr > td {
   padding: 7.5px 10px;
 }
 
-.datatable thead tr>th:nth-child(-n+2) {
+.datatable thead tr > th:nth-child(-n + 2) {
   width: 1%;
   white-space: nowrap;
 }
 
-.datatable thead tr>th:nth-child(-n+1),
-.datatable tbody tr>td:nth-child(-n+1) {
+.datatable thead tr > th:nth-child(-n + 1),
+.datatable tbody tr > td:nth-child(-n + 1) {
   padding-left: 6px !important;
   padding-right: 5px !important;
 }
@@ -1097,17 +1136,17 @@ $sidebar-width: 16.25rem;
   .page-link {
     border-radius: 5px;
     margin-left: 0;
-    border: 1px solid #DFDFDF;
+    border: 1px solid #dfdfdf;
   }
 }
 
 // general table
-.datatable-general thead tr>th,
-.datatable-general tbody tr>td {
+.datatable-general thead tr > th,
+.datatable-general tbody tr > td {
   padding: 7.5px 10px;
 }
 
-.datatable-general thead tr>th:nth-child(-n+1) {
+.datatable-general thead tr > th:nth-child(-n + 1) {
   width: 1%;
   white-space: nowrap;
 }
@@ -1116,7 +1155,7 @@ $sidebar-width: 16.25rem;
   .page-link {
     border-radius: 5px;
     margin-left: 0;
-    border: 1px solid #DFDFDF;
+    border: 1px solid #dfdfdf;
   }
 }
 
@@ -1149,7 +1188,6 @@ $sidebar-width: 16.25rem;
 
 // Shared skeleton shimmer (theme-aware via --app-skeleton tokens on body)
 @keyframes skeleton-shimmer {
-
   0%,
   50%,
   100% {
@@ -1169,7 +1207,6 @@ $sidebar-width: 16.25rem;
 }
 
 @media print {
-
   /***************
    GLOBAL RESET
   ***************/
@@ -1214,8 +1251,8 @@ $sidebar-width: 16.25rem;
   /***************
     REMOVE NON-PRINT ELEMENTS
   ***************/
-  .content-wrapper>header,
-  .content-wrapper>footer,
+  .content-wrapper > header,
+  .content-wrapper > footer,
   .PageBar,
   .Refresh,
   .sidebar,
@@ -1245,7 +1282,6 @@ $sidebar-width: 16.25rem;
   }
 
   @each $name, $size in $spacers {
-
     /* Padding */
     .pp-#{$name} {
       padding: $size !important;
@@ -1305,7 +1341,7 @@ $sidebar-width: 16.25rem;
     overflow: visible !important;
   }
 
-  .table-responsive>table {
+  .table-responsive > table {
     width: 100% !important;
     table-layout: fixed !important;
   }

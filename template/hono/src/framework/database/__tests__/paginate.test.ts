@@ -15,9 +15,11 @@ const makeData = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 describe("paginateQuery page math", () => {
   it("first page: from 1, to perPage, prev null, next exists", async () => {
     const result = await paginateQuery({
-      page: 1, perPage: 10, path: "/users",
+      page: 1,
+      perPage: 10,
+      path: "/users",
       total: async () => 100,
-      data: async (limit, offset) => makeData(limit).slice(offset, offset + limit),
+      data: async (limit, offset) => makeData(limit).slice(offset, offset + limit)
     });
 
     expect(result.current_page).toBe(1);
@@ -29,9 +31,11 @@ describe("paginateQuery page math", () => {
 
   it("middle page: from = offset+1", async () => {
     const result = await paginateQuery({
-      page: 3, perPage: 10, path: "/users",
+      page: 3,
+      perPage: 10,
+      path: "/users",
       total: async () => 100,
-      data: async (limit, offset) => makeData(30).slice(offset, offset + limit),
+      data: async (limit, offset) => makeData(30).slice(offset, offset + limit)
     });
 
     expect(result.current_page).toBe(3);
@@ -41,9 +45,11 @@ describe("paginateQuery page math", () => {
 
   it("last page: next is null", async () => {
     const result = await paginateQuery({
-      page: 10, perPage: 10, path: "/users",
+      page: 10,
+      perPage: 10,
+      path: "/users",
       total: async () => 100,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     expect(result.current_page).toBe(10);
@@ -53,9 +59,11 @@ describe("paginateQuery page math", () => {
 
   it("page 0 is clamped to 1", async () => {
     const result = await paginateQuery({
-      page: 0, perPage: 10, path: "/users",
+      page: 0,
+      perPage: 10,
+      path: "/users",
       total: async () => 100,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     expect(result.current_page).toBe(1);
@@ -63,9 +71,11 @@ describe("paginateQuery page math", () => {
 
   it("page past last clamps to last page", async () => {
     const result = await paginateQuery({
-      page: 99, perPage: 10, path: "/users",
+      page: 99,
+      perPage: 10,
+      path: "/users",
       total: async () => 20,
-      data: async (limit, offset) => makeData(limit).slice(offset),
+      data: async (limit, offset) => makeData(limit).slice(offset)
     });
 
     expect(result.current_page).toBe(2);
@@ -73,9 +83,12 @@ describe("paginateQuery page math", () => {
 
   it("perPage is capped at maxPerPage", async () => {
     const result = await paginateQuery({
-      page: 1, perPage: 500, maxPerPage: 50, path: "/users",
+      page: 1,
+      perPage: 500,
+      maxPerPage: 50,
+      path: "/users",
       total: async () => 100,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     expect(result.per_page).toBe(50);
@@ -83,9 +96,11 @@ describe("paginateQuery page math", () => {
 
   it("perPage < 1 defaults to 15", async () => {
     const result = await paginateQuery({
-      page: 1, perPage: 0, path: "/users",
+      page: 1,
+      perPage: 0,
+      path: "/users",
       total: async () => 100,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     expect(result.per_page).toBe(15);
@@ -93,9 +108,11 @@ describe("paginateQuery page math", () => {
 
   it("zero results: from and to are null", async () => {
     const result = await paginateQuery({
-      page: 1, perPage: 10, path: "/users",
+      page: 1,
+      perPage: 10,
+      path: "/users",
       total: async () => 0,
-      data: async () => [],
+      data: async () => []
     });
 
     expect(result.total).toBe(0);
@@ -107,9 +124,11 @@ describe("paginateQuery page math", () => {
 
   it("last page may have partial results: to reflects data length", async () => {
     const result = await paginateQuery({
-      page: 3, perPage: 10, path: "/users",
+      page: 3,
+      perPage: 10,
+      path: "/users",
       total: async () => 25,
-      data: async (limit, offset) => makeData(5),
+      data: async (limit, offset) => makeData(5)
     });
 
     expect(result.current_page).toBe(3);
@@ -119,9 +138,11 @@ describe("paginateQuery page math", () => {
 
   it("path optional: urls are null when path is empty", async () => {
     const result = await paginateQuery({
-      page: 1, perPage: 10, path: "",
+      page: 1,
+      perPage: 10,
+      path: "",
       total: async () => 100,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     expect(result.first_page_url).toBeNull();
@@ -132,9 +153,11 @@ describe("paginateQuery page math", () => {
 
   it("path with query string appends with & not ?", async () => {
     const result = await paginateQuery({
-      page: 1, perPage: 10, path: "/users?sort=name",
+      page: 1,
+      perPage: 10,
+      path: "/users?sort=name",
       total: async () => 100,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     expect(result.first_page_url).toContain("?sort=name&page=1");
@@ -144,9 +167,11 @@ describe("paginateQuery page math", () => {
 describe("paginateQuery link structure", () => {
   it("links array has previous, all pages, next", async () => {
     const result = await paginateQuery({
-      page: 2, perPage: 10, path: "/users",
+      page: 2,
+      perPage: 10,
+      path: "/users",
       total: async () => 30,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     const labels = result.links.map((l) => l.label);
@@ -158,9 +183,11 @@ describe("paginateQuery link structure", () => {
 
   it("active page links to itself", async () => {
     const result = await paginateQuery({
-      page: 2, perPage: 10, path: "/users",
+      page: 2,
+      perPage: 10,
+      path: "/users",
       total: async () => 30,
-      data: async (limit) => makeData(limit),
+      data: async (limit) => makeData(limit)
     });
 
     const active = result.links.find((l) => l.active);

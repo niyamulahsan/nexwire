@@ -95,13 +95,13 @@ Modules do not import each other. They talk through:
 
 ## Contract reference
 
-| Method                              | Required | Purpose                                                        |
-| ----------------------------------- | -------- | -------------------------------------------------------------- |
-| `getUserById(id)`                   | Yes      | Loads a user. Any extra fields are passed through to the auth context. |
-| `findRefreshToken(jti)`             | Yes      | Loads a stored refresh token by its JWT id.                    |
-| `revokeRefreshToken(id)`            | No       | Revokes a refresh token. `deleteRefreshToken(id)` also works.  |
-| `getAuthContext(user, payload)`     | No       | Shapes the object handlers receive as `auth`.                   |
-| `getUserContact(userId)`            | No       | Finds the email/name of a user, used by notifications.         |
+| Method                          | Required | Purpose                                                                |
+| ------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `getUserById(id)`               | Yes      | Loads a user. Any extra fields are passed through to the auth context. |
+| `findRefreshToken(jti)`         | Yes      | Loads a stored refresh token by its JWT id.                            |
+| `revokeRefreshToken(id)`        | No       | Revokes a refresh token. `deleteRefreshToken(id)` also works.          |
+| `getAuthContext(user, payload)` | No       | Shapes the object handlers receive as `auth`.                          |
+| `getUserContact(userId)`        | No       | Finds the email/name of a user, used by notifications.                 |
 
 When no provider is registered and `src/modules/auth` was deleted, the auth
 middleware logs a warning and lets the request through instead of crashing.

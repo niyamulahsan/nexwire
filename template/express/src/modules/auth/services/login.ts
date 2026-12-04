@@ -12,15 +12,15 @@ export type LoginResult =
   | { kind: "invalid_credentials"; message: string }
   | { kind: "email_not_verified"; message: string }
   | {
-    kind: "logged_in";
-    message: string;
-    data: {
-      user: ReturnType<typeof sanitizeUser>;
-      access_token: string;
-      refresh_token: string;
-      token_type: "Bearer";
+      kind: "logged_in";
+      message: string;
+      data: {
+        user: ReturnType<typeof sanitizeUser>;
+        access_token: string;
+        refresh_token: string;
+        token_type: "Bearer";
+      };
     };
-  };
 
 export const loginService = {
   async login(req: Request, res: Response, body: LoginType): Promise<LoginResult> {

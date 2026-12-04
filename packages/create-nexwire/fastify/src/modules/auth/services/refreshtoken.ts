@@ -13,20 +13,20 @@ export type RefreshTokenResult =
   | { kind: "expired"; message: string }
   | { kind: "user_not_found"; message: string }
   | {
-    kind: "refreshed";
-    message: string;
-    data: {
-      user: ReturnType<typeof sanitizeUser>;
-      access_token: string;
-      refresh_token: string;
-      token_type: "Bearer";
+      kind: "refreshed";
+      message: string;
+      data: {
+        user: ReturnType<typeof sanitizeUser>;
+        access_token: string;
+        refresh_token: string;
+        token_type: "Bearer";
+      };
+      cookies: {
+        accessToken: string;
+        refreshToken: string;
+        refreshExpiry?: number;
+      };
     };
-    cookies: {
-      accessToken: string;
-      refreshToken: string;
-      refreshExpiry?: number;
-    };
-  };
 
 export const refreshTokenService = {
   async refreshToken(body: RefreshTokenType): Promise<RefreshTokenResult> {

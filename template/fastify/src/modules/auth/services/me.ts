@@ -8,10 +8,10 @@ import { sanitizeUser } from "@/modules/auth/helpers/auth.js";
 export type MeResult =
   | { kind: "not_found"; message: string }
   | {
-    kind: "found";
-    message: string;
-    data: ReturnType<typeof sanitizeUser>;
-  };
+      kind: "found";
+      message: string;
+      data: ReturnType<typeof sanitizeUser>;
+    };
 
 export const meService = {
   async me(userId: number): Promise<MeResult> {

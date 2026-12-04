@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.4.9] - 2026-06-04
+
+### Fixed
+- **Template/scaffolder (all engines): Windows line-ending lint noise** - Added `.gitattributes` (`* text=auto eol=lf`, Windows scripts as CRLF, common binaries marked) and set Biome `formatter.lineEnding` to `\"lf\"` in all engine templates and `packages/create-nexwire/{express,fastify,hono}` scaffolder copies, so `biome check`/`npm run lint` does not report CRLF/LF formatting errors on Windows. Added Biome overrides for generated `src/database/schema.ts` (`assist.actions.source.organizeImports: off`) and vendored `src/resources/src/assets/css/styles.css` (`linter.rules.suspicious.noDuplicateProperties: off`, `linter.rules.style.noDescendingSpecificity: off`) to avoid false positives on generated/vendored files. Normalized existing template/scaffolder source formatting with Biome safe fixes (no framework logic changes). All 6 `biome.json` copies are byte-identical (SHA-256 `a2e31ac97fda97b0b99964f028fa58bfadec5fb858c383d24d1ec3c733add653`); all 6 `.gitattributes` copies are byte-identical (SHA-256 `6212cc9e1cbd1549d68232b38507c7284d28b71eff94a2eb91900e40721740ca`).
+
 ## [4.4.8] — 2026-11-30
 
 ### Fixed

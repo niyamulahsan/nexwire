@@ -8,7 +8,26 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("../fonts/public-sans/public-sans-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
 }
 
 @font-face {
@@ -17,7 +36,24 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("../fonts/public-sans/public-sans-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA,
+    U+02BD-02C5,
+    U+02C7-02CC,
+    U+02CE-02D7,
+    U+02DD-02FF,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+1D00-1DBF,
+    U+1E00-1E9F,
+    U+1EF2-1EFF,
+    U+2020,
+    U+20A0-20AB,
+    U+20AD-20C0,
+    U+2113,
+    U+2C60-2C7F,
+    U+A720-A7FF;
 }
 
 /*
@@ -58,7 +94,7 @@ $themes: (
     success: $success,
     info: $info,
     dark-color: $dark,
-    input-bg: #FFFFFF,
+    input-bg: #ffffff,
     skeleton: #efefef,
     skeleton-hi: #f8f8f8,
     border-custom: #cdcdcd,
@@ -68,10 +104,11 @@ $themes: (
     backdrop: rgba(0, 0, 0, 0.5),
     shadow-custom: rgba(34, 48, 62, 0.08),
     accordion-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"),
-    accordion-icon-active: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e")),
+    accordion-icon-active: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e"),
+  ),
   dark: (bg: #121212,
-    bg-white: #1B1B1F,
-    text-color: #E5E5E5,
+    bg-white: #1b1b1f,
+    text-color: #e5e5e5,
     // surface
     gray-700: #e5e5e5,
     // body text
@@ -100,7 +137,8 @@ $themes: (
     backdrop: rgba(0, 0, 0, 0.6),
     shadow-custom: rgba(34, 48, 62, 0.08),
     accordion-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"),
-    accordion-icon-active: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e"))
+    accordion-icon-active: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3e%3cpath fill-rule='evenodd' d='M1.646 10.354a.5.5 0 0 1 .708 0L8 4.707l5.646 5.647a.5.5 0 0 1 .708-.708l-6-6a.5.5 0 0 1-.708 0l-6 6a.5.5 0 0 1 0 .708z'/%3e%3c/svg%3e"),
+  ),
 );
 
 $sidebar-width: 16.25rem;
@@ -391,41 +429,41 @@ $sidebar-width: 16.25rem;
     margin-bottom: 0.25rem;
   }
 
-  .input-group {
-    border: 1px solid map.get($theme, border-custom);
-    border-radius: 0.375rem; // match Bootstrap default radius
-    display: flex;
-    align-items: center;
+  // .input-group {
+  //   border: 1px solid map.get($theme, border-custom);
+  //   border-radius: 0.375rem; // match Bootstrap default radius
+  //   display: flex;
+  //   align-items: center;
 
-    &:hover {
-      border: 1px solid map.get($theme, secondary);
-    }
+  //   &:hover {
+  //     border: 1px solid map.get($theme, secondary);
+  //   }
 
-    &:focus-within {
-      box-shadow: 0 0 1px map.get($theme, primary);
-      border: 1px solid map.get($theme, primary);
-    }
+  //   &:focus-within {
+  //     box-shadow: 0 0 1px map.get($theme, primary);
+  //     border: 1px solid map.get($theme, primary);
+  //   }
 
-    .form-control,
-    .form-select {
-      border: none;
-      box-shadow: none;
+  //   .form-control,
+  //   .form-select {
+  //     border: none;
+  //     box-shadow: none;
 
-      &:focus {
-        box-shadow: none !important;
-        border: none !important;
-        background: map.get($theme, input-bg);
-      }
-    }
+  //     &:focus {
+  //       box-shadow: none !important;
+  //       border: none !important;
+  //       background: map.get($theme, input-bg);
+  //     }
+  //   }
 
-    input.form-control:focus:first-child {
-      border-right: 1px solid map.get($theme, border-custom) !important;
-    }
+  //   input.form-control:focus:first-child {
+  //     border-right: 1px solid map.get($theme, border-custom) !important;
+  //   }
 
-    input.form-control+input.form-control {
-      border-left: 1px solid map.get($theme, border-custom) !important;
-    }
-  }
+  //   input.form-control + input.form-control {
+  //     border-left: 1px solid map.get($theme, border-custom) !important;
+  //   }
+  // }
 
   .btn {
     // padding-top: 0.2rem;
@@ -581,7 +619,6 @@ $sidebar-width: 16.25rem;
     border: 1px solid map.get($theme, border-custom);
     border-radius: 5px;
   }
-
 
   .fs-mini {
     font-size: 10px;
@@ -1002,7 +1039,6 @@ $sidebar-width: 16.25rem;
       transition: padding-left 0.3s ease-in-out;
     }
   }
-
 }
 
 // .datatable {
@@ -1078,13 +1114,13 @@ $sidebar-width: 16.25rem;
   padding: 7.5px 10px;
 }
 
-.datatable thead tr>th:nth-child(-n+2) {
+.datatable thead tr>th:nth-child(-n + 2) {
   width: 1%;
   white-space: nowrap;
 }
 
-.datatable thead tr>th:nth-child(-n+1),
-.datatable tbody tr>td:nth-child(-n+1) {
+.datatable thead tr>th:nth-child(-n + 1),
+.datatable tbody tr>td:nth-child(-n + 1) {
   padding-left: 6px !important;
   padding-right: 5px !important;
 }
@@ -1097,7 +1133,7 @@ $sidebar-width: 16.25rem;
   .page-link {
     border-radius: 5px;
     margin-left: 0;
-    border: 1px solid #DFDFDF;
+    border: 1px solid #dfdfdf;
   }
 }
 
@@ -1107,7 +1143,7 @@ $sidebar-width: 16.25rem;
   padding: 7.5px 10px;
 }
 
-.datatable-general thead tr>th:nth-child(-n+1) {
+.datatable-general thead tr>th:nth-child(-n + 1) {
   width: 1%;
   white-space: nowrap;
 }
@@ -1116,7 +1152,7 @@ $sidebar-width: 16.25rem;
   .page-link {
     border-radius: 5px;
     margin-left: 0;
-    border: 1px solid #DFDFDF;
+    border: 1px solid #dfdfdf;
   }
 }
 

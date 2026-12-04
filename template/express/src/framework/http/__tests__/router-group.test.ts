@@ -1,8 +1,8 @@
 // ./src/framework/http/__tests__/router-group.test.ts
 
-import express from "express";
-import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import express from "express";
 import { describe, expect, it } from "vitest";
 import { createRouter, group } from "@/framework/http/router.js";
 
@@ -152,9 +152,7 @@ describe("group() middleware ordering", () => {
 
     const routes = createRouter()
       .group(recorder(calls, "group"))
-      .api(get("/ordered"), [recorder(calls, "route")], (_req, res) =>
-        res.json({ ok: "ordered" })
-      );
+      .api(get("/ordered"), [recorder(calls, "route")], (_req, res) => res.json({ ok: "ordered" }));
 
     const app = express();
     app.use("/", routes as any);

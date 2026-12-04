@@ -147,11 +147,7 @@ describe("group() middleware ordering", () => {
 
     const routes = createRouter()
       .group(recorder(calls, "group"))
-      .api(
-        get("/ordered"),
-        [recorder(calls, "route")],
-        (c: any) => c.json({ ok: "ordered" })
-      );
+      .api(get("/ordered"), [recorder(calls, "route")], (c: any) => c.json({ ok: "ordered" }));
 
     const res = await createRouter().route("/", routes).request("/ordered");
 

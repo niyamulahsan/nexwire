@@ -28,11 +28,13 @@ if it compiles and every test passes.
    `middlewares/`, `jobs/`, `console/`, `schedules/`, `__tests__/`, `types/`,
    plus the module-root file `facade.ts`. A file anywhere else is invisible.
 3. **Every source file opens with its location, on line 1, then one blank line:**
+
    ```ts
    // ./src/modules/blog/controllers/post.ts
 
    import { postService } from "@/modules/blog/services/post.js";
    ```
+
    A Vue SFC uses the HTML form on line 1:
    `<!-- ./src/resources/src/pages/Home.vue -->`. `maker` writes this header for
    you — never add it by hand, and never add it twice.
@@ -151,10 +153,10 @@ Do:
   - `paginateTable(db, table, { where, orderBy, page, perPage })` — one table, no
     request object.
   - `paginateQuery({ total, data, page, perPage })` — full manual control.
-  `paginate` and `paginateModel` read the page params from the request, so the
-  service that calls them takes the request context as its first argument
-  (`c` on Hono, `req` on Express, `request` on Fastify). `paginateTable` and
-  `paginateQuery` need no request.
+    `paginate` and `paginateModel` read the page params from the request, so the
+    service that calls them takes the request context as its first argument
+    (`c` on Hono, `req` on Express, `request` on Fastify). `paginateTable` and
+    `paginateQuery` need no request.
 - Project relation columns explicitly when the UI table shows them —
   `with: { author: { columns: { id: true, name: true } } }` — never `SELECT *` on a relation.
 - Fire realtime events with `dispatchEvent(name, payload, { broadcast })` **after**
@@ -164,10 +166,12 @@ Do:
 - Return domain data, or a result object the controller maps to a response. Using
   `HttpStatusCodes` inside a service is allowed when the service returns such a
   result object:
+
   ```ts
   // service — allowed
   return { status: HttpStatusCodes.NOT_FOUND, message: "User not found" };
   ```
+
   The service is naming a domain outcome with the shared constants; it is not
   shaping the HTTP response.
 
@@ -209,9 +213,7 @@ const storeRoute = createRoute({
   responses: { [HttpStatusCodes.CREATED]: jsonContent(PostSchema, "created") }
 });
 
-export default group()
-  .api(indexRoute, index)
-  .api(storeRoute, store);
+export default group().api(indexRoute, index).api(storeRoute, store);
 ```
 
 `group(...middlewares)` is `createRouter()` with group middleware pre-applied;
@@ -225,11 +227,7 @@ required. Declare one when you want it documented; skip it freely. The **request
 Without OpenAPI (`OPEN_API=false`) — plain verb methods on `group()`:
 
 ```ts
-export default group()
-  .get("/", index)
-  .post("/", store)
-  .put("/:id", update)
-  .delete("/:id", destroy);
+export default group().get("/", index).post("/", store).put("/:id", update).delete("/:id", destroy);
 ```
 
 A controller is a Hono `Handler`. Read the validated input from
@@ -298,11 +296,11 @@ Never:
 
 **Realtime — `broadcast()` vs `dispatchEvent()`**
 
-|              | `broadcast()`       | `dispatchEvent()`                |
-| ------------ | ------------------- | -------------------------------- |
-| Socket emit  | yes                 | yes (via the `broadcast` option) |
-| Queues a job | no                  | yes (via the `queue` option)     |
-| Use for      | fire-and-forget UI  | a side effect and a UI refresh in one call |
+|              | `broadcast()`      | `dispatchEvent()`                          |
+| ------------ | ------------------ | ------------------------------------------ |
+| Socket emit  | yes                | yes (via the `broadcast` option)           |
+| Queues a job | no                 | yes (via the `queue` option)               |
+| Use for      | fire-and-forget UI | a side effect and a UI refresh in one call |
 
 ```ts
 import { broadcast, dispatchEvent } from "@/framework/facade.js";
@@ -311,10 +309,14 @@ import { broadcast, dispatchEvent } from "@/framework/facade.js";
 broadcast("collection.changed", { id }, { auth: true });
 
 // Socket + one queued job.
-await dispatchEvent("collection.changed", { id }, {
-  broadcast: { auth: true },
-  queue: "collection"
-});
+await dispatchEvent(
+  "collection.changed",
+  { id },
+  {
+    broadcast: { auth: true },
+    queue: "collection"
+  }
+);
 ```
 
 Audiences are combinable: `all`, `auth`, `users: [id]`, `roles: ["admin"]`,
@@ -608,8 +610,14 @@ onMounted(() => {
       <CircleForm ref="formRef" @saved="fetchCircles" />
     </div>
     <div class="col-12 col-lg-8">
-      <CircleTable :data="circles" :search="String(route.query.search || '')" :option="[10, 25, 50]" :edit="edit"
-        :del="del" :fetcher="circleStore.index" />
+      <CircleTable
+        :data="circles"
+        :search="String(route.query.search || '')"
+        :option="[10, 25, 50]"
+        :edit="edit"
+        :del="del"
+        :fetcher="circleStore.index"
+      />
     </div>
   </div>
 </template>

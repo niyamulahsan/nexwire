@@ -13,7 +13,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   cronJobs: [] as Array<{ handler: () => void | Promise<void> }>,
-  runWithLockCalled: false,
+  runWithLockCalled: false
 }));
 
 vi.mock("croner", () => ({
@@ -22,23 +22,23 @@ vi.mock("croner", () => ({
       state.cronJobs.push({ handler });
     }
     stop() {}
-  },
+  }
 }));
 
 vi.mock("@/framework/modules/discover.js", () => ({
   discoverModuleFiles: vi.fn(async () => []),
-  importFile: vi.fn(async () => {}),
+  importFile: vi.fn(async () => {})
 }));
 
 vi.mock("@/framework/queue/queue.js", () => ({
-  getQueue: vi.fn(() => null),
+  getQueue: vi.fn(() => null)
 }));
 
 vi.mock("@/framework/scheduler/lock.js", () => ({
   runWithLock: vi.fn(async (_name: string, fn: () => Promise<void>) => {
     state.runWithLockCalled = true;
     await fn();
-  }),
+  })
 }));
 
 async function loadScheduler() {

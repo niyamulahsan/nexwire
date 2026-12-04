@@ -44,7 +44,7 @@
                 category="number"
                 topclass="m-0"
                 class="text-center"
-                style="width: 100px"
+                style="width: 100px;"
                 @keyup.enter="loadPage(page.page)"
               />
             </div>

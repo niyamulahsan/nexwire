@@ -13,7 +13,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   redisReady: true,
-  store: new Map<string, string>(),
+  store: new Map<string, string>()
 }));
 
 vi.mock("@/config/index.js", () => ({
@@ -25,7 +25,7 @@ vi.mock("@/config/index.js", () => ({
   },
   get redisConfig() {
     return { enabled: state.redisReady, prefix: "nexwire" };
-  },
+  }
 }));
 
 vi.mock("@/framework/redis/client.js", () => ({
@@ -35,9 +35,9 @@ vi.mock("@/framework/redis/client.js", () => ({
           get: vi.fn(async (key: string) => state.store.get(key) ?? null),
           set: vi.fn(async (key: string, val: string) => state.store.set(key, val)),
           del: vi.fn(async (key: string) => state.store.delete(key)),
-          expire: vi.fn(async () => 1),
+          expire: vi.fn(async () => 1)
         }
-      : null,
+      : null
 }));
 
 async function loadSession() {

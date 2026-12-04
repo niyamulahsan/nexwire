@@ -19,7 +19,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({
   redisAvailable: true,
   redisFails: false,
-  storeCalls: [] as string[],
+  storeCalls: [] as string[]
 }));
 
 vi.mock("@/config/index.js", () => ({
@@ -27,23 +27,37 @@ vi.mock("@/config/index.js", () => ({
     return {
       windowMs: 60000,
       maxRequests: 5,
-      keyPrefix: "nexwire:ratelimit:",
+      keyPrefix: "nexwire:ratelimit:"
     };
-  },
+  }
 }));
 
 vi.mock("@/framework/redis/client.js", () => ({
   redisClientIfReady: () =>
-    state.redisAvailable ? {
-      ping: vi.fn(async () => {
-        if (state.redisFails) throw new Error("PING failed");
-        return "PONG";
-      }),
-      script: vi.fn(async () => state.redisFails ? (() => { throw new Error("SCRIPT failed"); })() : "sha1"),
-      evalsha: vi.fn(async () => state.redisFails ? (() => { throw new Error("EVALSHA failed"); })() : []),
-      decr: vi.fn(),
-      del: vi.fn(),
-    } : null,
+    state.redisAvailable
+      ? {
+          ping: vi.fn(async () => {
+            if (state.redisFails) throw new Error("PING failed");
+            return "PONG";
+          }),
+          script: vi.fn(async () =>
+            state.redisFails
+              ? (() => {
+                  throw new Error("SCRIPT failed");
+                })()
+              : "sha1"
+          ),
+          evalsha: vi.fn(async () =>
+            state.redisFails
+              ? (() => {
+                  throw new Error("EVALSHA failed");
+                })()
+              : []
+          ),
+          decr: vi.fn(),
+          del: vi.fn()
+        }
+      : null
 }));
 
 vi.mock("hono-rate-limiter", () => ({
@@ -64,7 +78,9 @@ vi.mock("hono-rate-limiter", () => ({
       const entry = this.data.get(key);
       if (entry && entry.count > 0) entry.count--;
     });
-    resetKey = vi.fn(async (key: string) => { this.data.delete(key); });
+    resetKey = vi.fn(async (key: string) => {
+      this.data.delete(key);
+    });
     get = vi.fn(async (key: string) => this.data.get(key) ?? null);
   },
   RedisStore: class {
@@ -72,12 +88,14 @@ vi.mock("hono-rate-limiter", () => ({
       if (state.redisFails) throw new Error("Redis increment failed");
       return { totalHits: 1, resetTime: new Date() };
     }
-    async decrement() { }
-    async resetKey() { }
-    async get() { return null; }
-    init() { }
+    async decrement() {}
+    async resetKey() {}
+    async get() {
+      return null;
+    }
+    init() {}
   },
-  rateLimiter: vi.fn(() => async (_c: any, next: any) => next()),
+  rateLimiter: vi.fn(() => async (_c: any, next: any) => next())
 }));
 
 async function loadRatelimiter() {

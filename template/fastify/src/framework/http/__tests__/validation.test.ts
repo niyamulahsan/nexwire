@@ -28,13 +28,11 @@ async function buildApp() {
     "/register",
     {
       schema: {
-        body: z
-          .object({ email: z.email(), password: z.string().min(6) })
-          .superRefine((value, ctx) => {
-            if (value.password === "123456") {
-              ctx.addIssue({ code: "custom", path: ["password"], message: "Too weak" });
-            }
-          }),
+        body: z.object({ email: z.email(), password: z.string().min(6) }).superRefine((value, ctx) => {
+          if (value.password === "123456") {
+            ctx.addIssue({ code: "custom", path: ["password"], message: "Too weak" });
+          }
+        }),
         response: { 200: z.object({ ok: z.boolean() }), 422: ValidationErrorSchema }
       }
     },

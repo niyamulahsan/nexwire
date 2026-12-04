@@ -22,7 +22,7 @@
           {{ placeholderText }}
         </label>
       </div>
-      <label class="position-absolute end-0 pe-1 text-secondary max" :class="{ 'd-none': !max }" style="top: 28px">
+      <label class="position-absolute end-0 pe-1 text-secondary max" :class="{ 'd-none': !max }" style="top: 28px;">
         {{ maxCounter }}
       </label>
     </div>

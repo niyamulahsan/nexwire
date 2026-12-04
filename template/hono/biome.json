@@ -15,6 +15,7 @@
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 140,
+    "lineEnding": "lf",
     "bracketSameLine": false
   },
   "files": {
@@ -68,6 +69,29 @@
       "includes": ["**/*.{js,mjs,cjs,ts,tsx,vue}"],
       "javascript": {
         "globals": ["exports", "location"]
+      }
+    },
+    {
+      "includes": ["src/database/schema.ts"],
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/resources/src/assets/css/styles.css"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noDuplicateProperties": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
       }
     }
   ],

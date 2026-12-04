@@ -5,34 +5,31 @@
     <div class="card-header" :class="{ 'd-none': !(props.removable || props.searchable || props.optionable) }">
       <div class="row align-items-center gx-1">
         <div class="col-12 col-md-3">
-          <SelectOption
-            :is-options="props.optionable"
-            :option="props.option"
-            :selectedoption="selectedoption"
-            :navigate="navigate"
-          />
+          <SelectOption :is-options="props.optionable" :option="props.option" :selectedoption="selectedoption" :navigate="navigate" />
         </div>
         <div class="col-12 col-md-9">
-          <slot name="extra-tools"></slot>
-          <div class="d-flex align-items-center justify-content-center justify-content-md-end">
-            <div v-if="checked.checkcolumn.length > 0" class="me-1" :class="{ 'd-none': !props.removable }">
-              <Button type="button" class="btn btn-outline-danger" @click.prevent="remove">
-                <i class="bi bi-trash"></i>
-              </Button>
-            </div>
-            <div class="d-flex align-items-center" :class="{ 'd-none': !props.searchable }">
-              <Button class="btn btn-outline-secondary rounded-0 rounded-start" type="button" @click="searchMe">
-                <i class="bi bi-search"></i>
-              </Button>
-              <Input
-                v-model="searchdata"
-                type="text"
-                class="w-auto rounded-0 rounded-end"
-                topclass="mb-0"
-                placeholder="Search..."
-                @keyup.enter="searchMe"
-                @keyup.delete="searchMe"
-              />
+          <div class="gap-2 d-flex align-items-center justify-content-center justify-content-md-end flex-column flex-md-row">
+            <slot name="extra-tools"></slot>
+            <div class="d-block">
+              <div v-if="checked.checkcolumn.length > 0" class="me-1" :class="{ 'd-none': !props.removable }">
+                <Button type="button" class="btn btn-outline-danger" @click.prevent="remove">
+                  <i class="bi bi-trash"></i>
+                </Button>
+              </div>
+              <div class="d-flex align-items-center" :class="{ 'd-none': !props.searchable }">
+                <Button class="btn btn-outline-secondary rounded-0 rounded-start" type="button" @click="searchMe">
+                  <i class="bi bi-search"></i>
+                </Button>
+                <Input
+                  v-model="searchdata"
+                  type="text"
+                  class="w-auto rounded-0 rounded-end"
+                  topclass="mb-0"
+                  placeholder="Search..."
+                  @keyup.enter="searchMe"
+                  @keyup.delete="searchMe"
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -20,7 +20,7 @@ const state = vi.hoisted(() => ({
   intervals: [] as Array<ReturnType<typeof setInterval>>,
   redisReady: false,
   redisScanResult: [] as string[],
-  logs: [] as string[],
+  logs: [] as string[]
 }));
 
 vi.mock("@/config/index.js", () => ({
@@ -29,21 +29,21 @@ vi.mock("@/config/index.js", () => ({
   },
   get redisConfig() {
     return { url: "redis://localhost:6379" };
-  },
+  }
 }));
 
 vi.mock("@/framework/queue/queue.js", () => ({
   ensureQueues: vi.fn(),
-  getQueue: vi.fn(() => null),
+  getQueue: vi.fn(() => null)
 }));
 
 vi.mock("@/framework/redis/client.js", () => ({
   redisClientIfReady: () =>
     state.redisReady
       ? {
-          scan: vi.fn(async () => ["0", state.redisScanResult]),
+          scan: vi.fn(async () => ["0", state.redisScanResult])
         }
-      : null,
+      : null
 }));
 
 vi.mock("@/framework/support/cookie.js", () => ({ cookie: { getAuth: vi.fn(async () => null) } }));
@@ -53,15 +53,15 @@ vi.mock("@/framework/support/lifecycle.js", () => ({ parseCsvOrFallback: (s: str
 vi.mock("@bull-board/api", () => ({
   createBullBoard: vi.fn(() => ({
     addQueue: vi.fn(),
-    removeQueue: vi.fn(),
-  })),
+    removeQueue: vi.fn()
+  }))
 }));
 vi.mock("@bull-board/api/bullMQAdapter", () => ({ BullMQAdapter: vi.fn() }));
 vi.mock("@bull-board/hono", () => ({
   HonoAdapter: class {
     setBasePath = vi.fn();
     registerPlugin = vi.fn(() => ({}));
-  },
+  }
 }));
 vi.mock("@hono/node-server/serve-static", () => ({ serveStatic: vi.fn() }));
 

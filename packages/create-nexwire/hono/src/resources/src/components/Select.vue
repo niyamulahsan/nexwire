@@ -342,7 +342,7 @@ const hoodHtml = computed(() => (props.hood === false || props.hood == null ? ""
       <div
         class="text-uppercase w-100 text-end text-primary fw-semibold"
         :class="{ 'd-none': !props.hood }"
-        style="font-size: 12px; margin-top: 0.15rem"
+        style="font-size: 12px; margin-top: 0.15rem;"
         v-html="hoodHtml"
       ></div>
     </label>
@@ -362,7 +362,7 @@ const hoodHtml = computed(() => (props.hood === false || props.hood == null ? ""
         <li v-show="hasNextPage" ref="load" class="loader">More...</li>
       </template>
     </v-select>
-    <div class="form-text text-danger" :class="{ 'd-none': !props.err }" style="font-size: 0.8rem">
+    <div class="form-text text-danger" :class="{ 'd-none': !props.err }" style="font-size: 0.8rem;">
       {{ props.err }}
     </div>
   </div>

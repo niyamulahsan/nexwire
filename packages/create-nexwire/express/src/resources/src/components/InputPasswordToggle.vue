@@ -11,7 +11,7 @@
         <div
           class="text-end ms-auto text-primary align-self-center"
           :class="{ 'd-none': !props.hood }"
-          style="font-size: 12px; margin-top: 0.15rem"
+          style="font-size: 12px; margin-top: 0.15rem;"
           v-html="hoodHtml"
         ></div>
       </label>
@@ -28,7 +28,7 @@
           @input="updateModel"
         >
         <button class="input-group-text p-0 position-relative z-1" type="button" @click="togglePassword">
-          <i class="py-2 px-3" :class="showPassword ? 'bi bi-eye' : 'bi bi-eye-slash'" style="font-size: 15px"></i>
+          <i class="py-2 px-3" :class="showPassword ? 'bi bi-eye' : 'bi bi-eye-slash'" style="font-size: 15px;"></i>
         </button>
       </div>
       <!-- <input class="form-control" v-model="model" :maxlength="max" v-bind="$attrs"> vue3.3 (2nd way)/3.4 -->

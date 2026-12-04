@@ -10,7 +10,7 @@
       <div
         class="text-uppercase w-100 text-end text-primary fw-semibold"
         :class="{ 'd-none': !props.hood }"
-        style="font-size: 12px; margin-top: 0.15rem"
+        style="font-size: 12px; margin-top: 0.15rem;"
         v-html="hoodHtml"
       ></div>
     </label>
@@ -34,7 +34,7 @@
       :readonly="Boolean($attrs.readonly)"
       @input="onNativeInput"
     >
-    <div class="form-text text-danger" :class="{ 'd-none': !props.err }" style="font-size: 0.8rem">
+    <div class="form-text text-danger" :class="{ 'd-none': !props.err }" style="font-size: 0.8rem;">
       {{ props.err }}
     </div>
   </div>

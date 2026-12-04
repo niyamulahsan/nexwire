@@ -11,7 +11,7 @@
         <div
           class="text-end ms-auto text-primary fw-semibold"
           :class="{ 'd-none': !props.hood }"
-          style="font-size: 12px; margin-top: 0.15rem"
+          style="font-size: 12px; margin-top: 0.15rem;"
           v-html="hoodHtml"
         ></div>
       </label>

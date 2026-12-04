@@ -12,8 +12,7 @@ vi.mock("@/config/index.js", () => ({
 }));
 
 vi.mock("@fastify/cookie", () => ({
-  unsign: (value: string) =>
-    value === "aaa.bbb.ccc" ? { valid: true, value: "aaa.bbb" } : { valid: false, value: null }
+  unsign: (value: string) => (value === "aaa.bbb.ccc" ? { valid: true, value: "aaa.bbb" } : { valid: false, value: null })
 }));
 
 vi.mock("@/framework/support/jwt.js", () => ({
