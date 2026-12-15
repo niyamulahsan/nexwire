@@ -32,7 +32,7 @@ async function request<T>(method: "GET" | "POST", path: string, payload?: unknow
     const response = await axios.request<ApiResponse<T>>({
       method,
       url: `/api/auth${path}`,
-      data: payload
+      data: payload,
     });
 
     return response.data;
@@ -184,6 +184,6 @@ export const useAuthStore = defineStore("auth", () => {
     forgotPassword,
     resetPassword,
     verifyEmail,
-    logout
+    logout,
   };
 });
