@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+import { Toast } from "bootstrap";
 import { ref } from "vue";
 
 defineOptions({ name: "Toast", inheritAttrs: false });
@@ -44,8 +45,7 @@ const toastme = (msg: string, bg: string) => {
   if (!notify.value) {
     return;
   }
-  const BootstrapToast = (window as any).bootstrap?.Toast;
-  BootstrapToast?.getOrCreateInstance(notify.value).show();
+  Toast.getOrCreateInstance(notify.value).show();
 };
 
 defineExpose({ toastme });

@@ -1,0 +1,63 @@
+/*
+* Here from start custom css
+* Our custom css depends on some bootstrap class
+* and our new class
+*/
+
+html,
+body {
+  height: 100%;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  scroll-behavior: smooth;
+  font-family: "Public Sans", sans-serif;
+  --bs-body-font-family: "Public Sans", sans-serif;
+  --bs-font-sans-serif: "Public Sans", sans-serif;
+}
+
+// Slightly lighter placeholder in light mode
+.form-control {
+  &::placeholder {
+    color: color-mix(in srgb, var(--app-muted) 35%, #cdcdcd 35%);
+    opacity: 1;
+  }
+
+  &:hover {
+    border: 1px solid oklch(from var(--app-muted) calc(l * 0.75) c h);
+  }
+
+  &:focus {
+    box-shadow: 0 0 1px var(--bs-primary);
+    border: 1px solid var(--bs-primary);
+  }
+}
+
+.form-text {
+  font-size: 0.7rem;
+}
+
+.card {
+  --bs-card-bg: var(--app-surface);
+  --bs-card-color: var(--app-body-color);
+  --bs-card-border-color: var(--app-border);
+  --bs-card-cap-bg: var(--app-surface-alt);
+  --bs-card-cap-color: var(--app-body-color);
+}
+
+ul.dropdown-menu {
+  & li:hover {
+    & a,
+    & button {
+      color: var(--app-link-hover);
+      background-color: color-mix(in srgb, var(--app-body-color) 8%);
+    }
+  }
+}
+
+.modal-backdrop.show {
+  z-index: 1100 !important;
+}
+
+.modal.show {
+  z-index: 1110 !important;
+}

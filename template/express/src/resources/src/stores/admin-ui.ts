@@ -1,45 +1,28 @@
-// ./src/resources/src/stores/admin-ui.ts
+// ./src/stores/admin-ui.ts
 
+import { Offcanvas } from "bootstrap";
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
-const THEME_KEY = "app-theme";
+const THEME_KEY = "bs-theme";
 const SIDEBAR_COLLAPSE_KEY = "sidebar-open-collapses";
 const SIDEBAR_SCROLL_KEY = "sidebar-scroll-top";
-type ThemeMode = "light" | "dark" | "auto";
+type ThemeMode = "light" | "dark";
 
 export const useAdminUiStore = defineStore("admin-ui", () => {
-  const sidebarOpen = ref(false);
-  const themeMode = ref<ThemeMode>("auto");
-  const sidebarOpenCollapseIds = ref<string[]>([]);
-  const sidebarScrollTop = ref(0);
-  let sidebarAccordionEl: HTMLElement | null = null;
-  let sidebarScrollListener: (() => void) | null = null;
+  // --- theme (Bootstrap 5.3 data-bs-theme) ---
+  const themeMode = ref<ThemeMode>("dark");
 
-  const themeIcon = computed(() => {
-    if (themeMode.value === "light") return "bi-brightness-high-fill";
-    return "bi-moon-stars";
-  });
-
-  const toggleSidebar = () => {
-    sidebarOpen.value = !sidebarOpen.value;
-  };
-
-  const closeSidebar = () => {
-    sidebarOpen.value = false;
-  };
+  const themeIcon = computed(() => (themeMode.value === "dark" ? "bi bi-sun" : "bi bi-moon-stars"));
 
   const applyTheme = (mode: ThemeMode) => {
     themeMode.value = mode;
-    document.body.classList.remove("theme-light", "theme-dark", "theme-auto");
-    document.body.classList.add(`theme-${mode}`);
+    document.documentElement.setAttribute("data-bs-theme", mode);
     localStorage.setItem(THEME_KEY, mode);
   };
 
-  const cycleTheme = () => {
-    const order: ThemeMode[] = ["light", "dark"];
-    const index = order.indexOf(themeMode.value);
-    applyTheme(order[(index + 1) % order.length]);
+  const toggleTheme = () => {
+    applyTheme(themeMode.value === "dark" ? "light" : "dark");
   };
 
   const initTheme = () => {
@@ -48,11 +31,41 @@ export const useAdminUiStore = defineStore("admin-ui", () => {
       applyTheme(saved);
       return;
     }
-
-    applyTheme("light");
+    const current = document.documentElement.getAttribute("data-bs-theme");
+    applyTheme(current === "light" ? "light" : "dark");
   };
 
-  const cleanupTheme = () => {};
+  // --- sidebar (desktop collapse + mobile offcanvas) ---
+  const sidebarCollapsed = ref(false);
+
+  const toggleSidebar = () => {
+    const isMobile = window.innerWidth < 992;
+    const sidebarEl = document.getElementById("appSidebar");
+
+    if (isMobile) {
+      if (!sidebarEl) return;
+      Offcanvas.getOrCreateInstance(sidebarEl).toggle();
+      return;
+    }
+
+    sidebarCollapsed.value = !sidebarCollapsed.value;
+  };
+
+  const closeSidebar = () => {
+    const isMobile = window.innerWidth < 992;
+    if (isMobile) {
+      const sidebarEl = document.getElementById("appSidebar");
+      if (sidebarEl) Offcanvas.getOrCreateInstance(sidebarEl).hide();
+      return;
+    }
+    sidebarCollapsed.value = true;
+  };
+
+  // --- sidebar accordion persistence ---
+  const sidebarOpenCollapseIds = ref<string[]>([]);
+  const sidebarScrollTop = ref(0);
+  let sidebarAccordionEl: HTMLElement | null = null;
+  let sidebarScrollListener: (() => void) | null = null;
 
   const loadSidebarCollapseIds = () => {
     try {
@@ -104,7 +117,7 @@ export const useAdminUiStore = defineStore("admin-ui", () => {
     loadSidebarCollapseIds();
     restoreSidebarCollapseState();
 
-    const sidebarAccordion = document.querySelector(".sidebar .accordion");
+    const sidebarAccordion = document.querySelector("#accordion-sidebar") ?? document.querySelector(".sidebar .accordion");
     if (sidebarAccordion instanceof HTMLElement) {
       const storedTop = Number(localStorage.getItem(SIDEBAR_SCROLL_KEY) || "0");
       sidebarScrollTop.value = Number.isFinite(storedTop) ? storedTop : 0;
@@ -134,17 +147,16 @@ export const useAdminUiStore = defineStore("admin-ui", () => {
   };
 
   return {
-    sidebarOpen,
     themeMode,
     themeIcon,
+    applyTheme,
+    toggleTheme,
+    initTheme,
+    sidebarCollapsed,
     toggleSidebar,
     closeSidebar,
-    applyTheme,
-    cycleTheme,
-    initTheme,
-    cleanupTheme,
     sidebarOpenCollapseIds,
     initSidebarCollapsePersistence,
-    cleanupSidebarCollapsePersistence
+    cleanupSidebarCollapsePersistence,
   };
 });

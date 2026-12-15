@@ -33,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+import { Modal } from "bootstrap";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 interface ModalProps {
@@ -43,16 +44,15 @@ interface ModalProps {
 
 const props = withDefaults(defineProps<ModalProps>(), {
   title: "",
-  size: "md"
+  size: "md",
 });
 
 const modal = ref<HTMLElement | null>(null);
-let bsModal: any = null;
+let bsModal: Modal | null = null;
 
 onMounted(() => {
-  const BootstrapModal = (window as any).bootstrap?.Modal;
-  if (modal.value && BootstrapModal) {
-    bsModal = new BootstrapModal(modal.value);
+  if (modal.value) {
+    bsModal = new Modal(modal.value);
   }
 });
 
@@ -60,7 +60,7 @@ const open = () => bsModal?.show();
 const close = () => bsModal?.hide();
 
 onBeforeUnmount(() => {
-  bsModal?.dispose?.();
+  bsModal?.dispose();
   bsModal = null;
 });
 

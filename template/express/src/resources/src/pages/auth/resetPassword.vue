@@ -1,48 +1,53 @@
 <!-- ./src/resources/src/pages/auth/resetPassword.vue -->
 
 <template>
-  <div class="container position-absolute start-50 top-50 translate-middle">
-    <div class="auth col-12 col-sm-9 col-md-7 col-lg-5 col-xl-4 mx-auto py-5">
-      <div class="card card-body border-0">
-        <div class="d-block mb-2 text-center">
-          <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 60px;">
-        </div>
-        <h4 class="text-center">Reset Password</h4>
-        <p v-if="message" class="text-center alert py-1 mt-2" :class="isError ? 'alert-danger text-danger' : 'alert-success text-success'">
-          {{ message }}
-        </p>
-        <form id="formAuthentication" :class="{ 'pe-none opacity-50': !isLinkValid }" @submit.prevent="onSubmit">
-          <div class="mb-4">
-            <input-password-toggle
-              id="password"
-              v-model="form.data.password"
-              label="new password"
-              placeholder="Enter your password..."
-              :err="form.errors.password"
-              must
-            />
+  <main class="container-fluid d-flex justify-content-center align-items-center vh-100" style="width: 24rem;">
+    <div class="row">
+      <div class="col-12">
+        <div class="card card-body border-0 bg-transparent">
+          <div class="text-center mb-2">
+            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px" />
+            <h5 class="text-uppercase mt-2">Reset Password</h5>
           </div>
-          <div class="mb-4">
-            <input-password-toggle
-              id="password_confirmation"
-              v-model="form.data.password_confirmation"
-              label="confirm password"
-              placeholder="Confirm new password..."
-              :err="form.errors.password_confirmation"
-              must
-            />
+          <p
+            v-if="message"
+            class="text-center alert py-1 mb-2"
+            :class="isError ? 'alert-danger text-danger' : 'alert-success text-success'"
+          >
+            {{ message }}
+          </p>
+          <form id="formAuthentication" :class="{ 'pe-none opacity-50': !isLinkValid }" @submit.prevent="onSubmit">
+            <div class="mb-2">
+              <InputPasswordToggle id="password" v-model="form.data.password" placeholder="New password..." :err="form.errors.password" />
+            </div>
+            <div class="mb-2">
+              <div class="d-flex">
+                <InputPasswordToggle
+                  id="password_confirmation"
+                  v-model="form.data.password_confirmation"
+                  placeholder="Confirm password..."
+                  :err="form.errors.password_confirmation"
+                />
+                <Button
+                  type="submit"
+                  label="Reset"
+                  class="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2"
+                  icon="bi bi-key"
+                  :disabled="processing"
+                />
+              </div>
+            </div>
+          </form>
+          <div class="text-start">
+            <router-link to="/login" class="nav nav-link p-0">
+              <i class="bi bi-chevron-left"></i>
+              <span class="text-decoration-none">Back to login</span>
+            </router-link>
           </div>
-          <Button type="submit" label="Reset Password" class="btn btn-primary w-100" icon="bi bi-key ms-2" :disabled="processing" />
-        </form>
-        <div class="text-center mt-2">
-          <router-link to="/login">
-            <i class="bx bx-chevron-left scaleX-n1-rtl me-1"></i>
-            <span>Back to login</span>
-          </router-link>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup lang="ts">
@@ -67,13 +72,13 @@ const gum = useGum({
   email,
   token,
   password: "",
-  password_confirmation: ""
+  password_confirmation: "",
 });
 
 const form = gum.form;
 const processing = form.processing;
 const isLinkValid = !!(token && email);
-const message = ref(isLinkValid ? "Set your new password" : "Invalid reset link. Please request a new one.");
+const message = ref(isLinkValid ? "Set your new password" : "Invalid reset link. Request a new one.");
 const isError = ref(!isLinkValid);
 
 const onSubmit = async () => {
@@ -94,7 +99,7 @@ const onSubmit = async () => {
       email: String(data.email || "").trim(),
       token: String(data.token || "").trim(),
       password: data.password,
-      password_confirmation: data.password_confirmation
+      password_confirmation: data.password_confirmation,
     }),
     onSuccess: (res) => {
       isError.value = false;
@@ -104,7 +109,7 @@ const onSubmit = async () => {
     onError: (_errors, error) => {
       isError.value = true;
       message.value = error instanceof Error ? error.message : "Failed to reset password";
-    }
+    },
   });
 };
 </script>

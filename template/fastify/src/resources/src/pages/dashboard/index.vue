@@ -3,20 +3,20 @@
 <template>
   <Pagebar title="Dashboard" />
 
-  <div class="dashboard-placeholder">
+  <div class="container-fluid p-0">
     <div class="row g-2 mb-2">
       <div class="col-12 col-md-4">
-        <div class="placeholder-card"></div>
+        <div class="placeholder-card shadow-sm"></div>
       </div>
       <div class="col-12 col-md-4">
-        <div class="placeholder-card"></div>
+        <div class="placeholder-card shadow-sm"></div>
       </div>
       <div class="col-12 col-md-4">
-        <div class="placeholder-card"></div>
+        <div class="placeholder-card shadow-sm"></div>
       </div>
     </div>
 
-    <div class="placeholder-panel"></div>
+    <div class="placeholder-panel shadow-sm"></div>
   </div>
 </template>
 
@@ -43,26 +43,16 @@ onMounted(() => {
 <style scoped>
 .placeholder-card,
 .placeholder-panel {
-  border: 1px solid var(--app-border);
-  border-radius: 0.3rem;
-  background: var(--app-surface);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--app-surface);
+  border: 1px dashed var(--app-border);
 }
 
 .placeholder-card {
-  min-height: 220px;
+  min-height: 145px;
 }
 
 .placeholder-panel {
   min-height: 520px;
-}
-
-@media (max-width: 768px) {
-  .placeholder-card {
-    min-height: 160px;
-  }
-
-  .placeholder-panel {
-    min-height: 360px;
-  }
 }
 </style>

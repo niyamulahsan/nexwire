@@ -1,40 +1,43 @@
 <!-- ./src/resources/src/pages/auth/forgetPassword.vue -->
 
 <template>
-  <div class="container position-absolute start-50 top-50 translate-middle">
-    <div class="auth col-12 col-sm-9 col-md-7 col-lg-5 col-xl-4 mx-auto py-5">
-      <div class="card card-body border-0">
-        <div class="d-block mb-2 text-center">
-          <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 60px;">
-        </div>
-        <h4 class="text-center">Forget Password</h4>
-        <p v-if="message" class="text-center alert py-1 mt-2" :class="isError ? 'alert-danger text-danger' : 'alert-success text-success'">
-          {{ message }}
-        </p>
-        <form id="formAuthentication" @submit.prevent="onSubmit">
-          <div class="mb-4">
-            <Input
-              id="email"
-              v-model="form.data.email"
-              type="email"
-              label="email"
-              placeholder="Enter your email..."
-              :err="form.errors.email"
-              focus
-              must
-            />
+  <main class="container-fluid d-flex justify-content-center align-items-center vh-100" style="width: 24rem;">
+    <div class="row">
+      <div class="col-12">
+        <div class="card card-body border-0 bg-transparent">
+          <div class="text-center mb-2">
+            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px" />
+            <h5 class="text-uppercase mt-2">Forget Password</h5>
           </div>
-          <Button type="submit" label="Send Reset Link" class="btn btn-primary w-100" icon="bi bi-send ms-2" :disabled="processing" />
-        </form>
-        <div class="text-center mt-2">
-          <router-link to="/login">
-            <i class="bx bx-chevron-left scaleX-n1-rtl me-1"></i>
-            <span>Back to login</span>
-          </router-link>
+          <p
+            v-if="message"
+            class="text-center alert py-1 mb-2"
+            :class="isError ? 'alert-danger text-danger' : 'alert-success text-success'"
+          >
+            {{ message }}
+          </p>
+          <form id="formAuthentication" @submit.prevent="onSubmit">
+            <div class="d-flex mb-2">
+              <Input type="email" id="email" v-model="form.data.email" placeholder="Enter your email..." focus />
+              <Button
+                type="submit"
+                label="Link"
+                class="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2"
+                icon="bi bi-send"
+                :disabled="processing"
+              />
+            </div>
+          </form>
+          <div class="text-start">
+            <router-link to="/login" class="text-decoration-none">
+              <i class="bi bi-chevron-left"></i>
+              <span>Back to login</span>
+            </router-link>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup lang="ts">
@@ -60,7 +63,7 @@ const onSubmit = async () => {
   await form.postWith({
     fetcher: (body) => auth.forgotPassword(body as ForgotPayload),
     transform: (data) => ({
-      email: String(data.email || "").trim()
+      email: String(data.email || "").trim(),
     }),
     onSuccess: (res) => {
       isError.value = false;
@@ -70,7 +73,7 @@ const onSubmit = async () => {
     onError: (_errors, error) => {
       isError.value = true;
       message.value = error instanceof Error ? error.message : "Failed to process request";
-    }
+    },
   });
 };
 </script>

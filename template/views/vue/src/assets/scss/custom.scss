@@ -1,0 +1,197 @@
+@use "sass:map";
+@use "./palette" as palette;
+
+@use "bootstrap/scss/bootstrap" as * with (
+  $primary: map.get(palette.$light-palette, "primary"),
+  $secondary: map.get(palette.$light-palette, "secondary"),
+  $success: map.get(palette.$light-palette, "success"),
+  $info: map.get(palette.$light-palette, "info"),
+  $warning: map.get(palette.$light-palette, "warning"),
+  $danger: map.get(palette.$light-palette, "danger"),
+  $body-bg: map.get(palette.$light-palette, "body-bg"),
+  $body-color: map.get(palette.$light-palette, "body-color"),
+  $border-color: map.get(palette.$light-palette, "border"),
+  $link-color: map.get(palette.$light-palette, "link"),
+  $link-hover-color: map.get(palette.$light-palette, "link-hover")
+);
+
+@use "./theme";
+@use "./fonts";
+@use "./base";
+@use "./layout";
+@use "./scrollbar";
+@use "./datatable";
+
+@media print {
+  /***************
+   GLOBAL RESET
+  ***************/
+  html,
+  body,
+  #app,
+  .wrapper,
+  .app-main,
+  main,
+  .card {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: #ffffff !important;
+    color: #000000 !important;
+
+    /* kill theme variables (dark mode fix) */
+    --app-bg: #ffffff !important;
+    --app-surface: #ffffff !important;
+    --app-text: #000000 !important;
+    --app-text-muted: #000000 !important;
+    --bs-body-bg: #ffffff !important;
+    --bs-body-color: #000000 !important;
+    --bs-card-bg: #ffffff !important;
+    --bs-card-color: #000000 !important;
+    --bs-table-bg: #ffffff !important;
+    --bs-table-color: #000000 !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .table {
+    margin-bottom: 0 !important;
+  }
+
+  /***************
+    REMOVE NON-PRINT ELEMENTS
+  ***************/
+  .app-main > header,
+  .app-main > footer,
+  #appSidebar,
+  .sidebar-toggle {
+    display: none !important;
+  }
+
+  /* remove sidebar column/gap in current grid layout */
+  .wrapper {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    overflow: visible !important;
+    font-size: 12px !important;
+  }
+
+  .app-main {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  /***************
+    PRINT UTILITY RESET
+  ***************/
+  .pp-0,
+  .pm-0 {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  @each $name, $size in $spacers {
+    /* Padding */
+    .pp-#{$name} {
+      padding: $size !important;
+    }
+
+    .ppt-#{$name} {
+      padding-top: $size !important;
+    }
+
+    .ppe-#{$name} {
+      padding-right: $size !important;
+    }
+
+    .ppb-#{$name} {
+      padding-bottom: $size !important;
+    }
+
+    .pps-#{$name} {
+      padding-left: $size !important;
+    }
+
+    /* Margin */
+    .pm-#{$name} {
+      margin: $size !important;
+    }
+
+    .pmt-#{$name} {
+      margin-top: $size !important;
+    }
+
+    .pme-#{$name} {
+      margin-right: $size !important;
+    }
+
+    .pmb-#{$name} {
+      margin-bottom: $size !important;
+    }
+
+    .pms-#{$name} {
+      margin-left: $size !important;
+    }
+  }
+
+  /* Remove all card borders completely */
+  .card.border,
+  .card-body,
+  .card-body.border {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /***************
+    RESPONSIVE TABLE FIX
+    (NO SCROLL, SHRINK TO FIT)
+  ***************/
+  .table-responsive {
+    overflow: visible !important;
+  }
+
+  .table-responsive > table {
+    width: 100% !important;
+    table-layout: fixed !important;
+  }
+
+  .table-responsive th,
+  .table-responsive td {
+    padding: 2px 4px !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+  }
+
+  /***************
+    PAGE BREAK & TABLE SPLIT FIX
+  ***************/
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  tr,
+  th,
+  td {
+    page-break-inside: avoid !important;
+    /* do not split ROWS */
+    break-inside: avoid-page !important;
+    page-break-after: auto !important;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "vuets",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "build:ui": "npm run typecheck && vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@unhead/vue": "^3.5.5",
+    "@vuepic/vue-datepicker": "^14.0.0",
+    "@vueuse/core": "^14.4.0",
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "lodash-es": "^4.18.1",
+    "luxon": "^3.7.2",
+    "pinia": "^4.1.0",
+    "sass": "^1.109.0",
+    "socket.io-client": "^4.8.4",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1",
+    "vue-select": "^4.0.0-beta.6"
+  },
+  "devDependencies": {
+    "@types/bootstrap": "^5.2.11",
+    "@types/lodash-es": "^4.17.12",
+    "@types/luxon": "^3.7.1",
+    "@types/node": "^26.6.12",
+    "@vitejs/devtools": "^0.9.2",
+    "@vitejs/devtools-rolldown": "^0.9.2",
+    "@vitejs/devtools-vite": "^0.9.2",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3",
+    "vue-tsc": "^3.4.1"
+  }
+}

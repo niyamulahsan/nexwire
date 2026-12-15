@@ -36,7 +36,7 @@ interface SelectProps {
 const $attrs = useAttrs();
 const props = withDefaults(defineProps<SelectProps>(), {
   defaultValue: null,
-  resetKey: null
+  resetKey: null,
 });
 
 // vue3.4 way
@@ -187,7 +187,7 @@ const field = reactive<{ all: AnyRecord[]; val: SelectValue; page: number; size:
   all: [],
   val: "",
   page: 0,
-  size: 10
+  size: 10,
 });
 const fieldData = ref<AnyRecord>({});
 
@@ -260,7 +260,7 @@ const fetchedDropdown = async (search: string, pack: FetchPack | null = null) =>
       !field.all.some(
         (o) =>
           o != null &&
-          ((o as { id?: unknown; title?: unknown }).id ?? (o as { id?: unknown; title?: unknown }).title ?? JSON.stringify(o)) === key
+          ((o as { id?: unknown; title?: unknown }).id ?? (o as { id?: unknown; title?: unknown }).title ?? JSON.stringify(o)) === key,
       )
     ) {
       field.all = [...field.all, opt];
@@ -321,7 +321,7 @@ watch(
     await callParentFetched("", { reload: true });
     pinLastSearchRows();
     skipNextSearch.value = false; // allow subsequent empty-searches (backspace-to-empty)
-  }
+  },
 );
 
 defineExpose({ field, fieldData, fetchedDropdown, reload });
@@ -342,7 +342,7 @@ const hoodHtml = computed(() => (props.hood === false || props.hood == null ? ""
       <div
         class="text-uppercase w-100 text-end text-primary fw-semibold"
         :class="{ 'd-none': !props.hood }"
-        style="font-size: 12px; margin-top: 0.15rem;"
+        style="font-size: 12px; margin-top: 0.15rem"
         v-html="hoodHtml"
       ></div>
     </label>
@@ -362,7 +362,7 @@ const hoodHtml = computed(() => (props.hood === false || props.hood == null ? ""
         <li v-show="hasNextPage" ref="load" class="loader">More...</li>
       </template>
     </v-select>
-    <div class="form-text text-danger" :class="{ 'd-none': !props.err }" style="font-size: 0.8rem;">
+    <div class="form-text text-danger" :class="{ 'd-none': !props.err }" style="font-size: 0.8rem">
       {{ props.err }}
     </div>
   </div>

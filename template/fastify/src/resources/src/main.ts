@@ -10,17 +10,15 @@ import { PulsePlugin } from "@/plugins/pulse";
 import App from "./App.vue";
 import router from "./router";
 
+import "bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
-import "@/assets/scss/custom.scss";
-import * as bootstrap from "bootstrap";
-
-(window as any).bootstrap = bootstrap;
+import "bootstrap-icons/font/bootstrap-icons.min.css";
+import "./assets/scss/custom.scss";
 
 const app = createApp(App);
 const pinia = createPinia();
 const head = createHead({
-  init: [{ titleTemplate: (title) => (title ? `${title} | nexwire` : "nexwire") }]
+  init: [{ titleTemplate: (title) => (title ? `${title} | Nexwire` : "Nexwire") }],
 });
 
 app.use(pinia);
