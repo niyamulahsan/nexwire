@@ -65,7 +65,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   col: 1,
-  row: 1,
+  row: 1
 });
 
 const $attrs = useAttrs();

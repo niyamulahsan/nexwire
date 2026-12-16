@@ -44,7 +44,7 @@ interface ModalProps {
 
 const props = withDefaults(defineProps<ModalProps>(), {
   title: "",
-  size: "md",
+  size: "md"
 });
 
 const modal = ref<HTMLElement | null>(null);
