@@ -1,33 +1,33 @@
 // Cross-browser custom scrollbar (Chrome/Edge/Safari + Firefox).
 // Uses theme tokens so it adapts to light/dark mode automatically.
 
-// * {
-//   // Firefox
-//   scrollbar-width: thin;
-//   scrollbar-color: var(--app-muted) var(--app-surface-alt);
+* {
+  //   // Firefox
+  //   scrollbar-width: thin;
+  //   scrollbar-color: var(--app-muted) var(--app-surface-alt);
 
-//   // WebKit / Blink (Chrome, Edge, Safari, Opera)
-//   &::-webkit-scrollbar {
-//     width: 4px;
-//     height: 4px;
-//   }
+  // WebKit / Blink (Chrome, Edge, Safari, Opera)
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
 
-//   &::-webkit-scrollbar-track {
-//     background: var(--app-surface-alt);
-//   }
+  &::-webkit-scrollbar-track {
+    background: var(--app-surface-alt);
+  }
 
-//   &::-webkit-scrollbar-thumb {
-//     background: var(--app-muted);
-//     border-radius: 0.375rem;
+  &::-webkit-scrollbar-thumb {
+    background: var(--app-border);
+    border-radius: 0.375rem;
 
-//     &:hover {
-//       background: var(--app-secondary);
-//     }
-//   }
-// }
+    &:hover {
+      background: var(--app-secondary);
+    }
+  }
+}
 
 // Sidebar / accordion scrollbar (thinner like wallet)
-.wrapper > aside .offcanvas-body {
+.wrapper>aside .offcanvas-body {
   @supports (-moz-appearance: none) {
     scrollbar-width: thin;
     scrollbar-color: var(--app-muted) var(--app-surface-alt);

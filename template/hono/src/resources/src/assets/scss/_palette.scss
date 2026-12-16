@@ -23,15 +23,18 @@ $light-palette: (
   // Surfaces & text
   "body-bg": #f5f5f9,
   "body-color": #212529,
-  "surface": #ffffff, // #ffffff
+  "surface": #ffffff,
+  // #ffffff
   "surface-alt": #f8f9fa,
-  "border": #bdbdbd, // #dee2e6
+  "border": #bdbdbd,
+  // #dee2e6
   "muted": #6c757d,
 
   // Links
   "link": #0d6efd,
-  "link-hover": #212529, // #0a58ca
-) !default;
+  "link-hover": #212529,
+  // #0a58ca
+  ) !default;
 
 /// Dark mode palette
 $dark-palette: (
@@ -54,7 +57,7 @@ $dark-palette: (
   // Links
   "link": #6ea8fe,
   "link-hover": #8bb9fe,
-) !default;
+  ) !default;
 
 // ------------------------------------------------------------
 // Optional preset example (uncomment & assign to use):
