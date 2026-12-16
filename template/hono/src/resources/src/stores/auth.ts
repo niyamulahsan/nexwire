@@ -1,6 +1,6 @@
 // ./src/resources/src/stores/auth.ts
 
-import axios from "axios";
+import { axios } from "@/plugins/axios";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { type AuthUser, clearUser, setUser } from "@/composables/useAuth";

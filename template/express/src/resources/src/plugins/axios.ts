@@ -30,4 +30,9 @@ axios.interceptors.response.use(
   }
 );
 
+const http = axios.create({
+  withCredentials: false,
+});
+
+export { axios, http };
 export default axios;

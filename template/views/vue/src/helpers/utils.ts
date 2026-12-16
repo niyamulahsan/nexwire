@@ -1,6 +1,6 @@
 // ./src/resources/src/helpers/utils.ts
 
-import axios from "axios";
+import { axios } from "@/plugins/axios";
 import { DateTime } from "luxon";
 
 declare const route: (name: string, params?: Record<string, unknown>) => string;
