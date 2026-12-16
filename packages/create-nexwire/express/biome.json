@@ -19,7 +19,10 @@
     "bracketSameLine": false
   },
   "files": {
-    "includes": ["**", "!**/node_modules"]
+    "includes": [
+      "**",
+      "!**/node_modules"
+    ]
   },
   "linter": {
     "rules": {
@@ -66,13 +69,20 @@
   },
   "overrides": [
     {
-      "includes": ["**/*.{js,mjs,cjs,ts,tsx,vue}"],
+      "includes": [
+        "**/*.{js,mjs,cjs,ts,tsx,vue}"
+      ],
       "javascript": {
-        "globals": ["exports", "location"]
+        "globals": [
+          "exports",
+          "location"
+        ]
       }
     },
     {
-      "includes": ["src/database/schema.ts"],
+      "includes": [
+        "src/database/schema.ts"
+      ],
       "assist": {
         "actions": {
           "source": {
@@ -82,7 +92,9 @@
       }
     },
     {
-      "includes": ["src/resources/src/assets/css/styles.css"],
+      "includes": [
+        "src/resources/src/assets/css/styles.css"
+      ],
       "linter": {
         "rules": {
           "suspicious": {
@@ -90,6 +102,37 @@
           },
           "style": {
             "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/resources/src/**/*.{ts,vue,js,mjs,cjs}"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "axios": "Use { axios, http } from '@/plugins/axios' (axios=app client, http=clean/external). Only plugins/axios.ts may import 'axios'."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/resources/src/plugins/axios.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
           }
         }
       }
@@ -101,7 +144,12 @@
         "organizeImports": {
           "level": "on",
           "options": {
-            "groups": [":NODE:", ":PACKAGE:", ":ALIAS:", ":PATH:"]
+            "groups": [
+              ":NODE:",
+              ":PACKAGE:",
+              ":ALIAS:",
+              ":PATH:"
+            ]
           }
         }
       }

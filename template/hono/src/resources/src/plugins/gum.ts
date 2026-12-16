@@ -1,8 +1,8 @@
 // ./src/resources/src/plugins/gum.ts
 
 import { useStorage } from "@vueuse/core";
-import type { AxiosError, AxiosProgressEvent, AxiosResponse } from "axios";
 import { axios } from "@/plugins/axios";
+import type { AxiosError, AxiosProgressEvent, AxiosResponse } from "@/plugins/axios";
 import type { App } from "vue";
 import { computed, nextTick, reactive, ref, toRaw } from "vue";
 import { type LocationQueryRaw, useRoute, useRouter } from "vue-router";

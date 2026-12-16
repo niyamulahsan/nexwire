@@ -1,6 +1,7 @@
 // ./src/resources/src/plugins/axios.ts
 
 import axios from "axios";
+export type { AxiosError, AxiosInstance, AxiosProgressEvent, AxiosResponse } from "axios";
 
 // clean/plain axios instance (no app baseURL/headers/interceptor/credentials)
 const http = axios.create();
