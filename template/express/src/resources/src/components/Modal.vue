@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
   bsModal = null;
 });
 
-defineExpose({ open, close });
+defineExpose<{ open: () => void; close: () => void }>({ open, close });
 </script>
 
 <style lang="scss" scoped></style>

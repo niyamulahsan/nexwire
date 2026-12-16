@@ -56,11 +56,21 @@
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 
-defineOptions({ inheritAttrs: false });
+defineOptions({ name: "DataTableSkeleton", inheritAttrs: false });
+
+interface Props {
+  col?: number | string;
+  row?: number | string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  col: 1,
+  row: 1,
+});
 
 const $attrs = useAttrs();
-const colCount = computed(() => Number($attrs.col ?? 1));
-const rowCount = computed(() => Number($attrs.row ?? 1));
+const colCount = computed(() => Number(props.col ?? $attrs.col ?? 1));
+const rowCount = computed(() => Number(props.row ?? $attrs.row ?? 1));
 </script>
 
 <style lang="scss" scoped>

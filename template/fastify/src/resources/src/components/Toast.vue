@@ -48,7 +48,7 @@ const toastme = (msg: string, bg: string) => {
   Toast.getOrCreateInstance(notify.value).show();
 };
 
-defineExpose({ toastme });
+defineExpose<{ toastme: (msg: string, bg: string) => void }>({ toastme });
 </script>
 
 <style lang="scss" scoped></style>
