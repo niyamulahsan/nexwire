@@ -432,7 +432,7 @@ Critical guardrails (inline, non-negotiable):
 
 Full frontend rules/examples + component/plugin contracts: `src/resources/AGENTS.md`.
 
-## 11. The `@/` alias — enforced
+## 9. The `@/` alias — enforced
 
 | Context                 | `@/` resolves to     |
 | ----------------------- | -------------------- |
@@ -448,7 +448,7 @@ Never:
   `@/components/Button.vue`.
 - A same-folder sibling import (`./post.js`) is allowed.
 
-## 12. Commands
+## 10. Commands
 
 ```bash
 npm run dev                                  # API + UI + queue in one process
@@ -474,7 +474,7 @@ https://niyamulahsan.github.io/nexwire/cli/reference
 Use `--path=<panel>` to nest a module under a panel
 (`module:make blog --path=admin` → `src/modules/admin/blog`).
 
-## 13. Before you say "done"
+## 11. Before you say "done"
 
 Run these and fix every failure:
 
