@@ -2,6 +2,9 @@
 
 import axios from "axios";
 
+// clean/plain axios instance (no app baseURL/headers/interceptor/credentials)
+const http = axios.create();
+
 if (import.meta.env.VITE_API_URL) {
   axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 }
@@ -30,9 +33,4 @@ axios.interceptors.response.use(
   }
 );
 
-const http = axios.create({
-  withCredentials: false,
-});
-
 export { axios, http };
-export default axios;
