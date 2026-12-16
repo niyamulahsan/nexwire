@@ -419,34 +419,38 @@ Never use `notify` for something the user does not need to see. Use `broadcast` 
 
 ## 8. Frontend — pages and components
 
-UI is Vue 3 + Pinia + Vue Router under `src/resources/` (`@/` = `src/resources/src/`).  
-**For component/plugin contracts (props/events/slots/expose), follow `src/resources/AGENTS.md`.**
+UI is Vue 3 + Pinia + Vue Router under `src/resources/` (`@/` = `src/resources/src/`).
+Component/plugin contracts (exact props/events/slots/expose): see `src/resources/AGENTS.md`.
 
-- Reuse `@/components/**` (Button/Href, Input/InputPasswordToggle/InputGroup/TextArea/Checkbox/Switch, Select, Datepicker, DataTable, Modal/Toast/Spinner, Pagebar/Refresh). Don’t hand-roll existing controls.
+- Reuse `@/components/**` (Button/Href, Input/InputPasswordToggle/InputGroup/TextArea/Checkbox/Switch, Select, Datepicker, DataTable, Modal/Toast/Spinner, Pagebar/Refresh). Do not hand-roll these controls.
 - Page = `src/resources/src/pages/<feature>/index.vue`; register lazy route in `src/resources/src/router/index.ts` (`dashlayout` + `meta.requiresAuth`, or `authlayout` + `guestOnly`).
-- Set titles: `useHead({ title: "..." })` + `<Pagebar title="..." />`.
-- Forms submit via store/gum (`form.postWith/putWith/patchWith/deleteWith(...)`); use `form.data/errors/processing/reset()`. **No axios in pages/components.**
-- No pure functions in components (pure -> `@/helpers/`, reactive shared -> `@/composables/`). Register new global plugins in `main.ts`.
+- Set title via `useHead({ title: "..." })` and in-app header via `<Pagebar title="..." />`.
+- Forms submit through store actions via gum: `const form = useGum(defaults).form; form.postWith/putWith/patchWith/deleteWith({ fetcher, transform, onSuccess, onError })`. Use `form.data`, `form.errors`, `form.processing`, `form.reset()`.
+- No axios in pages; no pure function in components (pure -> `@/helpers/`, reactive shared -> `@/composables/`).
+- Do not add a global plugin without registering it in `main.ts`.
 
 ## 9. Frontend — stores
 
-One Pinia store per resource: `src/resources/src/stores/<name>.ts`. Store owns API/state/actions.
+One store per resource at `src/resources/src/stores/<name>.ts` (Pinia). Keep request logic in store actions.
 
-- Use shared `@/plugins/axios` (not `fetch`). Return consumed payloads (`response.data.data` for reads, `response.data.message` for writes), not raw axios response.
-- List actions expose/set loading. Typical actions: `index/show/store/update/destroy`.
+- Use shared axios plugin (`@/plugins/axios`), not `fetch`.
+- Return what the page consumes (`response.data.data` for reads/lists, `response.data.message` for writes), not raw axios response.
+- List fetches expose/set loading flag.
+- Typical actions: `index/show/store/update/destroy`.
 
 ## 10. Frontend — passing data and handlers down
 
 Pages own state/network calls. Child components are dumb (props in, typed handlers/refs out).
 
-- Pass typed props/handlers (`:data="rows" :edit="edit"`); never `Function`/`any`.
-- Children must not import stores/axios/gum or call dialog/toast/pulse. Child asks parent to refetch via callback (`fetch`/`onSaved`).
+- Pass data/handlers as props (`:data="rows"`, `:edit="edit"`); type handlers (never `Function`/`any`).
+- Children do not import stores, `@/plugins/axios`, services, `useGum`, or call `dialog`/`toast`/`pulse`.
+- Child triggers refetch via prop callback (`fetch`/`onSaved`); bulk selection stays in child, page owns confirm/toast/store call.
 
-**DataTable (must follow):**
-- Pass paginator object to `data` (`{ data, current_page, last_page, per_page, total, path }`), not a bare array; also pass `search` and `option`.
-- **Fetcher mode (preferred):** `:fetcher="store.index"`. Page does one `onMounted` load and **must not** `watch(route.query)` (double fetch).
-- **URL mode (no `:fetcher`):** DataTable updates query (`skipFetch: true`); page watches `route.query` and refetches.
-- Both modes preserve filters/`page/size/search` and scroll position. Don’t reimplement per page.
+DataTable rules (important):
+- Pass paginator object `data` (`{ data, current_page, last_page, per_page, total, path }`), not a bare array; also pass `search` and `option`.
+- Prefer fetcher mode: `:fetcher="store.index"` (DataTable owns search/page/size fetch via gum). Page does one `onMounted` load and **must not** also `watch(route.query)` (double fetch).
+- URL mode (no `:fetcher`): DataTable rewrites query (`skipFetch: true`); page watches `route.query` and refetches.
+- Both modes preserve query filters/`page/size/search` and keep scroll position on page changes. Do not reimplement per page.
 
 ## 11. The `@/` alias — enforced
 
