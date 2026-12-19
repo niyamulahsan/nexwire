@@ -1,0 +1,162 @@
+// ./src/stores/admin-ui.ts
+
+import { Offcanvas } from "bootstrap";
+import { defineStore } from "pinia";
+import { computed, ref } from "vue";
+
+const THEME_KEY = "bs-theme";
+const SIDEBAR_COLLAPSE_KEY = "sidebar-open-collapses";
+const SIDEBAR_SCROLL_KEY = "sidebar-scroll-top";
+type ThemeMode = "light" | "dark";
+
+export const useAdminUiStore = defineStore("admin-ui", () => {
+  // --- theme (Bootstrap 5.3 data-bs-theme) ---
+  const themeMode = ref<ThemeMode>("dark");
+
+  const themeIcon = computed(() => (themeMode.value === "dark" ? "bi bi-sun" : "bi bi-moon-stars"));
+
+  const applyTheme = (mode: ThemeMode) => {
+    themeMode.value = mode;
+    document.documentElement.setAttribute("data-bs-theme", mode);
+    localStorage.setItem(THEME_KEY, mode);
+  };
+
+  const toggleTheme = () => {
+    applyTheme(themeMode.value === "dark" ? "light" : "dark");
+  };
+
+  const initTheme = () => {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") {
+      applyTheme(saved);
+      return;
+    }
+    const current = document.documentElement.getAttribute("data-bs-theme");
+    applyTheme(current === "light" ? "light" : "dark");
+  };
+
+  // --- sidebar (desktop collapse + mobile offcanvas) ---
+  const sidebarCollapsed = ref(false);
+
+  const toggleSidebar = () => {
+    const isMobile = window.innerWidth < 992;
+    const sidebarEl = document.getElementById("appSidebar");
+
+    if (isMobile) {
+      if (!sidebarEl) return;
+      Offcanvas.getOrCreateInstance(sidebarEl).toggle();
+      return;
+    }
+
+    sidebarCollapsed.value = !sidebarCollapsed.value;
+  };
+
+  const closeSidebar = () => {
+    const isMobile = window.innerWidth < 992;
+    if (isMobile) {
+      const sidebarEl = document.getElementById("appSidebar");
+      if (sidebarEl) Offcanvas.getOrCreateInstance(sidebarEl).hide();
+      return;
+    }
+    sidebarCollapsed.value = true;
+  };
+
+  // --- sidebar accordion persistence ---
+  const sidebarOpenCollapseIds = ref<string[]>([]);
+  const sidebarScrollTop = ref(0);
+  let sidebarAccordionEl: HTMLElement | null = null;
+  let sidebarScrollListener: (() => void) | null = null;
+
+  const loadSidebarCollapseIds = () => {
+    try {
+      const raw = localStorage.getItem(SIDEBAR_COLLAPSE_KEY);
+      sidebarOpenCollapseIds.value = raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      sidebarOpenCollapseIds.value = [];
+    }
+  };
+
+  const persistSidebarCollapseIds = () => {
+    localStorage.setItem(SIDEBAR_COLLAPSE_KEY, JSON.stringify(sidebarOpenCollapseIds.value));
+  };
+
+  const setSidebarCollapseOpen = (id: string, open: boolean) => {
+    const ids = new Set(sidebarOpenCollapseIds.value);
+    if (open) ids.add(id);
+    else ids.delete(id);
+    sidebarOpenCollapseIds.value = Array.from(ids);
+    persistSidebarCollapseIds();
+  };
+
+  const restoreSidebarCollapseState = () => {
+    sidebarOpenCollapseIds.value.forEach((id) => {
+      const collapse = document.getElementById(id);
+      if (!collapse) return;
+      collapse.classList.add("show");
+      const trigger = document.querySelector(`[data-bs-target="#${id}"]`);
+      if (trigger instanceof HTMLElement) {
+        trigger.classList.remove("collapsed");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  };
+
+  const onSidebarCollapseShown = (event: Event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target?.id) return;
+    setSidebarCollapseOpen(target.id, true);
+  };
+
+  const onSidebarCollapseHidden = (event: Event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target?.id) return;
+    setSidebarCollapseOpen(target.id, false);
+  };
+
+  const initSidebarCollapsePersistence = () => {
+    loadSidebarCollapseIds();
+    restoreSidebarCollapseState();
+
+    const sidebarAccordion = document.querySelector("#accordion-sidebar") ?? document.querySelector(".sidebar .accordion");
+    if (sidebarAccordion instanceof HTMLElement) {
+      const storedTop = Number(localStorage.getItem(SIDEBAR_SCROLL_KEY) || "0");
+      sidebarScrollTop.value = Number.isFinite(storedTop) ? storedTop : 0;
+      sidebarAccordion.scrollTop = sidebarScrollTop.value;
+
+      sidebarAccordionEl = sidebarAccordion;
+      sidebarScrollListener = () => {
+        sidebarScrollTop.value = sidebarAccordion.scrollTop;
+        localStorage.setItem(SIDEBAR_SCROLL_KEY, String(sidebarScrollTop.value));
+      };
+
+      sidebarAccordion.addEventListener("scroll", sidebarScrollListener, { passive: true });
+    }
+
+    document.addEventListener("shown.bs.collapse", onSidebarCollapseShown);
+    document.addEventListener("hidden.bs.collapse", onSidebarCollapseHidden);
+  };
+
+  const cleanupSidebarCollapsePersistence = () => {
+    if (sidebarAccordionEl && sidebarScrollListener) {
+      sidebarAccordionEl.removeEventListener("scroll", sidebarScrollListener);
+    }
+    sidebarAccordionEl = null;
+    sidebarScrollListener = null;
+    document.removeEventListener("shown.bs.collapse", onSidebarCollapseShown);
+    document.removeEventListener("hidden.bs.collapse", onSidebarCollapseHidden);
+  };
+
+  return {
+    themeMode,
+    themeIcon,
+    applyTheme,
+    toggleTheme,
+    initTheme,
+    sidebarCollapsed,
+    toggleSidebar,
+    closeSidebar,
+    sidebarOpenCollapseIds,
+    initSidebarCollapsePersistence,
+    cleanupSidebarCollapsePersistence,
+  };
+});

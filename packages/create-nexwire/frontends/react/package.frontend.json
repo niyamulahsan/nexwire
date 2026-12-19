@@ -1,0 +1,45 @@
+{
+  "frontend": "react",
+  "removeDependencies": [
+    "vue",
+    "vue-router",
+    "pinia",
+    "@unhead/vue",
+    "@vitejs/plugin-vue",
+    "vue-select",
+    "@vuepic/vue-datepicker",
+    "@vueuse/core",
+    "lodash-es"
+  ],
+  "removeDevDependencies": [
+    "vue-tsc",
+    "@types/lodash-es"
+  ],
+  "scripts": {
+    "build:ui": "npm run typecheck:ui && node src/framework/maker-cli/runtime/build-ui.mjs",
+    "typecheck:ui": "tsc --noEmit -p src/resources/tsconfig.json"
+  },
+  "dependencies": {
+    "@unhead/react": "^2.1.19",
+    "@vitejs/plugin-react": "^6.0.1",
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "luxon": "^3.7.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0",
+    "sass": "^1.109.0",
+    "socket.io-client": "^4.8.4",
+    "vite": "^8.4.3",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/bootstrap": "^5.2.11",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^25.9.9",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "typescript": "^6.0.3"
+  }
+}

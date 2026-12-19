@@ -1,0 +1,97 @@
+@use "sass:map";
+@use "sass:color";
+@use "./palette" as palette;
+
+$light-palette: palette.$light-palette;
+$dark-palette: palette.$dark-palette;
+
+/// Convert a color to "r, g, b" string for Bootstrap's *-rgb vars.
+@function to-rgb($value) {
+  @return "#{color.channel($value, "red", $space: rgb)}, #{color.channel($value, "green", $space: rgb)}, #{color.channel($value, "blue", $space: rgb)}";
+}
+
+/// Emit theme CSS variables for a palette map.
+@mixin emit-theme($palette) {
+  $primary: map.get($palette, "primary");
+  $secondary: map.get($palette, "secondary");
+  $success: map.get($palette, "success");
+  $info: map.get($palette, "info");
+  $warning: map.get($palette, "warning");
+  $danger: map.get($palette, "danger");
+  $body-bg: map.get($palette, "body-bg");
+  $body-color: map.get($palette, "body-color");
+  $surface: map.get($palette, "surface");
+  $surface-alt: map.get($palette, "surface-alt");
+  $border: map.get($palette, "border");
+  $muted: map.get($palette, "muted");
+  $link: map.get($palette, "link");
+  $link-hover: map.get($palette, "link-hover");
+
+  // --- Bootstrap core tokens (picked up by Bootstrap components) ---
+  --bs-primary: #{$primary};
+  --bs-primary-rgb: #{to-rgb($primary)};
+  --bs-secondary: #{$secondary};
+  --bs-secondary-rgb: #{to-rgb($secondary)};
+  --bs-success: #{$success};
+  --bs-success-rgb: #{to-rgb($success)};
+  --bs-info: #{$info};
+  --bs-info-rgb: #{to-rgb($info)};
+  --bs-warning: #{$warning};
+  --bs-warning-rgb: #{to-rgb($warning)};
+  --bs-danger: #{$danger};
+  --bs-danger-rgb: #{to-rgb($danger)};
+
+  --bs-body-bg: #{$body-bg};
+  --bs-body-bg-rgb: #{to-rgb($body-bg)};
+  --bs-body-color: #{$body-color};
+  --bs-body-color-rgb: #{to-rgb($body-color)};
+  --bs-emphasis-color: #{$body-color};
+  --bs-emphasis-color-rgb: #{to-rgb($body-color)};
+
+  --bs-secondary-color: #{$muted};
+  --bs-secondary-color-rgb: #{to-rgb($muted)};
+  --bs-secondary-bg: #{$surface-alt};
+  --bs-secondary-bg-rgb: #{to-rgb($surface-alt)};
+  --bs-tertiary-color: #{color.mix($muted, $body-bg, 70%)};
+  --bs-tertiary-color-rgb: #{to-rgb(color.mix($muted, $body-bg, 70%))};
+  --bs-tertiary-bg: #{$surface-alt};
+  --bs-tertiary-bg-rgb: #{to-rgb($surface-alt)};
+
+  --bs-border-color: #{$border};
+  --bs-border-color-translucent: #{color.change($body-color, $alpha: 0.175)};
+
+  --bs-link-color: #{$link};
+  --bs-link-color-rgb: #{to-rgb($link)};
+  --bs-link-hover-color: #{$link-hover};
+  --bs-link-hover-color-rgb: #{to-rgb($link-hover)};
+
+  // --- App-level semantic tokens (use these in your own styles) ---
+  --app-primary: #{$primary};
+  --app-secondary: #{$secondary};
+  --app-success: #{$success};
+  --app-info: #{$info};
+  --app-warning: #{$warning};
+  --app-danger: #{$danger};
+
+  --app-body-bg: #{$body-bg};
+  --app-body-color: #{$body-color};
+  --app-surface: #{$surface};
+  --app-surface-alt: #{$surface-alt};
+  --app-border: #{$border};
+  --app-muted: #{$muted};
+  --app-link: #{$link};
+  --app-link-hover: #{$link-hover};
+}
+
+// Apply light palette by default (and when explicitly set to light).
+:root,
+[data-bs-theme="light"] {
+  @include emit-theme($light-palette);
+  color-scheme: light;
+}
+
+// Apply dark palette when Bootstrap dark mode is active.
+[data-bs-theme="dark"] {
+  @include emit-theme($dark-palette);
+  color-scheme: dark;
+}

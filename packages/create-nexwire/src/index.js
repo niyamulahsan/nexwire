@@ -19,8 +19,7 @@ function ask(query) {
 }
 
 // Keep this in sync with the packages/ directories shipped in the tarball and
-// with ENGINE_PREFIXES below. A future frontend adds its own list here and its
-// own prefix inside extractTarGz.
+// with ENGINE_PREFIXES below.
 const BACKENDS = [
   { value: "hono", label: "Hono", hint: "Hono-based HTTP layer and OpenAPI" },
   { value: "express", label: "Express", hint: "Express-based HTTP layer and OpenAPI" },
@@ -29,8 +28,19 @@ const BACKENDS = [
 
 const BACKEND_NAMES = BACKENDS.map((b) => b.value);
 
+const FRONTENDS = [
+  { value: "vue", label: "Vue", hint: "Default Vue 3 UI (stable)" },
+  { value: "react", label: "React", hint: "React UI (WIP)" }
+];
+
+const FRONTEND_NAMES = FRONTENDS.map((f) => f.value);
+
 function backendIndex(value) {
   return BACKENDS.findIndex((b) => b.value === String(value).toLowerCase());
+}
+
+function frontendIndex(value) {
+  return FRONTENDS.findIndex((f) => f.value === String(value).toLowerCase());
 }
 
 const useColor = Boolean(process.stdout.isTTY && !process.env.NO_COLOR);
@@ -66,7 +76,7 @@ async function selectOption(title, options, defaultIndex = 0) {
       const hint = option.hint ? `  ${paint(2, option.hint)}` : "";
       out.write(`${marker} ${label}${hint}\x1b[K\n`);
     });
-    out.write(`${paint(2, "Arrow keys choose, 1-2 jump, Enter confirm")}\n`);
+    out.write(`${paint(2, "Arrow keys choose, 1-9 jump, Enter confirm")}\n`);
   };
 
   render(true);
@@ -162,6 +172,8 @@ const ENGINE_PREFIXES = {
 function extractTarGz(tgzBuffer, destDir, engine) {
   const buf = gunzipSync(tgzBuffer);
   const prefix = ENGINE_PREFIXES[engine] || ENGINE_PREFIXES.hono;
+  const frontendsPrefix = "package/frontends/";
+  const frontendsTmp = join(destDir, ".nexwire-frontends");
   let offset = 0;
 
   while (offset < buf.length - 512) {
@@ -174,22 +186,71 @@ function extractTarGz(tgzBuffer, destDir, engine) {
 
     offset += 512;
 
-    if (name && name.startsWith(prefix)) {
-      const relativePath = name.slice(prefix.length);
-      if (relativePath) {
-        const fullPath = join(destDir, relativePath);
-        if (type === 48 || type === 0) {
-          const dir = dirname(fullPath);
-          if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-          writeFileSync(fullPath, buf.slice(offset, offset + size));
-        } else if (type === 53) {
-          if (!existsSync(fullPath)) mkdirSync(fullPath, { recursive: true });
-        }
+    const writeEntry = (base, relBase) => {
+      const relativePath = name.slice(base.length);
+      if (!relativePath) return;
+      const fullPath = join(relBase, relativePath);
+      if (type === 48 || type === 0) {
+        const dir = dirname(fullPath);
+        if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+        writeFileSync(fullPath, buf.slice(offset, offset + size));
+      } else if (type === 53) {
+        if (!existsSync(fullPath)) mkdirSync(fullPath, { recursive: true });
       }
-    }
+    };
+
+    if (name && name.startsWith(prefix)) writeEntry(prefix, destDir);
+    if (name && name.startsWith(frontendsPrefix)) writeEntry(frontendsPrefix, frontendsTmp);
 
     offset += Math.ceil(size / 512) * 512;
   }
+}
+
+function mergeFrontendPackage(targetPkgPath, manifestPath) {
+  if (!existsSync(targetPkgPath) || !existsSync(manifestPath)) return;
+  const pkg = JSON.parse(readFileSync(targetPkgPath, "utf-8"));
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf-8"));
+
+  pkg.scripts = { ...(pkg.scripts || {}), ...(manifest.scripts || {}) };
+  pkg.dependencies = { ...(pkg.dependencies || {}), ...(manifest.dependencies || {}) };
+  pkg.devDependencies = { ...(pkg.devDependencies || {}), ...(manifest.devDependencies || {}) };
+
+  for (const dep of manifest.removeDependencies || []) delete pkg.dependencies[dep];
+  for (const dep of manifest.removeDevDependencies || []) delete pkg.devDependencies[dep];
+
+  writeFileSync(targetPkgPath, JSON.stringify(pkg, null, 2) + "\n");
+}
+
+function applyFrontend(targetDir, frontend) {
+  if (!frontend || frontend === "vue") {
+    rmSync(join(targetDir, ".nexwire-frontends"), { recursive: true, force: true });
+    return; // engine templates are Vue by default
+  }
+
+  const localFrontends = join(__dirname, "..", "frontends", frontend);
+  const extractedFrontends = join(targetDir, ".nexwire-frontends", frontend);
+  const frontendDir = existsSync(localFrontends) ? localFrontends : extractedFrontends;
+  if (!existsSync(frontendDir)) {
+    console.warn(`Warning: frontend "${frontend}" assets not found; keeping default Vue UI.`);
+    rmSync(join(targetDir, ".nexwire-frontends"), { recursive: true, force: true });
+    return;
+  }
+
+  const resourcesDest = join(targetDir, "src", "resources");
+  rmSync(resourcesDest, { recursive: true, force: true });
+  mkdirSync(resourcesDest, { recursive: true });
+
+  for (const name of ["AGENTS.md", "index.html", "tsconfig.json", "vite.config.ts"]) {
+    const src = join(frontendDir, name);
+    if (existsSync(src)) cpSync(src, join(resourcesDest, name));
+  }
+  for (const dir of ["src", "public"]) {
+    const src = join(frontendDir, dir);
+    if (existsSync(src)) cpSync(src, join(resourcesDest, dir), { recursive: true });
+  }
+
+  mergeFrontendPackage(join(targetDir, "package.json"), join(frontendDir, "package.frontend.json"));
+  rmSync(join(targetDir, ".nexwire-frontends"), { recursive: true, force: true });
 }
 
 function fetchTarball(pkgName, pkgVersion) {
@@ -218,27 +279,33 @@ async function main() {
   const args = process.argv.slice(2);
   const yes = args.includes("--yes") || args.includes("-y");
   const engineArg = args.find((a) => a.startsWith("--engine="));
+  const frontendArg = args.find((a) => a.startsWith("--frontend="));
   let projectName = args.find((a) => !a.startsWith("--"));
 
-  // --help works even with --engine set, and before any prompt or network call.
+  // --help works even with flags set, and before any prompt or network call.
   if (args.includes("--help") || args.includes("-h")) {
     console.log(`create-nexwire v${version}`);
     console.log();
     console.log("Usage:");
-    console.log("  npm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--yes]");
-    console.log("  pnpm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--yes]");
-    console.log("  bun create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--yes]");
-    console.log("  npx create-nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--yes]");
+    console.log("  npm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
+    console.log("  pnpm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
+    console.log("  bun create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
+    console.log("  npx create-nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
     console.log();
     console.log("Options:");
     console.log("  --engine=<hono|express|fastify>  Backend to scaffold. Asked interactively when omitted.");
-    console.log("  -y, --yes                Skip prompts and accept the defaults (requires a project name).");
-    console.log("  -h, --help               Show this help.");
+    console.log("  --frontend=<vue|react>           Frontend to scaffold. Asked interactively when omitted.");
+    console.log("  -y, --yes                        Skip prompts and accept defaults (requires a project name).");
+    console.log("  -h, --help                       Show this help.");
     console.log();
     console.log("Backends:");
     console.log("  hono     (default) Hono-based HTTP layer and OpenAPI");
     console.log("  express  Express-based HTTP layer and OpenAPI");
     console.log("  fastify  Fastify-based HTTP layer and OpenAPI");
+    console.log();
+    console.log("Frontends:");
+    console.log("  vue      (default) Vue 3 UI (stable)");
+    console.log("  react    React UI (WIP)");
     console.log();
     console.log("Tip:");
     console.log("  Use '.' to scaffold into the current directory (must be empty).");
@@ -254,6 +321,19 @@ async function main() {
     const engine = engineArg.split("=")[1].toLowerCase();
     if (backendIndex(engine) === -1) {
       console.error(`Error: Unknown engine "${engine}". Supported backends: ${BACKEND_NAMES.join(", ")}.`);
+      process.exit(1);
+    }
+  }
+
+  if (frontendArg === undefined && args.includes("--frontend")) {
+    console.error('Error: Missing value for --frontend. Use --frontend=vue or --frontend=react.');
+    process.exit(1);
+  }
+
+  if (frontendArg) {
+    const frontend = frontendArg.split("=")[1].toLowerCase();
+    if (frontendIndex(frontend) === -1) {
+      console.error(`Error: Unknown frontend "${frontend}". Supported frontends: ${FRONTEND_NAMES.join(", ")}.`);
       process.exit(1);
     }
   }
@@ -286,10 +366,19 @@ async function main() {
     }
   }
 
+  let frontend = frontendArg ? frontendArg.split("=")[1].toLowerCase() : null;
+  if (!frontend) {
+    if (yes) {
+      frontend = "vue";
+    } else {
+      frontend = await selectOption("Choose a frontend:", FRONTENDS, 0);
+    }
+  }
+
   const targetDir = resolveTargetDir(projectName);
   const isCurrentDir = targetDir === process.cwd();
 
-  console.log(`\nCreating project "${projectName}" (engine: ${engine})...\n`);
+  console.log(`\nCreating project "${projectName}" (engine: ${engine}, frontend: ${frontend})...\n`);
 
   mkdirSync(targetDir, { recursive: true });
 
@@ -313,6 +402,9 @@ async function main() {
     renameSync(gitignoreStub, join(targetDir, ".gitignore"));
   }
 
+  // Apply selected frontend (vue is default/no-op)
+  applyFrontend(targetDir, frontend);
+
   const targetPkgPath = join(targetDir, "package.json");
   if (existsSync(targetPkgPath)) {
     const targetPkg = JSON.parse(readFileSync(targetPkgPath, "utf-8"));
@@ -323,7 +415,7 @@ async function main() {
   const pm = detectPackageManager();
 
   const cdName = projectName === "." ? basename(targetDir) : projectName;
-  console.log(`Done! Created "${cdName}" (engine: ${engine}) at ${targetDir}`);
+  console.log(`Done! Created "${cdName}" (engine: ${engine}, frontend: ${frontend}) at ${targetDir}`);
   console.log();
   if (projectName !== ".") {
     console.log("  cd " + cdName);

@@ -11,7 +11,8 @@
     "src",
     "hono",
     "express",
-    "fastify"
+    "fastify",
+    "frontends"
   ],
   "scripts": {
     "prepublishOnly": "node ../../scripts/sync-template.mjs"

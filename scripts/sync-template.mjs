@@ -209,15 +209,51 @@ function syncEngine(name, { src, dest }) {
   sanitizeScaffold(dest, name);
 }
 
+function syncFrontend(name, src, dest) {
+  if (!existsSync(src)) {
+    console.error(`Error: ${name} frontend template not found at`, src);
+    process.exit(1);
+  }
+  if (existsSync(dest)) rmSync(dest, { recursive: true });
+  mkdirSync(dest, { recursive: true });
+
+  const skipDirs = new Set(["node_modules", "dist", ".vite", "coverage"]);
+  const skipFiles = new Set(["package-lock.json", "bun.lock", "pnpm-lock.yaml", "yarn.lock"]);
+
+  cpSync(src, dest, {
+    recursive: true,
+    filter: (s) => {
+      const parts = s.split(/[\\/]/);
+      const base = parts[parts.length - 1];
+      if (parts.some((p) => skipDirs.has(p))) return false;
+      if (skipFiles.has(base)) return false;
+      if (base === ".env") return false; // keep .env.example only
+      return true;
+    },
+  });
+
+  console.log(`  [frontend:${name}] synced to packages/create-nexwire/frontends/${name}`);
+}
+
 const requested = process.argv[2]?.toLowerCase();
-if (requested && !ENGINES[requested]) {
-  console.error(`Error: Unknown engine "${requested}". Supported engines: hono, express, fastify.`);
+const isFrontendOnly = requested === "frontend" || requested === "frontends";
+if (requested && !ENGINES[requested] && !isFrontendOnly) {
+  console.error(`Error: Unknown target "${requested}". Supported: hono, express, fastify, frontend.`);
   process.exit(1);
 }
 
 for (const [name, cfg] of Object.entries(ENGINES)) {
-  if (requested && name !== requested) continue;
+  if (requested && !isFrontendOnly && name !== requested) continue;
+  if (isFrontendOnly) continue;
   syncEngine(name, cfg);
 }
 
-console.log(requested ? `${requested} template synced to packages/create-nexwire/` : "Templates synced to packages/create-nexwire/");
+const frontends = {
+  react: { src: join(ROOT, "template", "views", "react"), dest: join(PKG, "frontends", "react") },
+  vue: { src: join(ROOT, "template", "views", "vue"), dest: join(PKG, "frontends", "vue") },
+};
+for (const [name, cfg] of Object.entries(frontends)) {
+  syncFrontend(name, cfg.src, cfg.dest);
+}
+
+console.log(requested ? `${requested} template(s) synced to packages/create-nexwire/` : "Templates/frontends synced to packages/create-nexwire/");
