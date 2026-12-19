@@ -1,7 +1,7 @@
 <!-- ./src/resources/src/components/Input.vue -->
 
 <template>
-  <div :class="topclass">
+  <div :class="topclass" class="w-100">
     <div class="position-relative">
       <label :for="inputId" class="d-flex align-items-center mb-1" :class="{ 'd-none': !inputLabel }">
         <div class="position-relative">
@@ -11,21 +11,21 @@
         <div
           class="text-end ms-auto text-primary fw-semibold"
           :class="{ 'd-none': !props.hood }"
-          style="font-size: 12px; margin-top: 0.15rem;"
+          style="font-size: 12px; margin-top: 0.15rem"
           v-html="hoodHtml"
         ></div>
       </label>
       <input
         ref="inputRef"
-        class="form-control shadow-none"
+        class="form-control"
         :value="props.modelValue"
         :maxlength="maxLengthAttr"
         :readonly="props.readonly"
         v-bind="$attrs"
         :autocomplete="inputAutocomplete"
         @input="updateModel"
-      >
-      <div class="position-absolute bottom-0 end-0 pe-1 text-secondary max" :class="{ 'd-none': !max }">
+      />
+      <div class="position-absolute bottom-0 end-0 pe-1 max text-muted" :class="{ 'd-none': !max }">
         {{ maxCounter }}
       </div>
     </div>
@@ -59,10 +59,10 @@ interface InputProps {
 
 const props = withDefaults(defineProps<InputProps>(), {
   err: false,
-  modelValue: ""
+  modelValue: "",
 });
 
-const topclass = computed(() => ($attrs.topclass as string | undefined) || "mb-2");
+const topclass = computed(() => ($attrs.topclass as string | undefined) || "");
 const inputId = computed(() => ($attrs.id as string | undefined) || "");
 const inputLabel = computed(() => ($attrs.label as string | undefined) || "");
 const inputType = computed(() => ($attrs.type as string | undefined) || "text");

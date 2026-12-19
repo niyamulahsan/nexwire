@@ -13,7 +13,7 @@ shouldQueue("user:signup", "mail", async (job) => {
       <p>Hello ${name},</p>
       <p>Your account was created successfully.</p>
       <p>You can log in any time with the email address and password you chose during signup.</p>
-      <p><a href="https://app.example.com/login">Log in to your account</a></p>
+      <p><a href="http://localhost:5173/login">Log in</a></p>
     `
   });
 

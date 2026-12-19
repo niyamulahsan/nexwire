@@ -677,7 +677,7 @@ Create `src/resources/src/components/NotificationBell.vue`:
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import {axios} from "@/plugins/axios";
+import { axios } from "@/plugins/axios";
 import { pulse } from "@/plugins/pulse";
 import { useAuth } from "@/composables/useAuth";
 
@@ -942,7 +942,7 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import Pagebar from "@/components/Pagebar.vue";
 import Refresh from "@/components/Refresh.vue";
 import { useAuth } from "@/composables/useAuth";
-import axios from "@/plugins/axios";
+import { axios } from "@/plugins/axios";
 import { pulse } from "@/plugins/pulse";
 
 useHead({ title: "Notifications" });

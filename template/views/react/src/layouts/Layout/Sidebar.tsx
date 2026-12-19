@@ -37,6 +37,17 @@ export default function Sidebar(_props: Props) {
                 <Link to="/"><div className="menu-icon"><i className="bi bi-house"></i></div><span>Dashboard</span></Link>
               </li>
 
+              <li className="split-label"><span className="text-uppercase">Tests</span></li>
+              <li className={`list-group-item ${isActive("/test/plugins") ? "active" : ""}`}>
+                <Link to="/test/plugins"><div className="menu-icon"><i className="bi bi-plug"></i></div><span>Plugins Test</span></Link>
+              </li>
+              <li className={`list-group-item ${isActive("/test/sources") ? "active" : ""}`}>
+                <Link to="/test/sources"><div className="menu-icon"><i className="bi bi-database"></i></div><span>Sources (DataTable)</span></Link>
+              </li>
+              <li className={`list-group-item ${isActive("/test/service-runs") ? "active" : ""}`}>
+                <Link to="/test/service-runs"><div className="menu-icon"><i className="bi bi-activity"></i></div><span>Service Runs</span></Link>
+              </li>
+
               <li className="split-label"><span className="text-uppercase">Pages</span></li>
               <li className="list-group-item accordion-item">
                 <a className="collapsed" data-bs-toggle="collapse" data-bs-target="#menu-auth" aria-expanded="false" href="#menu-auth" role="button">

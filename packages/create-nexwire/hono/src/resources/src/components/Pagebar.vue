@@ -2,7 +2,7 @@
 
 <template>
   <Teleport v-if="target" :to="target">
-    <p v-if="props.title && !$slots.default" class="m-0 fs-4">{{ props.title }}</p>
+    <p v-if="props.title && !$slots.default" class="m-0">{{ props.title }}</p>
   </Teleport>
 </template>
 

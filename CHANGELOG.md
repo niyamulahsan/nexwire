@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.4.10] - 2026-12-19
+
+### Added
+- **Template/UI (all engines)**: added `Radio.vue` form component (`v-model` selected value, `value/name/label/disabled/topclass`) and synced it across `views/vue`, engine `src/resources`, and `packages/create-nexwire/*` scaffolder copies.
+- **Template/UI (views/react base)**: scaffolded/ported initial React view components closer to Vue behavior (Button, Checkbox, Href, Input, InputGroup, InputPasswordToggle, Modal, Pagebar, Refresh, Select, Spinner, Switch, TextArea, Toast, datatable pieces) plus dashboard demo wiring for UI checks (work in progress, not engine-default).
+
+### Changed
+- **Template/AGENTS (all engines)**: split frontend rules from root template `AGENTS.md` into `src/resources/AGENTS.md` (full Vue UI rules/contracts/examples) and kept a short root "MUST follow" frontend stub with critical guardrails (DataTable fetcher/no `watch(route.query)`, no axios in pages/components, dumb components, paginator shape). Renumbered root sections after the merge. Frontend resources AGENTS synced across `views/vue` and express/hono/fastify.
+- **Template/UI (axios boundary, all engines + views)**: standardized frontend HTTP clients via `@/plugins/axios` named exports `{ axios, http }` (`axios` = app-configured client, `http` = clean/plain external client). Replaced direct `"axios"` package imports in resources code (except plugin) and added Biome `noRestrictedImports` rule to enforce it. Updated frontend AGENTS with the rule.
+- **Template/views**: added/normalized standalone view testing setup (`.env`/`.env.example`, `biome.json`, lint/format scripts) for `views/vue` and `views/react` to support `UI=false` engine + view dev workflow.
+
+### Fixed
+- **Template/UI (vue-select styling, Vue)**: adjusted vue-select styling for dark/light consistency (theme vars, hover/focus/placeholder parity, option highlight behavior) in Vue resources/views; engine copies synced with user-applied fixes.
+
 ## [4.4.9] - 2026-06-04
 
 ### Fixed

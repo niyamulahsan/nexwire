@@ -416,4 +416,4 @@ See [Upload — Express and Fastify](/guide/support/upload) and [Storage: Multip
 
 ## UI Routes
 
-UI routing uses Vue Router and is defined in `src/resources/src/router/`. See [UI > Router](/guide/resources/router) for details.
+UI routing uses Vue Router and is defined in `src/resources/src/router/`. See [UI > Router](/guide/resources/vue/router) for details.

@@ -1,43 +1,43 @@
 {
-  "hash": "0248daac",
+  "hash": "12831ae4",
   "configHash": "8993410d",
-  "lockfileHash": "dcf50d6d",
-  "browserHash": "6169c0cf",
+  "lockfileHash": "06ee2db3",
+  "browserHash": "93abadd2",
   "optimized": {
     "vue": {
       "src": "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "66f788fd",
+      "fileHash": "f8bde3ae",
       "needsInterop": false
     },
     "vitepress > @vue/devtools-api": {
       "src": "../../../node_modules/@vue/devtools-api/dist/index.js",
       "file": "vitepress___@vue_devtools-api.js",
-      "fileHash": "2f0a6d42",
+      "fileHash": "dfb4b3e8",
       "needsInterop": false
     },
     "vitepress > @vueuse/core": {
       "src": "../../../node_modules/@vueuse/core/index.mjs",
       "file": "vitepress___@vueuse_core.js",
-      "fileHash": "b0a87540",
+      "fileHash": "e4d7dd71",
       "needsInterop": false
     },
     "vitepress > @vueuse/integrations/useFocusTrap": {
       "src": "../../../node_modules/@vueuse/integrations/useFocusTrap.mjs",
       "file": "vitepress___@vueuse_integrations_useFocusTrap.js",
-      "fileHash": "7285202d",
+      "fileHash": "bd2cc845",
       "needsInterop": false
     },
     "vitepress > mark.js/src/vanilla.js": {
       "src": "../../../node_modules/mark.js/src/vanilla.js",
       "file": "vitepress___mark__js_src_vanilla__js.js",
-      "fileHash": "b7fc5e7f",
+      "fileHash": "0c7d6c6a",
       "needsInterop": false
     },
     "vitepress > minisearch": {
       "src": "../../../node_modules/minisearch/dist/es/index.js",
       "file": "vitepress___minisearch.js",
-      "fileHash": "98d93322",
+      "fileHash": "ff9da43e",
       "needsInterop": false
     }
   },

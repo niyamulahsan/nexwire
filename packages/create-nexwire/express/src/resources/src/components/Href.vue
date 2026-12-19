@@ -23,7 +23,7 @@ defineOptions({ name: "Href", inheritAttrs: false });
 
 const slots = useSlots();
 const props = withDefaults(defineProps<HrefProps>(), {
-  to: "#"
+  to: "#",
 });
 
 const hasDefaultSlot = computed(() => Boolean(slots.default?.().length));

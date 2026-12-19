@@ -1,0 +1,144 @@
+/*
+* Here from start custom css
+* Our custom css depends on some bootstrap class
+* and our new class
+*/
+
+html,
+body {
+  height: 100%;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  scroll-behavior: smooth;
+  font-family: "Public Sans", sans-serif;
+  --bs-body-font-family: "Public Sans", sans-serif;
+  --bs-font-sans-serif: "Public Sans", sans-serif;
+}
+
+// Slightly lighter placeholder in light mode
+.form-control {
+  &::placeholder {
+    color: color-mix(in srgb, var(--app-muted) 35%, #cdcdcd 35%);
+    opacity: 1;
+  }
+
+  &:hover {
+    border: 1px solid oklch(from var(--app-muted) calc(l * 0.75) c h);
+  }
+
+  &:focus {
+    box-shadow: 0 0 1px var(--bs-primary);
+    border: 1px solid var(--bs-primary);
+  }
+
+  &:disabled {
+    background-color: var(--app-surface-alt);
+  }
+}
+
+.form-text {
+  font-size: 0.7rem;
+}
+
+.card {
+  --bs-card-bg: var(--app-surface);
+  --bs-card-color: var(--app-body-color);
+  --bs-card-border-color: var(--app-border);
+  --bs-card-cap-bg: var(--app-surface-alt);
+  --bs-card-cap-color: var(--app-body-color);
+}
+
+ul.dropdown-menu {
+  & li:hover {
+
+    & a,
+    & button {
+      color: var(--app-link-hover);
+      background-color: color-mix(in srgb, var(--app-body-color) 8%);
+    }
+  }
+}
+
+.modal-backdrop.show {
+  z-index: 1100 !important;
+}
+
+.modal.show {
+  z-index: 1110 !important;
+}
+
+// select infinite custom
+.v-select {
+  --vs-controls-color: var(--app-muted);
+  background: var(--app-body-bg);
+  border-radius: 5px;
+  transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+
+  & .vs__dropdown-toggle {
+    border-color: var(--app-border);
+    padding: 0.26rem 0 !important;
+
+    &:hover {
+      border: 1px solid oklch(from var(--app-muted) calc(l * 0.75) c h);
+    }
+
+    & .vs__selected-options {
+      color: var(--app-body-color);
+      background: var(--app-body-bg);
+
+      & .vs__selected {
+        color: var(--app-body-color);
+      }
+
+      & .vs__search {
+        &::placeholder {
+          color: color-mix(in srgb, var(--app-muted) 35%, #cdcdcd 35%);
+        }
+      }
+    }
+
+    & .vs__actions>.vs__clear svg {
+      height: 14px;
+    }
+  }
+
+  & .vs__dropdown-menu {
+    background-color: var(--app-body-bg) !important;
+    border-color: var(--app-border) !important;
+    color: var(--app-body-color);
+    max-height: 225px;
+    min-width: 100px !important;
+    right: 0 !important;
+    left: auto !important;
+
+    li {
+
+      &.vs__dropdown-option--highlight,
+      &:hover {
+        color: var(--app-link-hover);
+        background-color: color-mix(in srgb, var(--app-body-color) 8%, transparent);
+      }
+    }
+  }
+
+  &.vs--disabled {
+
+    & .vs__selected-options,
+    & .vs__dropdown-toggle,
+    & .vs__clear,
+    & .vs__search,
+    & .vs__selected,
+    & .vs__open-indicator {
+      background-color: var(--app-surface-alt) !important;
+      color: var(--app-muted) !important;
+      fill: var(--app-muted) !important;
+    }
+  }
+
+  &.vs--open .vs__dropdown-toggle,
+  &.vs--single.vs--open .vs__dropdown-toggle,
+  &.vs--searching .vs__dropdown-toggle {
+    box-shadow: 0 0 1px var(--bs-primary);
+    border: 1px solid var(--bs-primary) !important;
+  }
+}

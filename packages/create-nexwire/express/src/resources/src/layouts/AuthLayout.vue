@@ -1,11 +1,11 @@
-<!-- ./src/resources/src/layouts/AuthLayout.vue -->
+<!-- ./src/layouts/AuthLayout.vue -->
 
 <template>
   <router-view />
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from "vue";
+import { onMounted } from "vue";
 import { useAdminUiStore } from "@/stores/admin-ui";
 
 const ui = useAdminUiStore();
@@ -13,10 +13,4 @@ const ui = useAdminUiStore();
 onMounted(() => {
   ui.initTheme();
 });
-
-onBeforeUnmount(() => {
-  ui.cleanupTheme();
-});
 </script>
-
-<style scoped></style>

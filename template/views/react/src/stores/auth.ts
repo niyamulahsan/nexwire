@@ -1,6 +1,6 @@
 // ./src/stores/auth.ts
 
-import axios from "axios";
+import { axios } from "@/plugins/axios";
 import { create } from "zustand";
 
 type UnknownRecord = Record<string, unknown>;

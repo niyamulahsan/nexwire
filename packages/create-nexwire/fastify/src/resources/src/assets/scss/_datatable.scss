@@ -1,0 +1,133 @@
+// Datatable + skeleton styles (compatible with vuets theme: data-bs-theme + --bs/--app vars)
+
+.datatable thead tr > th,
+.datatable tbody tr > td {
+  padding: 7.5px 10px;
+}
+
+.datatable thead tr > th:nth-child(-n + 2) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.datatable thead tr > th:nth-child(-n + 1),
+.datatable tbody tr > td:nth-child(-n + 1) {
+  padding-left: 6px !important;
+  padding-right: 5px !important;
+}
+
+.datatable-pagination .page-item {
+  .page-link {
+    border-radius: 5px;
+    margin-left: 0;
+    border: 1px solid var(--bs-border-color);
+  }
+}
+
+// general table
+.datatable-general thead tr > th,
+.datatable-general tbody tr > td {
+  padding: 7.5px 10px;
+}
+
+.datatable-general thead tr > th:nth-child(-n + 1) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.datatable-general-pagination .page-item {
+  .page-link {
+    border-radius: 5px;
+    margin-left: 0;
+    border: 1px solid var(--bs-border-color);
+  }
+}
+
+// Skeleton / placeholder shimmer (theme-aware)
+:root,
+[data-bs-theme="light"] {
+  --app-skeleton: #efefef;
+  --app-skeleton-hi: #f8f8f8;
+}
+
+[data-bs-theme="dark"] {
+  --app-skeleton: #4a4a4a;
+  --app-skeleton-hi: #2a2a2a;
+
+  .skeleton {
+    .bg-custom {
+      animation: skeleton-shimmer 3s infinite;
+    }
+
+    table,
+    tr,
+    th,
+    td {
+      border-color: var(--bs-border-color) !important;
+      animation: skeleton-shimmer 3s infinite;
+    }
+  }
+
+  // Datatable pagination per variant (dark theme only; light theme stays default)
+  $pagination-variants: (
+    primary: var(--bs-primary),
+    secondary: var(--bs-secondary),
+    success: var(--bs-success),
+    danger: var(--bs-danger),
+    warning: var(--bs-warning),
+    info: var(--bs-info),
+    dark: var(--bs-emphasis-color),
+  );
+
+  @each $name, $color in $pagination-variants {
+    .datatable-pagination.pagination-#{$name} {
+      input,
+      input:hover {
+        border: 1px solid #{$color} !important;
+      }
+
+      span.page-link {
+        border-color: #{$color} !important;
+        color: #{$color} !important;
+
+        &:hover {
+          background: none;
+        }
+      }
+
+      button {
+        &.page-link[aria-disabled="true"] {
+          background-color: #{$color} !important;
+          color: var(--bs-body-bg) !important;
+        }
+
+        &.page-link {
+          color: #{$color} !important;
+          border-color: #{$color} !important;
+
+          &:hover,
+          &:focus,
+          &:active,
+          &.active {
+            background-color: #{$color} !important;
+            color: var(--bs-body-bg) !important;
+            border-color: #{$color} !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0%,
+  50%,
+  100% {
+    background-color: var(--app-skeleton);
+  }
+
+  25%,
+  75% {
+    background-color: var(--app-skeleton-hi);
+  }
+}

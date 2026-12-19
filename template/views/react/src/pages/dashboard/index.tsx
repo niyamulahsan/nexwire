@@ -7,6 +7,7 @@ import InputGroup from "@/components/InputGroup";
 import Modal, { type ModalHandle } from "@/components/Modal";
 import Pagebar from "@/components/Pagebar";
 import Select from "@/components/Select";
+import Radio from "@/components/Radio";
 import Spinner from "@/components/Spinner";
 import Switch from "@/components/Switch";
 import TextArea from "@/components/TextArea";
@@ -36,6 +37,7 @@ export default function Dashboard() {
   const [note, setNote] = useState("");
   const [agree, setAgree] = useState(false);
   const [sw, setSw] = useState(false);
+  const [gender, setGender] = useState("male");
   const [group, setGroup] = useState("");
   const [loading, setLoading] = useState(false);
   const [tableData, setTableData] = useState<any>({
@@ -80,6 +82,13 @@ export default function Dashboard() {
                 </div>
                 <div className="col-md-6">
                   <Switch text="Active" blank="Inactive" checked={sw} onChange={(e) => setSw(e.target.checked)} />
+                </div>
+                <div className="col-md-6">
+                  <div className="d-flex gap-3">
+                    <Radio id="male" name="gender" label="Male" value="male" checked={gender === "male"} onChange={() => setGender("male")} />
+                    <Radio id="female" name="gender" label="Female" value="female" checked={gender === "female"} onChange={() => setGender("female")} />
+                  </div>
+                  <div className="small text-muted mt-1">Selected: {gender}</div>
                 </div>
               </div>
             </div>

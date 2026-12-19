@@ -53,8 +53,8 @@ const statusHtml = computed(() => {
   margin-left: 2px;
   margin-top: 5px;
 }
-</style>
-<style lang="scss" scoped>
+
+
 label,
 input {
   cursor: pointer;

@@ -199,6 +199,25 @@
   display: none !important;
 }
 
+/* Collapsible caret: avoid stray left/bar background when expanded */
+.VPSidebarItem.collapsible > .item .caret,
+.VPSidebarItem.collapsible > .item .caret:hover,
+.VPSidebarItem.collapsible > .item .caret:focus {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.VPSidebarItem.collapsible > .item .caret .caret-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  -webkit-mask-size: 18px 18px;
+  mask-size: 18px 18px;
+  will-change: transform;
+}
+
 /* ─── Logo only in header (hide title text) ─── */
 
 .VPNavBarTitle > a > span {
@@ -224,10 +243,11 @@
   align-items: center;
 }
 
-.vp-nav-icon svg {
-  width: 1.35em;
-  height: 1.35em;
+.vp-nav-icon svg,
+.vp-nav-icon .bi {
   display: block;
+  font-size: 1.2rem;
+  line-height: 1;
 }
 
 .VPNavBarMenuLink {
@@ -238,14 +258,12 @@
   height: 100%;
 }
 
-.VPSidebarItem .vp-nav-icon svg {
-  width: 1.1em;
-  height: 1.1em;
+.VPSidebarItem .vp-nav-icon .bi {
+  font-size: 1rem;
 }
 
-.VPSidebar .group .title .vp-nav-icon svg {
-  width: 1.15em;
-  height: 1.15em;
+.VPSidebar .group .title .vp-nav-icon .bi {
+  font-size: 1.05rem;
 }
 
 

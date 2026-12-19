@@ -1,114 +1,85 @@
-<!-- ./src/resources/src/layouts/Layout/Header.vue -->
+<!-- ./src/layouts/Layout/Header.vue -->
 
 <template>
-  <header :class="{ scrolled: isScrolled }">
-    <nav class="navbar bg-transparent p-0">
-      <div class="container-fluid p-0 row-gap-2 column-gap-2">
-        <button id="off-canvas" type="button" class="nav-btn order-0" title="Toggle Button" @click="props.onToggleSidebar">
-          <i class="bi bi-layout-text-sidebar-reverse"></i>
-        </button>
-        <div id="pagebar" class="card card-body nav-card order-5 order-sm-2"></div>
-        <template v-for="btn in featureButtons" :key="btn.id">
-          <button
-            v-if="!btn.render"
-            type="button"
-            class="nav-btn order-3 order-sm-3"
-            :class="btn.class"
-            :title="btn.title || undefined"
-            :aria-label="btn.label || 'button'"
-            v-bind="btn.attrs"
-            @click="btn.onClick"
-          >
-            <i v-if="btn.icon" :class="btn.icon"></i>
-            <span v-if="btn.label" class="ms-1">{{ btn.label }}</span>
-          </button>
-          <template v-else>
-            <component :is="featureComponent(btn)" />
-          </template>
-        </template>
-        <div class="btn-group order-4 order-sm-4">
-          <button
-            type="button"
-            class="nav-btn w-100"
-            title="user"
-            data-bs-toggle="dropdown"
-            data-bs-display="static"
-            aria-expanded="false"
-            aria-label="button"
-          >
-            <i class="bi bi-person-circle"></i>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end">
-            <li>
-              <a class="dropdown-item" href="#">
-                <div class="d-flex align-items-center">
-                  <div class="flex-shrink-0 me-3">
-                    <i class="bi bi-person-circle fs-1"></i>
-                  </div>
-                  <div class="flex-grow-1 text-capitalize">
-                    <h6 class="mb-0">{{ authUser?.name }}</h6>
-                    <small class="text-muted">{{ authUser.role?.name }}</small>
-                  </div>
-                </div>
-              </a>
-            </li>
-            <li>
-              <div class="dropdown-divider my-1"></div>
-            </li>
-            <li>
-              <router-link class="dropdown-item" to="#">
-                <i class="bi bi-person-check me-3"></i><span>My Profile</span>
-              </router-link>
-            </li>
-            <li>
-              <button type="button" class="dropdown-item" @click="props.onLogout">
-                <i class="bi bi-power me-3"></i><span>Log Out</span>
-              </button>
-            </li>
-          </ul>
-        </div>
+  <header>
+    <nav class="navbar navbar-expand flex-wrap">
+      <div class="container-fluid d-flex align-items-center">
+        <span id=pagebar class="navbar-brand order-last order-md-0 me-md-auto me-0 col-12 col-md-auto"></span>
+
         <button
-          id="theme-switch"
+          class="btn btn-outline-secondary me-2 order-first"
+          id="sidebarToggle"
           type="button"
-          title="theme"
-          class="nav-btn order-1 order-sm-5"
-          aria-label="button"
-          @click="props.onToggleTheme"
+          aria-label="Toggle sidebar"
+          aria-controls="appSidebar"
+          :aria-expanded="!props.sidebarCollapsed"
+          @click="props.onToggleSidebar"
         >
-          <i :class="themeIconClass"></i>
+          <i :class="props.sidebarCollapsed ? 'bi bi-layout-sidebar-inset' : 'bi bi-layout-sidebar-inset-reverse'"></i>
         </button>
+
+        <ul class="navbar-nav flex-row flex-wrap gap-1">
+          <li class="nav-item"><router-link class="nav-link" to="/">Home</router-link></li>
+          <li class="nav-item">
+            <div class="d-flex align-items-center gap-1">
+              <div id="refresh"></div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  data-bs-display="static"
+                  aria-expanded="false"
+                >
+                  <i class="bi bi-person-circle"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <div class="dropdown-item-text">
+                      <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0 me-2">
+                          <i class="bi bi-person-circle fs-3"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                          <h6 class="mb-0">{{ authUser?.name || "User" }}</h6>
+                          <small class="text-body-secondary">{{ authUser?.role?.name || "" }}</small>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  <li><hr class="dropdown-divider my-1" /></li>
+                  <li>
+                    <router-link class="dropdown-item" to="#"><i class="bi bi-person-check me-2"></i>My Profile</router-link>
+                  </li>
+                  <li>
+                    <button type="button" class="dropdown-item" @click="props.onLogout"><i class="bi bi-power me-2"></i>Log Out</button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                class="btn btn-outline-secondary"
+                id="themeToggle"
+                type="button"
+                aria-label="Toggle theme"
+                @click="props.onToggleTheme"
+              >
+                <i :class="themeIconClass" id="themeToggleIcon"></i>
+              </button>
+            </div>
+          </li>
+        </ul>
       </div>
     </nav>
   </header>
 </template>
 
 <script setup lang="ts">
-import { computed, h, inject } from "vue";
+import { computed } from "vue";
 import { authUser } from "@/composables/useAuth";
 
-interface ButtonEntry {
-  id: symbol;
-  icon?: string;
-  label: string;
-  title: string;
-  attrs?: Record<string, string>;
-  class?: any;
-  onClick: () => void;
-  render?: () => any[];
-}
-
-const featureButtons = inject<ButtonEntry[]>("featureButtons")!;
-
-function featureComponent(btn: ButtonEntry) {
-  return {
-    name: "FeatureSlot",
-    render: () => h("div", { class: ["order-3 order-sm-4", btn.class] }, btn.render!())
-  };
-}
-
 interface HeaderProps {
-  isScrolled: boolean;
-  themeMode: "light" | "dark" | "auto";
+  themeMode: "light" | "dark";
+  sidebarCollapsed: boolean;
   onLogout: () => void | Promise<void>;
   onToggleSidebar: () => void;
   onToggleTheme: () => void;
@@ -116,11 +87,5 @@ interface HeaderProps {
 
 const props = defineProps<HeaderProps>();
 
-const themeIconClass = computed(() => {
-  if (props.themeMode === "light") return "bi bi-brightness-high-fill";
-  if (props.themeMode === "dark") return "bi bi-moon-stars";
-  return "bi bi-circle-half";
-});
+const themeIconClass = computed(() => (props.themeMode === "dark" ? "bi bi-sun" : "bi bi-moon-stars"));
 </script>
-
-<style lang="scss" scoped></style>

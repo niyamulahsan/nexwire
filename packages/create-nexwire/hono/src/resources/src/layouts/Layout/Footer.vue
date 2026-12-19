@@ -1,21 +1,21 @@
 <!-- ./src/resources/src/layouts/Layout/Footer.vue -->
 
 <template>
-  <!-- footer start -->
-  <footer
-    class="d-flex flex-column flex-sm-row row-gap-2 align-items-center justify-content-center justify-content-sm-between py-3 fst-italic"
-  >
-    <div class="text-secondary">
-      © nexwire {{ startYear }} - {{ currentYear }} ❤️ created by
-      <a href="#" target="_blank" class="text-decoration-none">niYam</a>
-    </div>
-    <div class="d-block">
-      <a href="#" target="_blank" class="text-decoration-none me-2">About</a>
-      <a href="#" target="_blank" class="text-decoration-none me-2">Support</a>
-      <a href="#" target="_blank" class="text-decoration-none me-2">Contact Us</a>
+  <footer class="container-fluid">
+    <div class="row">
+      <div class="col-12 col-sm-6 text-center text-sm-start order-last order-sm-first">
+        © nexwire {{ startYear }} - {{ currentYear }} ❤️
+        <a href="https://github.com/niyamulahsan" target="_blank" class="text-decoration-none">niYam</a>
+      </div>
+      <div class="col-12 col-sm-6 order-first order-sm-last">
+        <ul class="navbar-nav flex-row flex-wrap justify-content-center justify-content-sm-end gap-2">
+          <li class="nav-item"><a href="#" target="_blank" class="nav nav-link p-0 active" aria-current="page">About</a></li>
+          <li class="nav-item"><a href="#" target="_blank" class="nav nav-link p-0">Support</a></li>
+          <li class="nav-item"><a href="#" target="_blank" class="nav nav-link p-0">Contact Us</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
-  <!-- footer end -->
 </template>
 
 <script setup lang="ts">

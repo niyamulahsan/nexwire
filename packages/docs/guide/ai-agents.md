@@ -115,23 +115,22 @@ code drifts most:
 - **Reuse the shipped components** (`@/components/**`) — `Button`, `Input`,
   `Select`, `Datepicker`, `DataTable`, `Modal`, `Toast`, `Pagebar` — instead of
   hand-rolling inputs, tables or modals. See
-  [Components](/guide/resources/components).
+  [Components](/guide/resources/vue/components).
 - **Register the route.** A page lives at `pages/<feature>/index.vue` and is a
   lazy child of the `dashlayout` route in `router/index.ts` with
   `meta: { requiresAuth: true }`.
 - **State and requests live in a Pinia store** (`stores/<name>.ts`), not
   scattered across pages; `stores/example.ts` is the shape to copy, and each
-  action calls the API through `@/plugins/axios` (base URL, credentials and the
-  401 redirect are already configured).
-- **Pages submit through the store, not axios.** Hold a form with
+  action calls the API through `@/plugins/axios` named exports (`import { axios, http } from "@/plugins/axios"`). Use `axios` for app API (base URL, credentials, 401 redirect already configured); use `http` only for external/third-party APIs (clean client). Never import the `"axios"` package directly.
+- **Pages submit through the store, not direct axios calls.** Hold a form with
   `useGum(defaults)` and call the matching `*With` helper — `form.postWith`,
   `putWith`, `patchWith`, `deleteWith` (or `gum.postWith` / `getWith` / … for a
   visit with no form), passing `fetcher: (body) => store.action(body)` plus
-  `transform`, `onSuccess` and `onError`. See [Gum](/guide/resources/gum).
+  `transform`, `onSuccess` and `onError`. See [Gum](/guide/resources/vue/gum).
 - **Realtime goes through `@/plugins/pulse`** — `pulse.channel(name).listen(event, fn)`
   paired with the backend's `dispatchEvent(...)`, cleaned up in `onUnmounted`;
   never a raw `WebSocket`, `EventSource` or polling loop. See
-  [Pulse](/guide/resources/pulse).
+  [Pulse](/guide/resources/vue/pulse).
 - **Pass data and handlers down as props.** A page owns state and the network
   calls; child components (forms, tables, modals) are dumb — they receive data
   (`:data="rows"`) and typed handler functions (`:edit="edit"`) as props, and
@@ -139,7 +138,7 @@ code drifts most:
 - **Pure functions go in `helpers/`**, shared reactive state in `composables/`.
 
 The project's `AGENTS.md` spells all of this out; the
-[UI guide](/guide/resources/) is the reference.
+[UI guide](/guide/resources/vue/) is the reference.
 
 ## Verifying the agent's work
 
