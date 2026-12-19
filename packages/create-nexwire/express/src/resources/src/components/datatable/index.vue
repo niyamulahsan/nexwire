@@ -1,8 +1,9 @@
 <!-- ./src/resources/src/components/datatable/index.vue -->
 
 <template>
-  <div class="card border">
-    <div class="card-header" :class="{ 'd-none': !(props.removable || props.searchable || props.optionable) }">
+  <DataTableSkeleton v-if="props.loading || !props.data" :row="props.skeletonRows" :col="props.skeletonCols" />
+  <div v-else class="card border">
+    <div class="card-header pb-0 border-bottom-0 bg-transparent" :class="{ 'd-none': !(props.removable || props.searchable || props.optionable) }">
       <div class="row align-items-center gx-1">
         <div class="col-12 col-md-3">
           <SelectOption :is-options="props.optionable" :option="props.option" :selectedoption="selectedoption" :navigate="navigate" />
@@ -10,7 +11,7 @@
         <div class="col-12 col-md-9">
           <div class="gap-2 d-flex align-items-center justify-content-center justify-content-md-end flex-column flex-md-row">
             <slot name="extra-tools"></slot>
-            <div class="d-block">
+            <div class="d-flex align-items-center flex-wrap">
               <div v-if="checked.checkcolumn.length > 0" class="me-1" :class="{ 'd-none': !props.removable }">
                 <Button type="button" class="btn btn-outline-danger" @click.prevent="remove">
                   <i class="bi bi-trash"></i>
@@ -52,20 +53,27 @@
 
           <slot name="custombody"></slot>
           <tbody :class="{ 'd-none': slots.custombody }">
-            <tr v-for="(dt, i) in tableRows" :key="`${dt.id}-${i}`">
-              <td class="align-middle" :class="{ 'd-none': !props.removable || !props.data.current_page }">
-                <Checkbox v-model="checked.checkcolumn" topclass="ms-2" :value="dt.id" :disabled="props.disabled" @change="updateChecked" />
+            <template v-if="tableRows.length > 0">
+              <tr v-for="(dt, i) in tableRows" :key="`${dt.id}-${i}`">
+                <td class="align-middle" :class="{ 'd-none': !props.removable || !props.data.current_page }">
+                  <Checkbox v-model="checked.checkcolumn" topclass="ms-2" :value="dt.id" :disabled="props.disabled" @change="updateChecked" />
+                </td>
+                <td class="text-center align-middle" :class="{ 'd-none': !props.countable }">
+                  {{ props.data.current_page ? props.data.per_page * (props.data.current_page - 1) + (i + 1) : i + 1 }}
+                </td>
+                <slot name="tbody" :td="dt"></slot>
+              </tr>
+            </template>
+            <tr v-else>
+              <td :colspan="emptyColspan" class="text-center text-muted py-3">
+                <slot name="empty">{{ props.emptyText }}</slot>
               </td>
-              <td class="text-center align-middle" :class="{ 'd-none': !props.countable }">
-                {{ props.data.current_page ? props.data.per_page * (props.data.current_page - 1) + (i + 1) : i + 1 }}
-              </td>
-              <slot name="tbody" :td="dt"></slot>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
-    <div class="card-footer" :class="{ 'd-none': props.data.total <= props.data.data?.length }">
+    <div class="card-footer pt-0 border-top-0 bg-transparent" :class="{ 'd-none': !props.data || props.data.total <= (props.data.data?.length || 0) }">
       <Pagination :data="props.data" :navigate="navigate" />
     </div>
   </div>
@@ -79,6 +87,7 @@ import Button from "@/components/Button.vue";
 import Checkbox from "@/components/Checkbox.vue";
 import Input from "@/components/Input.vue";
 import { useGum } from "@/plugins/gum";
+import DataTableSkeleton from "./DataTableSkeleton.vue";
 import Pagination from "./Pagination.vue";
 import SelectOption from "./SelectOpption.vue";
 
@@ -99,6 +108,11 @@ interface DataTableProps {
   disabled?: boolean;
   filters?: Record<string, unknown>;
   fetcher?: (params: Record<string, unknown>) => Promise<unknown>;
+  loading?: boolean;
+  skeletonRows?: number | string;
+  skeletonCols?: number | string;
+  emptyText?: string;
+  emptyColspan?: number | string;
 }
 
 const props = withDefaults(defineProps<DataTableProps>(), {
@@ -109,7 +123,11 @@ const props = withDefaults(defineProps<DataTableProps>(), {
   searchable: true,
   optionable: true,
   disabled: false,
-  filters: () => ({})
+  filters: () => ({}),
+  loading: false,
+  skeletonRows: 5,
+  skeletonCols: 4,
+  emptyText: "No records found."
 });
 const gum = useGum();
 const route = useRoute();
@@ -125,7 +143,7 @@ let checked = reactive<{ check: boolean; checkcolumn: Array<string | number> }>(
 });
 const checkAll = () => {
   if (!checked.check) {
-    props.data.data.forEach((dt: DataRow) => {
+    (props.data?.data || []).forEach((dt: DataRow) => {
       if (!checked.checkcolumn.includes(dt.id)) {
         checked.checkcolumn.push(dt.id);
       }
@@ -134,7 +152,7 @@ const checkAll = () => {
     checked.checkcolumn = [];
   }
 };
-const updateChecked = () => (checked.checkcolumn.length === props.data.data.length ? (checked.check = true) : (checked.check = false));
+const updateChecked = () => (checked.checkcolumn.length === (props.data?.data?.length || 0) ? (checked.check = true) : (checked.check = false));
 
 // remove from parent
 const remove = () => {
@@ -144,7 +162,13 @@ const remove = () => {
 
 // for change data size show
 const selectedoption = ref<string | number | undefined>(undefined);
-const tableRows = computed<DataRow[]>(() => (props.loop ? props.loop : props.data.data));
+const tableRows = computed<DataRow[]>(() => (props.loop ? props.loop : props.data?.data ?? []));
+
+const emptyColspan = computed(() => {
+  if (props.emptyColspan != null) return Number(props.emptyColspan);
+  const base = (props.removable ? 1 : 0) + (props.countable ? 1 : 0);
+  return base + Number(props.skeletonCols || 1);
+});
 
 // search data
 const searchdata = ref(props.search || "");
@@ -197,7 +221,7 @@ const searchMe = debounce(() => {
 
 // watch instantce
 watchEffect(() => {
-  selectedoption.value = props.option.find((x) => Number(x) === Number(props.data.per_page));
+  selectedoption.value = props.option.find((x) => Number(x) === Number(props.data?.per_page));
   searchdata.value = props.search || "";
 });
 </script>

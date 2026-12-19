@@ -3,7 +3,7 @@
 <template>
   <div class="row">
     <div class="col-12 col-md-6 mb-3 mb-md-0">
-      <div class="py-2 text-black-50 text-center text-md-start">
+      <div class="py-2 text-center text-md-start">
         Showing {{ page.from }} to {{ page.to }} of {{ nFormatter(page.total) }} entries
       </div>
     </div>
