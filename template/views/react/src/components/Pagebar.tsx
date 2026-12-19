@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-export default function Pagebar({ title, children }: { title?: string; children?: React.ReactNode }) {
+type Props = { title?: string; children?: ReactNode };
+
+export default function Pagebar({ title, children }: Props) {
   const [target, setTarget] = useState<HTMLElement | null>(null);
-  useEffect(() => { setTarget(document.getElementById("pagebar")); }, []);
+  useEffect(() => {
+    setTarget(document.getElementById("pagebar"));
+  }, []);
   if (!target) return null;
-  return createPortal(children ?? <span>{title}</span>, target);
+  return createPortal(children ?? (title ? <p className="m-0">{title}</p> : null), target);
 }

@@ -46,7 +46,7 @@ export default function Login() {
                 <Button type="submit" className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2 align-items-start" label="Login" icon="bi bi-box-arrow-in-right" disabled={processing} />
               </div>
               <div className="mb-2">
-                <Checkbox id="remember-me" label="Remember me" checked={form.remember} onChange={(v) => setForm({ ...form, remember: v })} />
+                <Checkbox id="remember-me" label="Remember me" checked={form.remember} onChange={(e) => setForm({ ...form, remember: e.target.checked })} />
               </div>
             </form>
             <div className="d-flex justify-content-between">

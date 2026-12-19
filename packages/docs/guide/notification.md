@@ -615,10 +615,10 @@ Create `src/resources/src/components/NotificationBell.vue`:
 
 ```vue
 <template>
-  <div class="btn-group order-3" ref="dropdownRef">
+  <div ref="dropdownRef" class="dropdown">
     <button
       type="button"
-      class="nav-btn position-relative"
+      class="btn btn-outline-secondary position-relative"
       data-bs-toggle="dropdown"
       data-bs-display="static"
       aria-expanded="false"
@@ -631,7 +631,7 @@ Create `src/resources/src/components/NotificationBell.vue`:
         >{{ unread > 99 ? "99+" : unread }}</span
       >
     </button>
-    <div class="dropdown-menu notification-dropdown p-0">
+    <div class="dropdown-menu notification-dropdown dropdown-menu-end p-0">
       <div
         class="dropdown-header d-flex align-items-center justify-content-between px-3 py-2">
         <span class="fw-semibold">Notifications</span>
@@ -677,7 +677,7 @@ Create `src/resources/src/components/NotificationBell.vue`:
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import axios from "@/plugins/axios";
+import {axios} from "@/plugins/axios";
 import { pulse } from "@/plugins/pulse";
 import { useAuth } from "@/composables/useAuth";
 
@@ -770,7 +770,7 @@ onUnmounted(() => {
 
 <style scoped>
 .notification-badge {
-  font-size: 0.6rem;
+  font-size: 0.5rem;
   padding: 0.15rem 0.35rem;
   position: absolute;
   top: 4px;
@@ -782,25 +782,7 @@ onUnmounted(() => {
 .notification-dropdown {
   width: 360px;
   max-height: 480px;
-}
-
-@media (max-width: 575.98px) {
-  .notification-dropdown {
-    position: fixed !important;
-    top: 56px;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    width: calc(100vw - 32px);
-    max-width: 400px;
-  }
-}
-
-@media (min-width: 576px) {
-  .notification-dropdown {
-    left: auto !important;
-    right: 0 !important;
-    transform: none !important;
-  }
+  right: -220%;
 }
 
 .notification-list {
@@ -868,10 +850,13 @@ Place `<NotificationBell />` in the template before the user dropdown:
 
 ```vue
 <template>
-  <!-- ... other header elements ... -->
-  <NotificationBell class="order-3 order-sm-3" />
-  <div class="btn-group order-4 order-sm-4">
-    <!-- user dropdown -->
+ <!-- ... other header elements ... -->
+  <div class="d-flex align-items-center gap-1">
+     <div id="refresh"></div>
+     <NotificationBell />
+     <div class="dropdown">
+       <!-- user dropdown -->
+     </div>
   </div>
 </template>
 ```

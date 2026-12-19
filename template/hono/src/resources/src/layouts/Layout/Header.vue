@@ -4,7 +4,7 @@
   <header>
     <nav class="navbar navbar-expand flex-wrap">
       <div class="container-fluid d-flex align-items-center">
-        <span class="navbar-brand order-last order-md-0 me-md-auto me-0 col-12 col-md-auto">Dashboard</span>
+        <span id="pagebar" class="navbar-brand order-last order-md-0 me-md-auto me-0 col-12 col-md-auto"></span>
 
         <button
           class="btn btn-outline-secondary me-2 order-first"
@@ -22,6 +22,7 @@
           <li class="nav-item"><router-link class="nav-link" to="/">Home</router-link></li>
           <li class="nav-item">
             <div class="d-flex align-items-center gap-1">
+              <div id="refresh"></div>
               <div class="dropdown">
                 <button
                   class="btn btn-outline-secondary"
@@ -75,6 +76,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { authUser } from "@/composables/useAuth";
+import NotificationBell from "@/components/NotificationBell.vue";
 
 interface HeaderProps {
   themeMode: "light" | "dark";

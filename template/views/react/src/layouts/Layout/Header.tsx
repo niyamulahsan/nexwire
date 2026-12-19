@@ -16,7 +16,7 @@ export default function Header(props: Props) {
     <header>
       <nav className="navbar navbar-expand flex-wrap">
         <div className="container-fluid d-flex align-items-center">
-          <span className="navbar-brand order-last order-md-0 me-md-auto me-0 col-12 col-md-auto">Dashboard</span>
+          <span id="pagebar" className="navbar-brand order-last order-md-0 me-md-auto me-0 col-12 col-md-auto"></span>
 
           <button
             className="btn btn-outline-secondary me-2 order-first"
@@ -27,13 +27,14 @@ export default function Header(props: Props) {
             aria-expanded={!props.sidebarCollapsed}
             onClick={props.onToggleSidebar}
           >
-            <i className={props.sidebarCollapsed ? "bi bi-layout-text-sidebar" : "bi bi-layout-text-sidebar-reverse"}></i>
+            <i className={props.sidebarCollapsed ? "bi bi-layout-sidebar-inset" : "bi bi-layout-sidebar-inset-reverse"}></i>
           </button>
 
           <ul className="navbar-nav flex-row flex-wrap gap-1">
             <li className="nav-item"><a className="nav-link" href="/">Home</a></li>
             <li className="nav-item">
               <div className="d-flex align-items-center gap-1">
+                <div id="refresh"></div>
                 <div className="dropdown">
                   <button className="btn btn-outline-secondary" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
                     <i className="bi bi-person-circle"></i>

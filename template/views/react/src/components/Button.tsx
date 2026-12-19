@@ -1,11 +1,26 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & { label?: string; icon?: string; children?: ReactNode };
 
-export default function Button({ label, icon, className = "", children, ...rest }: Props) {
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+  label?: string;
+  icon?: string;
+  children?: ReactNode;
+  type?: "button" | "submit" | "reset";
+};
+
+export default function Button({ label, icon, className = "", children, type = "button", ...rest }: Props) {
+  const hasChildren = children !== undefined && children !== null && children !== false;
   return (
-    <button className={`${className} shadow-none`} {...rest}>
-      {icon ? <i className={icon + (label ? " me-1" : "")}></i> : null}
-      {label ?? children}
+    <button type={type} className={`${className} shadow-none`.trim()} {...rest}>
+      {hasChildren ? (children) : (
+        <>
+          {label ? <span className={`text-capitalize${icon ? " me-1" : ""}`}>{label}</span> : null}
+          {icon ? (
+            <span>
+              <i className={icon}></i>
+            </span>
+          ) : null}
+        </>
+      )}
     </button>
   );
 }

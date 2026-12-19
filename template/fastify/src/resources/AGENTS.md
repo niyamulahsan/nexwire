@@ -49,6 +49,11 @@ Scope: `src/resources/` (Vue UI). Backend rules remain in the root project `AGEN
 - Model: `v-model` (`boolean | Array<string|number>`, default `false`).
 - Attrs forwarded to `<input type="checkbox">`.
 
+### Radio (`@/components/Radio.vue`)
+- Props: `id?: string|number`, `label?: string`, `name?: string`, `value?: string|number|boolean`, `disabled?: boolean`, `topclass?: string`.
+- Model: `v-model` selected value (`string | number | boolean | null`, default `null`).
+- Attrs forwarded to `<input type="radio">`.
+
 ### Switch (`@/components/Switch.vue`)
 - Props: `modelValue?: string|number|boolean`, `value?: unknown[]|Record<string,unknown>|string|number|boolean`, `vertical?: boolean`, `checked?: boolean|number`.
 - Attrs used: `text`, `blank`, `topclass`; others forwarded to checkbox input.
@@ -117,7 +122,7 @@ Reuse the shipped kit ΓÇö never hand-roll a control it already provides:
 | Need        | Component                                                                                                           |
 | ----------- | ------------------------------------------------------------------------------------------------------------------- |
 | buttons     | `@/components/Button.vue`, `FeatureButton.vue`, `FloatButton.vue`, `Href.vue`                                       |
-| fields      | `@/components/Input.vue`, `InputPasswordToggle.vue`, `InputGroup.vue`, `TextArea.vue`, `Checkbox.vue`, `Switch.vue` |
+| fields      | `@/components/Input.vue`, `InputPasswordToggle.vue`, `InputGroup.vue`, `TextArea.vue`, `Checkbox.vue`, `Radio.vue`, `Switch.vue` |
 | dropdown    | `@/components/Select.vue`                                                                                           |
 | date        | `@/components/Datepicker.vue`                                                                                       |
 | table       | `@/components/datatable/index.vue` (+ `DataTableSkeleton.vue`)                                                      |
@@ -171,7 +176,7 @@ const onSubmit = () =>
 
 Never:
 
-- Hand-roll an `<input>`, `<select>`, `<textarea>`, checkbox, switch, modal,
+- Hand-roll an `<input>`, `<select>`, `<textarea>`, checkbox, radio, switch, modal,
   table, button, datepicker, toast or spinner. The kit is the kit.
 - Call axios from a page. A page calls a store action through
   `form.postWith` / `putWith` / `patchWith` / `deleteWith`, or
