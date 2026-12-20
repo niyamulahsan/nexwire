@@ -23,6 +23,7 @@
 @use "./datatable";
 
 @media print {
+
   /***************
    GLOBAL RESET
   ***************/
@@ -66,8 +67,8 @@
   /***************
     REMOVE NON-PRINT ELEMENTS
   ***************/
-  .app-main > header,
-  .app-main > footer,
+  .app-main>header,
+  .app-main>footer,
   #appSidebar,
   .sidebar-toggle {
     display: none !important;
@@ -97,6 +98,7 @@
   }
 
   @each $name, $size in $spacers {
+
     /* Padding */
     .pp-#{$name} {
       padding: $size !important;
@@ -156,7 +158,7 @@
     overflow: visible !important;
   }
 
-  .table-responsive > table {
+  .table-responsive>table {
     width: 100% !important;
     table-layout: fixed !important;
   }

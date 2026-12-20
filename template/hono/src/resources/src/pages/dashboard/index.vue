@@ -14,29 +14,18 @@
       <div class="col-12 col-md-4">
         <div class="placeholder-card shadow-sm"></div>
       </div>
+      <div class="col-12">
+        <div class="placeholder-panel shadow-sm"></div>
+      </div>
     </div>
-
-    <div class="placeholder-panel shadow-sm"></div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useHead } from "@unhead/vue";
-import { onMounted, onUnmounted } from "vue";
 import Pagebar from "@/components/Pagebar.vue";
-import { useAuth } from "@/composables/useAuth";
-import { pulse } from "@/plugins/pulse";
 
 useHead({ title: "Dashboard" });
-
-const { user } = useAuth();
-
-onMounted(() => {
-  const ch = pulse.channel("user");
-  ch.listen("user.changed", () => alert("me"));
-  onUnmounted(() => ch.stopListening("user.changed"));
-});
-
 // const hardRefresh = () => window.location.reload();
 </script>
 
@@ -49,7 +38,7 @@ onMounted(() => {
 }
 
 .placeholder-card {
-  min-height: 145px;
+  min-height: 140px;
 }
 
 .placeholder-panel {

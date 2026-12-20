@@ -83,7 +83,7 @@ const onNativeInput = (e: Event) => {
   model.value = (e.target as HTMLInputElement).value || null;
 };
 
-const parentClass = computed(() => ($attrs.parentclass as string | undefined) || "mb-2");
+const parentClass = computed(() => ($attrs.parentclass as string | undefined) || "");
 const inputLabel = computed(() => ($attrs.label as string | undefined) || "");
 
 const hoodHtml = computed(() => (props.hood === false || props.hood == null ? "" : String(props.hood)));

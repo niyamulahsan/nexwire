@@ -8,7 +8,6 @@
     "@vitejs/plugin-vue",
     "vue-select",
     "@vuepic/vue-datepicker",
-    "@vueuse/core",
     "lodash-es"
   ],
   "removeDevDependencies": [

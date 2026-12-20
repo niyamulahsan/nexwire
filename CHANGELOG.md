@@ -13,9 +13,12 @@
 - **Migration note (frontend)**: custom UI code using the old axios import pattern must switch to `import { axios, http } from "@/plugins/axios"` (`axios` = app-configured, `http` = clean/plain). Backend/runtime behavior is unchanged.
 - **Template/UI (axios boundary, all engines + views)**: standardized frontend HTTP clients via `@/plugins/axios` named exports `{ axios, http }` (`axios` = app-configured client, `http` = clean/plain external client). Replaced direct `"axios"` package imports in resources code (except plugin) and added Biome `noRestrictedImports` rule to enforce it. Updated frontend AGENTS with the rule.
 - **Template/views**: added/normalized standalone view testing setup (`.env`/`.env.example`, `biome.json`, lint/format scripts) for `views/vue` and `views/react` to support `UI=false` engine + view dev workflow.
+- **Template/UI (Vue Gum plugin, all engines + views)**: refactored gum into `plugins/gum/core.ts` (shared core) + `plugins/gum/index.ts` (Vue wrapper) with the same Gum API; form state is returned as a `reactive(...)` wrapper for reliable template unwrapping. Removed deprecated `useGumForm` and replaced VueUse-based remember with localStorage + `storage` event sync (no `@vueuse/core` dependency in gum). Synced across Vue view, engine resources, and create-nexwire copies.
+- **Template/UI (Vue Pulse plugin, all engines + views)**: refactored pulse into `plugins/pulse/core.ts` (shared core) + `plugins/pulse/index.ts` (Vue wrapper) with the same Pulse API. Synced across Vue view, engine resources, and create-nexwire copies.
 
 ### Fixed
 - **Template/UI (vue-select styling, Vue)**: adjusted vue-select styling for dark/light consistency (theme vars, hover/focus/placeholder parity, option highlight behavior) in Vue resources/views; engine copies synced with user-applied fixes.
+- **Template/UI (Vue DataTable skeleton/layout, all engines + views)**: fixed DataTableSkeleton shimmer to a left-to-right animation and made it theme-aware (`--app-skeleton` / `--app-skeleton-hi` with `--bs-border-color` fallback) to prevent dark-mode overrides; added `.app-main > main { min-width: 0; }` to prevent datatable/grid horizontal overflow on small screens. Synced across Vue view, engine resources, and create-nexwire copies.
 
 ## [4.4.9] - 2026-06-04
 

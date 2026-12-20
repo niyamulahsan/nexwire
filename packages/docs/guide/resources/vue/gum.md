@@ -11,7 +11,7 @@ Gum does not replace Pinia. The store still owns API data; Gum owns *navigation*
 ## Imports
 
 ```ts
-import { GumPlugin, clearRememberForPath, normalizeValidationErrors, useGum, useGumForm, useGumRemember } from "@/plugins/gum";
+import { GumPlugin, clearRememberForPath, normalizeValidationErrors, useGum, useGumRemember } from "@/plugins/gum";
 ```
 
 ## Mental Model
@@ -856,23 +856,6 @@ Both modes pass `preserveScroll: true`, so a page click keeps the reader where t
 | Works with built-in DataTable | Yes                                           | Yes — pass `:fetcher`, drop the watcher                 |
 
 Never mix both styles for the same call on one page — one path through the store and one bypassing it will leave the store state out of sync with the URL.
-
-## Migration from `useGumForm`
-
-`useGumForm` still works and is now a thin alias:
-
-```ts
-// Before
-import { useGumForm } from "@/plugins/gum";
-const form = useGumForm({ email: "", password: "" });
-
-// After (recommended)
-import { useGum } from "@/plugins/gum";
-const gum = useGum({ email: "", password: "" });
-const form = gum.form;
-```
-
-`useGumForm(defaults)` is deprecated but returns the same form object. Existing pages need no changes.
 
 ## Rules of Thumb
 

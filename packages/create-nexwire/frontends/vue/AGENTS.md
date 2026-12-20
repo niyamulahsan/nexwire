@@ -96,9 +96,10 @@ Scope: `src/resources/` (Vue UI). Backend rules remain in the root project `AGEN
 
 ## DataTable
 ### DataTable (`@/components/datatable/index.vue`)
-- Props: `data` (required), `search?`, `loop?`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?`, `fetcher?: (params) => Promise<unknown>`.
+- Props: `data` (required), `search?`, `loop?`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?`, `fetcher?: (params) => Promise<unknown>`, `loading?: boolean` (default `false`), `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`.
 - Emits: `remove(ids)`.
-- Slots: `thead`, `tbody` (slot prop `{ td }`), `customhead`, `custombody`, `extra`, `extra-tools`.
+- Slots: `thead`, `tbody` (slot prop `{ td }`), `customhead`, `custombody`, `extra`, `extra-tools`, `empty` (empty-state content when loaded and no rows).
+- Behavior: when `loading` is true or `data` is missing, renders `DataTableSkeleton` (`skeletonRows`/`skeletonCols`). When loaded with no rows, renders an empty-state row (`emptyText` / `#empty`).
 - Navigation: see **DataTable rules (important)** in "Passing data and handlers down (detailed)".
 
 ### Pagination (`@/components/datatable/Pagination.vue`)
@@ -119,15 +120,15 @@ The UI is Vue 3 + Pinia + Vue Router under `src/resources/`. Here `@/` is
 
 Reuse the shipped kit ΓÇö never hand-roll a control it already provides:
 
-| Need        | Component                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| buttons     | `@/components/Button.vue`, `FeatureButton.vue`, `FloatButton.vue`, `Href.vue`                                       |
+| Need        | Component                                                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| buttons     | `@/components/Button.vue`, `FeatureButton.vue`, `FloatButton.vue`, `Href.vue`                                                    |
 | fields      | `@/components/Input.vue`, `InputPasswordToggle.vue`, `InputGroup.vue`, `TextArea.vue`, `Checkbox.vue`, `Radio.vue`, `Switch.vue` |
-| dropdown    | `@/components/Select.vue`                                                                                           |
-| date        | `@/components/Datepicker.vue`                                                                                       |
-| table       | `@/components/datatable/index.vue` (+ `DataTableSkeleton.vue`)                                                      |
-| overlays    | `@/components/Modal.vue`, `Toast.vue`, `Spinner.vue`                                                                |
-| page chrome | `@/components/Pagebar.vue`, `Refresh.vue`, `FeatureButton.vue`                                                      |
+| dropdown    | `@/components/Select.vue`                                                                                                        |
+| date        | `@/components/Datepicker.vue`                                                                                                    |
+| table       | `@/components/datatable/index.vue` (+ `DataTableSkeleton.vue`)                                                                   |
+| overlays    | `@/components/Modal.vue`, `Toast.vue`, `Spinner.vue`                                                                             |
+| page chrome | `@/components/Pagebar.vue`, `Refresh.vue`, `FeatureButton.vue`                                                                   |
 
 Props, slots and events: https://niyamulahsan.github.io/nexwire/guide/resources/components
 

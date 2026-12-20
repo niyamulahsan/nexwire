@@ -6,10 +6,11 @@
     "sync:hono": "node scripts/sync-template.mjs hono",
     "sync:express": "node scripts/sync-template.mjs express",
     "sync:fastify": "node scripts/sync-template.mjs fastify",
+    "sync:frontend": "node scripts/sync-template.mjs frontend",
     "docs:dev": "npm -C packages/docs run dev",
     "docs:build": "npm -C packages/docs run build",
     "docs:preview": "npm -C packages/docs run preview",
-    "prepublish:cli": "npm run sync:hono && npm run sync:express && npm run sync:fastify",
+    "prepublish:cli": "npm run sync:hono && npm run sync:express && npm run sync:fastify && npm run sync:frontend",
     "publish:cli": "cd packages/create-nexwire && npm publish"
   }
 }

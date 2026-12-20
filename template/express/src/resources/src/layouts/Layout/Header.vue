@@ -4,7 +4,7 @@
   <header>
     <nav class="navbar navbar-expand flex-wrap">
       <div class="container-fluid d-flex align-items-center">
-        <span id=pagebar class="navbar-brand order-last order-md-0 me-md-auto me-0 col-12 col-md-auto"></span>
+        <span id="pagebar" class="navbar-brand order-last order-md-0 me-md-auto me-0 col-12 col-md-auto"></span>
 
         <button
           class="btn btn-outline-secondary me-2 order-first"

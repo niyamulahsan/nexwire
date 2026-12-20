@@ -55,7 +55,6 @@
     "@socket.io/redis-adapter": "^8",
     "@unhead/vue": "^3",
     "@vitejs/plugin-vue": "^6",
-    "@vueuse/core": "^14",
     "axios": "^1",
     "bcryptjs": "^3",
     "bootstrap": "^5",
@@ -129,9 +128,6 @@
       "optional": true
     },
     "@vitejs/plugin-vue": {
-      "optional": true
-    },
-    "@vueuse/core": {
       "optional": true
     },
     "axios": {

@@ -76,7 +76,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { authUser } from "@/composables/useAuth";
-import NotificationBell from "@/components/NotificationBell.vue";
 
 interface HeaderProps {
   themeMode: "light" | "dark";

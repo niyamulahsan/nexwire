@@ -64,7 +64,7 @@ function bindKeys(shell: HTMLElement, onOk: () => void, onCancel: () => void) {
 export const dialog: DialogClient = {
   alert(text = "") {
     const shell = buildShell(`
-      <div class='card position-absolute top-50 start-50 translate-middle border' style='width:300px'>
+      <div class='card position-absolute top-50 start-50 translate-middle border' style='width:380px'>
         <div class='card-header d-flex justify-content-between align-items-center px-2 py-1 border-0'>
           <span class='d-flex align-items-center'>
             <i class="bi bi-exclamation-circle"></i> <span class='ms-2'>${siteLabel()}</span>
@@ -100,7 +100,7 @@ export const dialog: DialogClient = {
 
   confirm(text = "", callback?: (ok: boolean) => void) {
     const shell = buildShell(`
-      <div class='card position-absolute top-50 start-50 translate-middle border' style='width:300px'>
+      <div class='card position-absolute top-50 start-50 translate-middle border' style='width:380px'>
         <div class='card-header d-flex justify-content-between align-items-center px-2 py-1 border-0'>
           <span class='d-flex align-items-center'>
             <i class="bi bi-globe"></i> <span class='ms-2'>${siteLabel()}</span>
@@ -152,7 +152,7 @@ export const dialog: DialogClient = {
     const { limit = 0, placeholder = "Remarks...", defaultValue = "" } = options;
 
     const shell = buildShell(`
-      <div class='card position-absolute top-50 start-50 translate-middle border' style='width:300px'>
+      <div class='card position-absolute top-50 start-50 translate-middle border' style='width:380px'>
         <div class='card-header d-flex justify-content-between align-items-center px-2 py-1 border-0'>
           <span class='d-flex align-items-center'>
             <i class="bi bi-globe"></i> <span class='ms-2'>${siteLabel()}</span>

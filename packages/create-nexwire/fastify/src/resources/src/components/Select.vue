@@ -326,7 +326,7 @@ watch(
 
 defineExpose({ field, fieldData, fetchedDropdown, reload });
 
-const parentClass = computed(() => ($attrs.parentclass as string | undefined) || "mb-2");
+const parentClass = computed(() => ($attrs.parentclass as string | undefined) || "");
 
 const inputTitle = computed(() => ($attrs.title as string | undefined) || "");
 const hoodHtml = computed(() => (props.hood === false || props.hood == null ? "" : String(props.hood)));
