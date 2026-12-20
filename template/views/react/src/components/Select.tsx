@@ -1,4 +1,4 @@
-type Option = { id?: string | number; title?: string; label?: string; value?: any; [k: string]: any };
+﻿type Option = { id?: string | number; title?: string; label?: string; value?: any; [k: string]: any };
 
 type Props = {
   options?: Option[];
@@ -24,7 +24,7 @@ export default function Select({
   title,
   must,
   err,
-  parentclass = "mb-2",
+  parentclass = "",
   disabled,
   name,
   id,
@@ -71,3 +71,4 @@ export default function Select({
     </div>
   );
 }
+

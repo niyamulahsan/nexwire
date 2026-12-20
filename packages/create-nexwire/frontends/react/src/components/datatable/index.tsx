@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+﻿import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Button from "@/components/Button";
 import Checkbox from "@/components/Checkbox";
 import Input from "@/components/Input";
+import DataTableSkeleton from "./DataTableSkeleton";
 import Pagination from "./Pagination";
 import SelectOpption from "./SelectOpption";
 
@@ -15,6 +16,12 @@ type Props = {
   searchable?: boolean;
   optionable?: boolean;
   disabled?: boolean;
+  loading?: boolean;
+  skeletonRows?: number | string;
+  skeletonCols?: number | string;
+  emptyText?: string;
+  emptyColspan?: number | string;
+  empty?: ReactNode;
   thead?: ReactNode;
   renderRow: (row: Row, index: number) => ReactNode;
   onRemove?: (ids: Array<string | number>) => void;
@@ -33,6 +40,12 @@ export default function DataTable({
   searchable = true,
   optionable = true,
   disabled = false,
+  loading = false,
+  skeletonRows = 5,
+  skeletonCols = 4,
+  emptyText = "No records found.",
+  emptyColspan,
+  empty,
   thead,
   renderRow,
   onRemove,
@@ -49,6 +62,15 @@ export default function DataTable({
 
   useEffect(() => { setSearchdata(search || ""); }, [search]);
   useEffect(() => { setCheckedAll(checkedIds.length > 0 && checkedIds.length === rows.length); }, [checkedIds, rows.length]);
+
+  const computedEmptyColspan = useMemo(() => {
+    if (emptyColspan != null) return Number(emptyColspan);
+    return (removable ? 1 : 0) + (countable ? 1 : 0) + Number(skeletonCols || 1);
+  }, [emptyColspan, removable, countable, skeletonCols]);
+
+  if (loading || !data) {
+    return <DataTableSkeleton row={skeletonRows} col={skeletonCols} />;
+  }
 
   const navigate = (overrides: { page?: number; size?: string | number; search?: string } = {}) => {
     const query = {
@@ -123,7 +145,7 @@ export default function DataTable({
               </tr>
             </thead>
             <tbody>
-              {rows.map((dt, i) => (
+              {rows.length > 0 ? rows.map((dt, i) => (
                 <tr key={`${dt.id}-${i}`}>
                   <td className={`align-middle ${(!removable || !data?.current_page) ? "d-none" : ""}`}>
                     <Checkbox topclass="ms-2" checked={checkedIds.includes(dt.id)} disabled={disabled} onChange={() => toggleOne(dt.id)} />
@@ -133,7 +155,13 @@ export default function DataTable({
                   </td>
                   {renderRow(dt, i)}
                 </tr>
-              ))}
+              )) : (
+                <tr>
+                  <td colSpan={computedEmptyColspan} className="text-center text-muted py-3">
+                    {empty ?? emptyText}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

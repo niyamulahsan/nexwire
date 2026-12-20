@@ -12,49 +12,15 @@ Scope: `src/resources/` (React UI). Backend rules remain in the root project `AG
 
 ## Plugins (use as-is)
 - `@/plugins/axios` — exports `{ axios, http }`. Use `axios` for app API (baseURL/credentials/401 redirect). Use `http` for external APIs (clean instance). Never import `"axios"` package directly.
-- `@/plugins/gum` — `useGum()` for requests/navigation/state preservation; `useGum(defaults)` for form state.
-  - React difference: do not mutate `form.data.x = ...` expecting rerender. Use `form.set("x", value)` or `form.setData({...})`.
-  - Supports `preserveScroll`, `preserveState`, `replace`, fetcher/URL calls, and `useGumRemember(key, initial)`.
-- `@/plugins/dialog` — named export `dialog` (`alert/confirm/prompt`).
-- `@/plugins/pulse` — named export `pulse` (`connect/disconnect/channel/private/leave/setToken`).
-- Toast UI is component-based (`@/components/Toast`, ref API) in this React view.
+- `@/plugins/gum` — `useGum()` for visit/reload and `useGum(defaults).form` for form submit/validation/errors/processing.
+- `@/plugins/dialog` — `dialog.alert/confirm/prompt`.
+- `@/plugins/pulse` — socket channel wrapper (`pulse.channel(name).listen(event, cb)`, cleanup with `stopListening`).
 
-## Gum / Data / Forms
-- Use `useGum()` for listing/navigation flows that need `preserveState`/`preserveScroll`.
-- Use `useGum(defaults)` for form submit state (`processing/errors/wasSuccessful/recentlySuccessful`), `form.set(...)`, `form.setData(...)`, `form.reset(...)`.
-- Prefer store fetcher/actions where they exist; keep URL/query and fetched params aligned.
+## DataTable
+### DataTable (`@/components/datatable/index.tsx`)
+- Props: `data` (required), `search?`, `option?` (default `[10,25,50]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `loading?: boolean` (default `false`), `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`, `empty?` (ReactNode), `thead`, `renderRow(row,index)`, `onRemove(ids)`, `fetcher?`, `onNavigate?`, `extra?`, `extraTools?`.
+- Behavior: when `loading` is true or `data` is missing, renders `DataTableSkeleton` (`skeletonRows`/`skeletonCols`). When loaded with no rows, renders an empty-state row (`emptyText` / `empty`).
 
-## Router / Stores
-- Router: React Router (`react-router-dom`) in `src/router/index.tsx`.
-- Stores: Zustand stores in `src/stores/**` (state + actions). Keep API calls in stores/actions (or dedicated API layer), not scattered in dumb components.
-- Pages live under `src/pages/**`; layouts under `src/layouts/**`.
-
-## UI Components (existing)
-- `Button` (`@/components/Button.tsx`) — Bootstrap button; supports `label`, `icon`, `className`, native button props.
-- `Href` (`@/components/Href.tsx`) — React Router link wrapper.
-- `Input` (`@/components/Input.tsx`) — controlled input with `label/title`, `must`, `err`, `topclass`, etc.
-- `InputGroup` (`@/components/InputGroup.tsx`) — input with left/right slot.
-- `InputPasswordToggle` (`@/components/InputPasswordToggle.tsx`) — password visibility toggle.
-- `TextArea` (`@/components/TextArea.tsx`) — textarea with label/error.
-- `Checkbox` (`@/components/Checkbox.tsx`) — controlled checkbox.
-- `Radio` (`@/components/Radio.tsx`) — radio input (`name`, `value`, `checked`, `onChange`).
-- `Switch` (`@/components/Switch.tsx`) — switch/checkbox UI.
-- `Select` (`@/components/Select.tsx`) — normal Bootstrap `form-select` (simple options). For advanced remote/search/infinite-scroll select, implement/extend deliberately (do not guess API).
-- `Datepicker` (if present) / form controls — reuse existing component patterns.
-- `DataTable` (`@/components/datatable/index.tsx`) — paginator/table UI. Pass `data`, `thead`, `renderRow`, and `onNavigate`/`fetcher` as designed; keep query/page/size/search in sync.
-- `DataTableSkeleton` — loading placeholder.
-- `Modal` (`@/components/Modal.tsx`) — Bootstrap modal wrapper.
-- `Toast` (`@/components/Toast.tsx`) — Bootstrap toast (ref-based API).
-- `Pagebar`, `Spinner`, `Refresh` — reuse before custom UI.
-
-## Practical Rules
-- `DataTable`: do not put fetch logic in `watch`/effect loops that fight navigation; use explicit `load()`/navigate handlers and keep query params stable.
-- Keep components dumb: pass data + callbacks.
-- Prefer `@/plugins/axios` (`axios`/`http`) over direct package imports.
-- For local dev against Nexwire engine: engine `.env` `UI=false`, run engine (`:3000`), run view with `APP_URL=http://localhost:3000` and `vp dev`.
-
-## Do Not
-- Import `"axios"` package directly in UI code (except inside `src/plugins/axios.ts`).
-- Put store/axios/dialog/pulse inside generic reusable components.
-- Duplicate existing components.
-- Change backend contracts from UI code.
+## Notes
+- Follow Vue view (`template/views/vue`) as behavior/reference for component parity.
+- If a component contract changes, update this file in the same change.

@@ -1,4 +1,4 @@
-// ./src/resources/src/plugins/pulse.ts
+// Shared pulse core (framework-agnostic). Vue/React wrappers provide framework integration.
 
 import { io, type Socket } from "socket.io-client";
 
