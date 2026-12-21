@@ -1,4 +1,4 @@
-﻿# Getting Started
+# Getting Started
 
 ## Prerequisites
 
@@ -36,11 +36,11 @@ bun create nexwire@latest my-project
 
 ### Choosing an HTTP engine
 
-When `--engine` is not passed, `create-nexwire` shows a list and asks which backend to scaffold â€” **Hono** (the default), **Express**, or **Fastify**. Arrow keys move the highlight, `1`/`2`/`3` jumps, Enter confirms:
+When `--engine` is not passed, `create-nexwire` shows a list and asks which backend to scaffold — **Hono** (the default), **Express**, or **Fastify**. Arrow keys move the highlight, `1`/`2`/`3` jumps, Enter confirms:
 
 ```
 Choose a backend:
-â¯ Hono      Hono-based HTTP layer and OpenAPI
+❯ Hono      Hono-based HTTP layer and OpenAPI
   Express   Express-based HTTP layer and OpenAPI
   Fastify   Fastify-based HTTP layer and OpenAPI
 ```
@@ -132,12 +132,12 @@ bun install
 :::
 
 ::: tip
-There is nothing to copy before installing â€” the scaffolder writes a working `.env` for you, pointing at a SQLite database that is already migrated and seeded. `.env.example` sits beside it as the reference for what you can change; see [Environment](/guide/env).
+There is nothing to copy before installing — the scaffolder writes a working `.env` for you, pointing at a SQLite database that is already migrated and seeded. `.env.example` sits beside it as the reference for what you can change; see [Environment](/guide/env).
 :::
 
 ## Package Manager Setup
 
-**Bun** works out of the box â€” no extra configuration needed.
+**Bun** works out of the box — no extra configuration needed.
 
 ### npm
 
@@ -225,7 +225,7 @@ bun maker db:migrate --seed
 
 :::
 
-This generates the schema from your model files, runs migrations, and seeds the database â€” all in one step.
+This generates the schema from your model files, runs migrations, and seeds the database — all in one step.
 
 ## Start Development
 
@@ -261,10 +261,10 @@ This starts:
 
 All URLs are printed in the console when the dev server starts:
 
-- `http://localhost:3000` â€” API server
-- `http://localhost:3000/api-docs` â€” API documentation (Scalar)
-- `http://localhost:3000/queues` â€” BullMQ queue dashboard (auto-enabled when Redis is on)
-- `http://localhost:5173` â€” Vue 3 UI (hot reload)
+- `http://localhost:3000` — API server
+- `http://localhost:3000/api-docs` — API documentation (Scalar)
+- `http://localhost:3000/queues` — BullMQ queue dashboard (auto-enabled when Redis is on)
+- `http://localhost:5173` — Vue 3 UI (hot reload)
 
 ### Sidecar Tools
 
@@ -362,4 +362,3 @@ maker schedule:work --prod --runtime=node
 ```
 
 The `--prod` flag uses the compiled JavaScript in `dist/` instead of running from TypeScript source. The `--runtime` flag switches between `node` and `bun`.
-
