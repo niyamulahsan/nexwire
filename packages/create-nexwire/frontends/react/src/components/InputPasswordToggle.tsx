@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type InputHTMLAttributes } from "react";
+import { type InputHTMLAttributes, useEffect, useMemo, useRef, useState } from "react";
 import { browserDetect } from "@/plugins/browserDetect";
 
 type InputPasswordCategory = "number" | "decimal" | "mobile" | "tax-period" | "bin" | "challan-number" | string;

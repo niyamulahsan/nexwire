@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.5.4] - 2026-12-22
+
+### Fixed
+- **Template/UI (Biome/React lint)**: refined Biome config/rules for React/frontend lint cases (and aligned engine/view biome config) and fixed a React `InputPasswordToggle` import-order lint issue.
+
 ## [4.5.3] - 2026-12-22
 
 ### Fixed

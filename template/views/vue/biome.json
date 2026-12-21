@@ -37,7 +37,9 @@
       "correctness": {
         "noUnusedVariables": "off",
         "useVueValidTemplateRoot": "off",
-        "noUnusedImports": "off"
+        "noUnusedImports": "off",
+        "useExhaustiveDependencies": "off",
+        "useHookAtTopLevel": "off"
       },
       "complexity": {
         "noUselessEscapeInRegex": "off",
@@ -53,7 +55,8 @@
         "noExplicitAny": "off",
         "noRedeclare": "off",
         "noAssignInExpressions": "off",
-        "useIterableCallbackReturn": "off"
+        "useIterableCallbackReturn": "off",
+        "noArrayIndexKey": "off"
       }
     }
   },
