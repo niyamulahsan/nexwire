@@ -1,6 +1,6 @@
-# Introduction
+﻿# Introduction
 
-nexwire is a full-stack TypeScript framework that combines a Hono (default), Express, or Fastify API server, a Vite UI (Vue 3 by default, swappable for React/Svelte/Solid/etc.), Drizzle ORM for the database, and Redis for caching, sessions, queues, and realtime — all wired together with a single CLI.
+nexwire is a full-stack TypeScript framework that combines a Hono (default), Express, or Fastify API server, a Vite UI (Vue 3 by default, swappable for React/Svelte/Solid/etc.), Drizzle ORM for the database, and Redis for caching, sessions, queues, and realtime â€” all wired together with a single CLI.
 
 ## Why nexwire?
 
@@ -8,12 +8,12 @@ Full-stack TypeScript today means choosing ten libraries and gluing them togethe
 
 nexwire makes those choices for you, and lets you override the ones that matter.
 
-- HTTP engine — Hono (default), Express, or Fastify. Pick at scaffold time. Same module code either way; Fastify is a native Fastify application with its own hooks and route schemas.
-- UI framework — Vue 3 by default, swappable for React/Svelte/Solid.
-- Database — Drizzle ORM with SQLite, MySQL, or PostgreSQL. Dialect auto-detected from DATABASE_URL.
-- Redis — one client, one config, powering sessions, cache, queues, rate limiting, and pub/sub.
-- Realtime — Socket.IO with automatic auth, room assignment, and broadcasts.
-- Deploy — one command to any Linux VPS. SSH + Docker. No CI/CD platform required.
+- HTTP engine â€” Hono (default), Express, or Fastify. Pick at scaffold time. Same module code either way; Fastify is a native Fastify application with its own hooks and route schemas.
+- UI framework â€” Vue 3 by default, swappable for React/Svelte/Solid.
+- Database â€” Drizzle ORM with SQLite, MySQL, or PostgreSQL. Dialect auto-detected from DATABASE_URL.
+- Redis â€” one client, one config, powering sessions, cache, queues, rate limiting, and pub/sub.
+- Realtime â€” Socket.IO with automatic auth, room assignment, and broadcasts.
+- Deploy â€” one command to any Linux VPS. SSH + Docker. No CI/CD platform required.
 
 You write modules. The framework wires them.
 
@@ -48,7 +48,7 @@ export default group()
 ```
 
 ```bash
-# Migrate and seed — both auto-discovered
+# Migrate and seed â€” both auto-discovered
 bun maker db:migrate --seed
 ```
 
@@ -57,9 +57,9 @@ The route file is picked up automatically. The model is used by the migration sy
 ## Who nexwire is for
 
 - Solo developers building SaaS, internal tools, or client projects who want a batteries-included stack without weeks of architecture decisions.
-- Growing teams that need consistent conventions and clear module boundaries — so a codebase can expand without becoming a pile of glue code.
+- Growing teams that need consistent conventions and clear module boundaries â€” so a codebase can expand without becoming a pile of glue code.
 - Backend developers moving into full-stack who want a familiar server setup (Hono/Express/Fastify + Drizzle + Redis) with a UI that just works.
-- Startup founders who need to move fast — scaffold, run dev, ship features.
+- Startup founders who need to move fast â€” scaffold, run dev, ship features.
 - Developers coming from Rails, Django, or similar stacks who want routing, ORM, queues, cache, auth, realtime, and deployment in one TypeScript package.
 - Teams scaling past their first architecture who want module isolation, engine choice, and one-command deployment without adopting a heavyweight DI framework.
 
@@ -164,7 +164,7 @@ import {
 
 :::
 
-The Hono engine parses multipart natively via `c.req.parseBody()` — no `upload`/`fields` helpers needed. The Express engine relies on `multer`, and the Fastify engine on `@fastify/multipart`; see [Upload](/guide/support/upload).
+The Hono engine parses multipart natively via `c.req.parseBody()` â€” no `upload`/`fields` helpers needed. The Express engine relies on `multer`, and the Fastify engine on `@fastify/multipart`; see [Upload](/guide/support/upload).
 
 ## Minimal example
 
@@ -271,11 +271,11 @@ export default routes;
 
 :::
 
-The above example auto-registers the route — no manual wiring needed. Create a file, export a group (or a Fastify plugin), and it works.
+The above example auto-registers the route â€” no manual wiring needed. Create a file, export a group (or a Fastify plugin), and it works.
 
 ## API-Only Mode
 
-You don't have to use the built-in UI. Set `UI=false` in `.env` and nexwire becomes a pure API server — perfect if you already have a React, Next.js, Flutter, or mobile app that needs a backend.
+You don't have to use the built-in UI. Set `UI=false` in `.env` and nexwire becomes a pure API server â€” perfect if you already have a React, Next.js, Flutter, or mobile app that needs a backend.
 
 ```bash
 # .env
@@ -288,11 +288,11 @@ The API runs standalone at `http://localhost:3000` with OpenAPI docs at `/api-do
 
 If your UI lives in a different repo or uses a different framework, nexwire still gives you everything you need out of the box:
 
-- **Cache** — avoid hitting the database on every request
-- **Session** — server-side sessions with cross-origin cookie support
-- **Queue** — background jobs processed by workers
-- **Realtime** — push events to connected clients via WebSocket
-- **Scheduler** — cron jobs with distributed locking
+- **Cache** â€” avoid hitting the database on every request
+- **Session** â€” server-side sessions with cross-origin cookie support
+- **Queue** â€” background jobs processed by workers
+- **Realtime** â€” push events to connected clients via WebSocket
+- **Scheduler** â€” cron jobs with distributed locking
 
 ```ts
 // Your separate UI connects to the API
@@ -303,7 +303,7 @@ The CORS middleware automatically allows your `FRONTEND_URL`, so there's no extr
 
 ## Cache
 
-Redis-backed caching with a cache-aside pattern. The cache is Redis-only — if Redis is down, caching silently disables itself: `get` returns `null`, `set`/`forget` become no-ops, and `remember` recomputes the fresh value on every call (typically a database query). No crashes, no errors — but without Redis there is no caching, so reads hit the source every time.
+Redis-backed caching with a cache-aside pattern. The cache is Redis-only â€” if Redis is down, caching silently disables itself: `get` returns `null`, `set`/`forget` become no-ops, and `remember` recomputes the fresh value on every call (typically a database query). No crashes, no errors â€” but without Redis there is no caching, so reads hit the source every time.
 
 ```ts
 import { cache } from "@/framework/facade.js";
@@ -335,7 +335,7 @@ await session.destroy(sessionId); // logout
 
 ## Queue with Durable Jobs
 
-BullMQ-powered background processing with a web dashboard. Jobs can be durable — if the worker crashes mid-job, it resumes from the last checkpoint instead of starting over.
+BullMQ-powered background processing with a web dashboard. Jobs can be durable â€” if the worker crashes mid-job, it resumes from the last checkpoint instead of starting over.
 
 ```ts
 import { queueJob, shouldQueue } from "@/framework/facade.js";
@@ -384,7 +384,7 @@ Cron-based task scheduling with a Redis lock that prevents duplicate runs across
 ```ts
 import { defineSchedule } from "@/framework/facade.js";
 
-// Run every hour — never duplicates across instances
+// Run every hour â€” never duplicates across instances
 defineSchedule({
   name: "cleanup-sessions",
   expression: "0 * * * *",
@@ -423,7 +423,7 @@ await storage.delete("avatars/user-1.jpg");
 const url = await storage.temporaryUrl("private/report.pdf", 3600);
 ```
 
-Uploading a browser `File` is the only engine difference — the `storage` calls are identical:
+Uploading a browser `File` is the only engine difference â€” the `storage` calls are identical:
 
 ::: code-group
 
@@ -464,7 +464,7 @@ app.route({
 
 ## Realtime
 
-Socket.IO-powered WebSocket communication with automatic authentication. Clients are placed into rooms based on their user ID and roles — broadcast to everyone, specific users, or specific roles.
+Socket.IO-powered WebSocket communication with automatic authentication. Clients are placed into rooms based on their user ID and roles â€” broadcast to everyone, specific users, or specific roles.
 
 ```ts
 import { broadcast } from "@/framework/facade.js";
@@ -487,7 +487,7 @@ On the UI side, the Socket.IO client automatically connects and authenticates us
 
 ## Notifications
 
-Multi-channel notifications that persist to the database, broadcast via WebSocket, and optionally send an email — all in one call.
+Multi-channel notifications that persist to the database, broadcast via WebSocket, and optionally send an email â€” all in one call.
 
 ```ts
 import { notify } from "@/framework/facade.js";
@@ -513,7 +513,7 @@ await notify(userId, {
 
 ## Database
 
-Drizzle ORM with support for **SQLite**, **MySQL**, and **PostgreSQL** — just change `DATABASE_URL` and it auto-detects the dialect. Includes pagination, topological seeding, and migration hooks.
+Drizzle ORM with support for **SQLite**, **MySQL**, and **PostgreSQL** â€” just change `DATABASE_URL` and it auto-detects the dialect. Includes pagination, topological seeding, and migration hooks.
 
 ::: code-group
 
@@ -555,7 +555,7 @@ const result = await paginateModel(request, {
 
 :::
 
-Seeders are auto-discovered and sorted by foreign key dependencies — no manual ordering needed.
+Seeders are auto-discovered and sorted by foreign key dependencies â€” no manual ordering needed.
 
 ## Authentication
 
@@ -572,11 +572,11 @@ const hash = await password.hashPassword("user-password");
 // Verify
 const valid = await password.verifyPassword("user-password", hash);
 
-// Generate tokens — defaults: access 15 min, refresh 1 hour (config/jwt.ts)
+// Generate tokens â€” defaults: access 15 min, refresh 1 hour (config/jwt.ts)
 const access = await jwt.generateToken({ userId: 1 }, "access");
 const refresh = await jwt.generateToken({ userId: 1 }, "refresh");
 
-// "Remember me" — refresh token lives 30 days
+// "Remember me" â€” refresh token lives 30 days
 const remember = await jwt.generateToken({ userId: 1 }, "refresh", 2592000);
 
 // Set cookies (handles SameSite automatically for cross-origin)
@@ -594,11 +594,11 @@ const hash = await password.hashPassword("user-password");
 // Verify
 const valid = await password.verifyPassword("user-password", hash);
 
-// Generate tokens — defaults: access 15 min, refresh 1 hour (config/jwt.ts)
+// Generate tokens â€” defaults: access 15 min, refresh 1 hour (config/jwt.ts)
 const access = await jwt.generateToken({ userId: 1 }, "access");
 const refresh = await jwt.generateToken({ userId: 1 }, "refresh");
 
-// "Remember me" — refresh token lives 30 days
+// "Remember me" â€” refresh token lives 30 days
 const remember = await jwt.generateToken({ userId: 1 }, "refresh", 2592000);
 
 // Set cookies (handles SameSite automatically for cross-origin)
@@ -616,11 +616,11 @@ const hash = await password.hashPassword("user-password");
 // Verify
 const valid = await password.verifyPassword("user-password", hash);
 
-// Generate tokens — defaults: access 15 min, refresh 1 hour (config/jwt.ts)
+// Generate tokens â€” defaults: access 15 min, refresh 1 hour (config/jwt.ts)
 const access = await jwt.generateToken({ userId: 1 }, "access");
 const refresh = await jwt.generateToken({ userId: 1 }, "refresh");
 
-// "Remember me" — refresh token lives 30 days
+// "Remember me" â€” refresh token lives 30 days
 const remember = await jwt.generateToken({ userId: 1 }, "refresh", 2592000);
 
 // Set cookies on the reply (handles SameSite automatically for cross-origin)
@@ -635,7 +635,7 @@ cookie.setRefresh(reply, refresh.token);
 Automatic rate limiting with a Redis-backed store that falls back to in-memory when Redis is unavailable. Includes a separate stricter limiter for login attempts.
 
 ```ts
-// Applied globally via middleware — no code needed
+// Applied globally via middleware â€” no code needed
 // Uses session ID for authenticated users, IP for guests
 // Returns standard RateLimit-* headers (draft-6)
 
@@ -654,11 +654,11 @@ logger.info("User signed in", { userId: 123, ip: "192.168.1.1" });
 logger.error("Payment failed", { orderId: "abc", error: err.message });
 ```
 
-Logs rotate at 10MB — 5 app log files and 3 fatal log files are kept.
+Logs rotate at 10MB â€” 5 app log files and 3 fatal log files are kept.
 
 ## Self Deploy to VPS
 
-Deploy directly from your terminal to any Linux VPS — no GitHub Actions, no CI/CD platform, no third-party service. Just SSH + Docker. Works on **Windows**, **Linux**, and **macOS** — the CLI uses `rsync` when available and falls back to `scp` automatically (including Windows with Git Bash / WSL).
+Deploy directly from your terminal to any Linux VPS â€” no GitHub Actions, no CI/CD platform, no third-party service. Just SSH + Docker. Works on **Windows**, **Linux**, and **macOS** â€” the CLI uses `rsync` when available and falls back to `scp` automatically (including Windows with Git Bash / WSL).
 
 ::: code-group
 
@@ -700,7 +700,7 @@ bun maker deploy:workflow:remote
 
 :::
 
-That single command uploads your project via rsync, creates Docker networks, starts the database + Redis + nginx proxy, builds your app image, runs migrations, and starts the server — all over SSH.
+That single command uploads your project via rsync, creates Docker networks, starts the database + Redis + nginx proxy, builds your app image, runs migrations, and starts the server â€” all over SSH.
 
 What you get on the remote server:
 
@@ -749,7 +749,7 @@ bun maker deploy:db:import:remote --file=deploy/nexwire.sql
 
 :::
 
-The system auto-detects your database dialect, package manager, and runtime — the generated Dockerfile works with npm, pnpm, yarn, and Bun. See [Deploy Overview](/deploy/overview) for the full architecture.
+The system auto-detects your database dialect, package manager, and runtime â€” the generated Dockerfile works with npm, pnpm, yarn, and Bun. See [Deploy Overview](/deploy/overview) for the full architecture.
 
 ## Module System
 
@@ -757,33 +757,33 @@ Every feature is a self-contained module under `src/modules/<name>/`:
 
 ```
 src/modules/posts/
-├── __tests__/         # Unit testing
-│   └── post.test.ts
-├── console/           # CLI commands
-│   └── post.ts
-├── controllers/       # Request handlers
-│   └── post.ts
-├── database/
-│   ├── models/        # Drizzle schema definitions
-│   └── seeders/       # Test data
-├── helpers/           # helper function for controller
-│   └── post.ts
-├── jobs/              # BullMQ queue handlers
-│   └── post.ts
-├── middlewares/       # module specific middleware
-│   └── post.ts
-├── routes/            # HTTP route definitions (auto-discovered)
-│   └── index.ts
-├── schemas/           # validation
-│   └── post.ts
-├── services/          # business logic for controller
-│   └── post.ts
-├── types/             # type define
-│   └── post.ts
-└── facade.ts          # front door to communicate one module to other module
+â”œâ”€â”€ __tests__/         # Unit testing
+â”‚   â””â”€â”€ post.test.ts
+â”œâ”€â”€ console/           # CLI commands
+â”‚   â””â”€â”€ post.ts
+â”œâ”€â”€ controllers/       # Request handlers
+â”‚   â””â”€â”€ post.ts
+â”œâ”€â”€ database/
+â”‚   â”œâ”€â”€ models/        # Drizzle schema definitions
+â”‚   â””â”€â”€ seeders/       # Test data
+â”œâ”€â”€ helpers/           # helper function for controller
+â”‚   â””â”€â”€ post.ts
+â”œâ”€â”€ jobs/              # BullMQ queue handlers
+â”‚   â””â”€â”€ post.ts
+â”œâ”€â”€ middlewares/       # module specific middleware
+â”‚   â””â”€â”€ post.ts
+â”œâ”€â”€ routes/            # HTTP route definitions (auto-discovered)
+â”‚   â””â”€â”€ index.ts
+â”œâ”€â”€ schemas/           # validation
+â”‚   â””â”€â”€ post.ts
+â”œâ”€â”€ services/          # business logic for controller
+â”‚   â””â”€â”€ post.ts
+â”œâ”€â”€ types/             # type define
+â”‚   â””â”€â”€ post.ts
+â””â”€â”€ facade.ts          # front door to communicate one module to other module
 ```
 
-Modules are auto-discovered — no manual registration needed. Create one with the CLI:
+Modules are auto-discovered â€” no manual registration needed. Create one with the CLI:
 
 ::: code-group
 
@@ -846,7 +846,7 @@ bun maker dev
 | API server        | `http://localhost:3000`          |
 | API docs (Scalar) | `http://localhost:3000/api-docs` |
 | Queue dashboard   | `http://localhost:3000/queues`   |
-| Vue 3 UI (HMR)    | `http://localhost:5173`          |
+| Frontend UI (HMR) | `http://localhost:5173`          |
 
 ## Pick Your Learning Path
 
@@ -854,11 +854,12 @@ Different developers have different learning styles. Feel free to pick a path th
 
 <div class="vt-doc-intro-cards" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px;">
   <a href="/nexwire/guide/quick-start" style="display: block; padding: 20px; border: 1px solid var(--vp-c-divider); border-radius: 8px; text-decoration: none; color: inherit; transition: border-color 0.25s;">
-    <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px;">Quick Start →</div>
+    <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px;">Quick Start â†’</div>
     <div style="font-size: 14px; color: var(--vp-c-text-2);">Get a project running in under 5 minutes.</div>
   </a>
   <a href="/nexwire/guide/architecture" style="display: block; padding: 20px; border: 1px solid var(--vp-c-divider); border-radius: 8px; text-decoration: none; color: inherit; transition: border-color 0.25s;">
-    <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px;">Read the Guide →</div>
+    <div style="font-weight: 600; font-size: 16px; margin-bottom: 8px;">Read the Guide â†’</div>
     <div style="font-size: 14px; color: var(--vp-c-text-2);">Walk through every part of the framework in detail.</div>
   </a>
 </div>
+

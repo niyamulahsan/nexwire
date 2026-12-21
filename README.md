@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <a href="https://github.com/niyamulahsan/nexwire">
     <img alt="nexwire" src="https://raw.githubusercontent.com/niyamulahsan/nexwire/main/logo-favicon/nexwire.png" width="300">
   </a>
@@ -16,15 +16,15 @@
 
 ---
 
-Every serious TypeScript app needs the same ten things: an HTTP API, auth with refresh-token rotation, a database with migrations, background jobs, real-time sockets, cron, file uploads, email, security headers, and a frontend. Assembling them is a week of glue code — and the failures are the silent kind, where a job never runs or a socket never joins a room.
+Every serious TypeScript app needs the same ten things: an HTTP API, auth with refresh-token rotation, a database with migrations, background jobs, real-time sockets, cron, file uploads, email, security headers, and a frontend. Assembling them is a week of glue code â€” and the failures are the silent kind, where a job never runs or a socket never joins a room.
 
 nexwire ships that stack **already connected**. Auth reads the database. Enqueueing a job is one call. Events broadcast to the right rooms. Uploads land on disk or in S3. `maker` supervises the API, worker, and cron, and Docker Compose puts the whole thing behind nginx with automatic SSL.
 
-- **Runnable the second it exists** — the scaffold ships a pre-migrated, pre-seeded SQLite database, so `npm install && npm run maker dev` lands you on a login screen that already works. Sign in with `admin@example.com` / `Password@123`. No Docker, no Postgres, no services to configure.
-- **Nothing to register** — `maker module:make blog` scaffolds the whole module (facade, routes, controllers, schemas, services, models, seeders) and the app auto-discovers it. No router file to edit, no registry to update.
-- **One import for every subsystem** — `db`, `cache`, `queue`, `jwt`, `mail`, `storage`, `notify`, and `urls` all come from `@/framework/facade.js`. Drop Redis in dev and the in-memory fallback takes over without touching a single call site.
-- **Infrastructure is optional** — Redis, mail, and S3 sit behind circuit breakers with real fallbacks, so nothing hard-fails when a service is absent or down.
-- **Deploy to a VPS over SSH** — one-time `maker deploy:init`, then `maker deploy:workflow:remote` builds the image, provisions nginx, requests Let's Encrypt certificates, and supervises API, worker, and cron as long-running processes.
+- **Runnable the second it exists** â€” the scaffold ships a pre-migrated, pre-seeded SQLite database, so `npm install && npm run maker dev` lands you on a login screen that already works. Sign in with `admin@example.com` / `Password@123`. No Docker, no Postgres, no services to configure.
+- **Nothing to register** â€” `maker module:make blog` scaffolds the whole module (facade, routes, controllers, schemas, services, models, seeders) and the app auto-discovers it. No router file to edit, no registry to update.
+- **One import for every subsystem** â€” `db`, `cache`, `queue`, `jwt`, `mail`, `storage`, `notify`, and `urls` all come from `@/framework/facade.js`. Drop Redis in dev and the in-memory fallback takes over without touching a single call site.
+- **Infrastructure is optional** â€” Redis, mail, and S3 sit behind circuit breakers with real fallbacks, so nothing hard-fails when a service is absent or down.
+- **Deploy to a VPS over SSH** â€” one-time `maker deploy:init`, then `maker deploy:workflow:remote` builds the image, provisions nginx, requests Let's Encrypt certificates, and supervises API, worker, and cron as long-running processes.
 
 ## Quick Start
 
@@ -55,7 +55,9 @@ npm install
 npm run maker dev
 ```
 
-Your API is live at `http://localhost:3000`, Scalar docs at `/api-docs`, and the Vue frontend at `http://localhost:5173`.
+Pick frontend during scaffold with `--frontend=vue` (default) or `--frontend=react`.
+
+Your API is live at `http://localhost:3000`, Scalar docs at `/api-docs`, and the frontend dev server at `http://localhost:5173`.
 
 The scaffold already ships a pre-migrated, pre-seeded SQLite database, so there is no migration step before `maker dev`. If you point `DATABASE_URL` at MySQL or PostgreSQL, run `npm run maker db:migrate -- --seed` once to build and populate that database instead.
 
@@ -69,6 +71,7 @@ Scaffold directly into the current directory:
 npm create nexwire@latest .
 npm create nexwire@latest . -- --engine=express
 npm create nexwire@latest . -- --engine=fastify
+npm create nexwire@latest . -- --engine=fastify --frontend=react
 ```
 
 Works with any package manager: `pnpm`, `yarn`, or `bun`.
@@ -87,7 +90,7 @@ All examples use `npm` as the default. nexwire works with any major package mana
 
 ### Runtime
 
-nexwire runs on **Node.js** or **Bun** — pick whichever fits your deployment:
+nexwire runs on **Node.js** or **Bun** â€” pick whichever fits your deployment:
 
 | Runtime     | Minimum version | Notes                                                                 |
 | ----------- | --------------- | --------------------------------------------------------------------- |
@@ -96,15 +99,15 @@ nexwire runs on **Node.js** or **Bun** — pick whichever fits your deployment:
 
 ## Demo
 
-Real recordings from a freshly scaffolded project — no mockups, no staging data.
+Real recordings from a freshly scaffolded project â€” no mockups, no staging data.
 
-**Dev mode** — one command boots the API, Vue UI, Scalar docs, Bull Board queues, MailDev and Redis UI together:
+**Dev mode** â€” one command boots the API, frontend UI, Scalar docs, Bull Board queues, MailDev and Redis UI together:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/niyamulahsan/nexwire/main/packages/docs/public/screenshots/dev-mode.gif" alt="nexwire dev mode: API, UI, API docs, queue dashboard and mail UI booting in one command" width="100%">
 </p>
 
-**Real deploy** — the same framework running on a live server as a real project, with HTTPS, process supervision, and zero-downtime restarts:
+**Real deploy** â€” the same framework running on a live server as a real project, with HTTPS, process supervision, and zero-downtime restarts:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/niyamulahsan/nexwire/main/packages/docs/public/screenshots/real-deploy.gif" alt="nexwire deployed to a real server with HTTPS and process supervision" width="100%">
@@ -115,7 +118,7 @@ Real recordings from a freshly scaffolded project — no mockups, no staging dat
 | Category            | What you get                                                                                                                                  |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **API**             | Hono/Express/Fastify HTTP server with Zod validation, OpenAPI/Scalar docs, CORS, rate limiting                                                |
-| **Database**        | Drizzle ORM — SQLite by default, shipped pre-migrated and seeded; MySQL/PostgreSQL also supported, dialect auto-detected from `DATABASE_URL`. |
+| **Database**        | Drizzle ORM â€” SQLite by default, shipped pre-migrated and seeded; MySQL/PostgreSQL also supported, dialect auto-detected from `DATABASE_URL`. |
 | **Auth**            | JWT access + refresh token rotation, signed httpOnly cookies, role middleware                                                                 |
 | **Queue**           | BullMQ background jobs with `shouldQueue` decorator and Bull Board dashboard                                                                  |
 | **Realtime**        | Socket.IO with auto room joining (user, role, auth) and broadcast events                                                                      |
@@ -123,23 +126,23 @@ Real recordings from a freshly scaffolded project — no mockups, no staging dat
 | **Scheduler**       | Cron-based task scheduling with distributed Redis lock                                                                                        |
 | **Storage**         | Local disk or S3-compatible (AWS S3, R2, MinIO, DigitalOcean Spaces)                                                                          |
 | **Notifications**   | Database-persisted notifications with broadcast + mail delivery                                                                               |
-| **Frontend**        | Vue 3 SPA — Vite, Pinia, Vue Router, Bootstrap 5, real-time Pulse plugin                                                                      |
-| **Security**        | CSP, HSTS, X-Frame headers — configured in one place, toggled per environment                                                                 |
+| **Frontend**        | Vue 3 (default) or React SPA â€” Vite, Bootstrap 5, realtime Pulse plugin; Vue uses Pinia/Vue Router, React uses Zustand/React Router                                                                      |
+| **Security**        | CSP, HSTS, X-Frame headers â€” configured in one place, toggled per environment                                                                 |
 | **Reliability**     | Circuit breakers for Redis, mail, and S3 with auto-fallback; startup config validation                                                        |
 | **CLI**             | `maker` command for code generation, migrations, runtime, and deploy                                                                          |
-| **Deploy**          | Two-layer Docker Compose — nginx-proxy, auto SSL, supervisor                                                                                  |
+| **Deploy**          | Two-layer Docker Compose â€” nginx-proxy, auto SSL, supervisor                                                                                  |
 
 ## Architecture
 
 ```
 src/
-├── env.ts              # Zod-validated environment config
-├── database/           # Drizzle schema, migrations, seeders
-├── framework/          # Reusable engine (HTTP, auth, queue, cache, etc.)
-├── modules/            # Application modules (auto-discovered)
-├── middlewares/        # Auth & role guards
-├── resources/          # Vue 3 SPA frontend
-└── storage/            # Uploaded files & logs
+â”œâ”€â”€ env.ts              # Zod-validated environment config
+â”œâ”€â”€ database/           # Drizzle schema, migrations, seeders
+â”œâ”€â”€ framework/          # Reusable engine (HTTP, auth, queue, cache, etc.)
+â”œâ”€â”€ modules/            # Application modules (auto-discovered)
+â”œâ”€â”€ middlewares/        # Auth & role guards
+├── resources/          # Frontend SPA (Vue default, React optional)
+â””â”€â”€ storage/            # Uploaded files & logs
 ```
 
 ### Modules
@@ -148,23 +151,23 @@ Every feature is a self-contained module under `src/modules/<name>/`:
 
 ```
 src/modules/posts/
-├── __tests__/         # Unit tests
-├── console/           # CLI commands & scheduled tasks
-├── controllers/       # Request handlers
-├── database/
-│   ├── models/        # Drizzle table definitions
-│   └── seeders/       # Test data
-├── helpers/           # Pure functions — no I/O
-├── jobs/              # BullMQ queue handlers
-├── middlewares/       # Module-local middleware
-├── routes/            # HTTP route definitions (auto-discovered)
-├── schemas/           # Zod validation schemas
-├── services/          # Business logic — DB, files, network
-├── types/             # Shared TypeScript types
-└── facade.ts          # Public API for other modules
+â”œâ”€â”€ __tests__/         # Unit tests
+â”œâ”€â”€ console/           # CLI commands & scheduled tasks
+â”œâ”€â”€ controllers/       # Request handlers
+â”œâ”€â”€ database/
+â”‚   â”œâ”€â”€ models/        # Drizzle table definitions
+â”‚   â””â”€â”€ seeders/       # Test data
+â”œâ”€â”€ helpers/           # Pure functions â€” no I/O
+â”œâ”€â”€ jobs/              # BullMQ queue handlers
+â”œâ”€â”€ middlewares/       # Module-local middleware
+â”œâ”€â”€ routes/            # HTTP route definitions (auto-discovered)
+â”œâ”€â”€ schemas/           # Zod validation schemas
+â”œâ”€â”€ services/          # Business logic â€” DB, files, network
+â”œâ”€â”€ types/             # Shared TypeScript types
+â””â”€â”€ facade.ts          # Public API for other modules
 ```
 
-Modules are **auto-discovered** — no manual registration. Create one with:
+Modules are **auto-discovered** â€” no manual registration. Create one with:
 
 ```bash
 npm run maker module:make blog
@@ -230,11 +233,11 @@ npm run maker deploy:workflow:remote           # Deploy to server
 
 The deploy system provisions:
 
-- **Multi-stage Dockerfile** — builder (install + build) → runner (minimal production image)
-- **Shared infrastructure** — nginx-proxy, MySQL/PostgreSQL, Redis, phpMyAdmin, pgAdmin
-- **Auto SSL** — Let's Encrypt via nginx-proxy companion
-- **Process supervisor** — API server, queue worker, cron scheduler, auto-migration
-- **Two-layer architecture** — server infra runs once per host, app stack rebuilds per deploy
+- **Multi-stage Dockerfile** â€” builder (install + build) â†’ runner (minimal production image)
+- **Shared infrastructure** â€” nginx-proxy, MySQL/PostgreSQL, Redis, phpMyAdmin, pgAdmin
+- **Auto SSL** â€” Let's Encrypt via nginx-proxy companion
+- **Process supervisor** â€” API server, queue worker, cron scheduler, auto-migration
+- **Two-layer architecture** â€” server infra runs once per host, app stack rebuilds per deploy
 
 See the [deploy documentation](https://niyamulahsan.github.io/nexwire/deploy/overview) for full details.
 
@@ -264,3 +267,7 @@ See [DONATE.md](./DONATE.md) for full details (bKash, Nagad, Support Kori, and S
 ## License
 
 nexwire is open-sourced software licensed under the [MIT license](LICENSE).
+
+
+
+
