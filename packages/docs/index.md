@@ -1,4 +1,4 @@
-﻿---
+---
 layout: home
 
 hero:
@@ -17,28 +17,28 @@ hero:
       link: https://github.com/niyamulahsan/nexwire
 
 features:
-  - icon: âš¡
+  - icon: ⚡
     title: Hono, Express & Fastify API
-    details: Triple-engine HTTP server â€” Hono (default), Express, or native Fastify â€” with Zod OpenAPI validation and middleware/hook support.
-  - icon: ðŸ–¼ï¸
-    title: Vue 3 UI
-    details: Component-based UI with Pinia state management, Vue Router, and Vite.
-  - icon: ðŸ—„ï¸
+    details: Triple-engine HTTP server — Hono (default), Express, or native Fastify — with Zod OpenAPI validation and middleware/hook support.
+  - icon: 🖼️
+    title: Vue / React UI
+    details: Choose Vue 3 (default) or React during scaffold. Both use Vite + Bootstrap 5 and share the same backend contract.
+  - icon: 🗄️
     title: Drizzle ORM
     details: Type-safe database access with auto-generated schema for SQLite, MySQL, and PostgreSQL.
-  - icon: ðŸ“¦
+  - icon: 📦
     title: Module System
     details: Auto-discovered routes, controllers, models, seeders, jobs, and console commands.
-  - icon: ðŸ”´
+  - icon: 🔴
     title: Redis-backed
-    details: Session, cache, queue (BullMQ), and realtime (Socket.IO) â€” all powered by Redis.
-  - icon: â°
+    details: Session, cache, queue (BullMQ), and realtime (Socket.IO) — all powered by Redis.
+  - icon: ⏰
     title: Scheduler
     details: Cron jobs with Redis distributed lock and database lock fallback.
-  - icon: ðŸ’¾
+  - icon: 💾
     title: Storage
     details: Local disk or S3-compatible providers (AWS S3, DigitalOcean Spaces, R2, MinIO).
-  - icon: ðŸš€
+  - icon: 🚀
     title: Deploy
     details: Docker Compose workflow for local and remote deployment with a single command.
 ---
@@ -54,4 +54,3 @@ features:
   width: auto;
 }
 </style>
-
