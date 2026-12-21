@@ -71,6 +71,44 @@ For CI or scripts, `-y` / `--yes` skips every prompt and accepts the defaults (a
 
 See [Routing](/guide/routing) for how the engines differ, and [Fastify Engine](/guide/fastify) for the native Fastify shape.
 
+### Choosing a frontend
+
+When `--frontend` is not passed, `create-nexwire` asks which frontend to scaffold — **Vue** (default) or **React**:
+
+```
+Choose a frontend:
+❯ Vue    Default Vue 3 UI
+  React  React UI
+```
+
+To skip the question and pick one directly, pass `--frontend`:
+
+::: code-group
+
+```bash [npm]
+npm create nexwire@latest my-project -- --frontend=react
+```
+
+```bash [pnpm]
+pnpm create nexwire@latest my-project --frontend=react
+```
+
+```bash [yarn]
+yarn create nexwire@latest my-project --frontend=react
+```
+
+```bash [bun]
+bun create nexwire@latest my-project --frontend=react
+```
+
+:::
+
+You can combine both options:
+
+```bash
+npm create nexwire@latest my-project -- --engine=fastify --frontend=react
+```
+
 ::: tip
 **Fastify is Node-only.** The Fastify template omits Bun support, so run it with Node (`npm`, `pnpm` or `yarn`). Hono and Express support both Node and Bun.
 :::
@@ -100,7 +138,7 @@ bun create nexwire@latest .
 :::
 
 ::: tip
-`--engine=express` and `--engine=fastify` work the same way: `npm create nexwire@latest . -- --engine=fastify`, or `bun create nexwire@latest . --engine=express` for the other managers.
+`--engine` and `--frontend` work the same way: `npm create nexwire@latest . -- --engine=fastify --frontend=react`, or `bun create nexwire@latest . --engine=express --frontend=react` for the other managers.
 :::
 
 The project name is derived from the current folder name.
