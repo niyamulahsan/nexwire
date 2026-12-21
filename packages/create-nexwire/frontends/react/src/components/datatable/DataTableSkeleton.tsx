@@ -13,9 +13,7 @@ export default function DataTableSkeleton({ col = 1, row = 1, extraOption }: Pro
             <div className="p-3 rounded-1 border bg-custom"></div>
             <div className="form-control py-3 bg-custom"></div>
           </div>
-          <div className="col-12 col-sm-6 col-lg-4 col-xl-5 mb-2 mb-lg-0">
-            {extraOption}
-          </div>
+          <div className="col-12 col-sm-6 col-lg-4 col-xl-5 mb-2 mb-lg-0">{extraOption}</div>
           <div className="col-12 col-lg-5 col-xl-4">
             <div className="row gx-1">
               <div className="col-2 col-sm-4 col-md-6 col-lg-2 text-start text-lg-end">

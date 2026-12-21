@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type InputHTMLAttributes } from "react";
+import { type InputHTMLAttributes, useEffect, useMemo, useRef } from "react";
 import { browserDetect } from "@/plugins/browserDetect";
 
 type InputCategory = "number" | "decimal" | "+decimal-" | "mobile" | "tax-period" | "bin" | "challan-number" | "echallan-number" | string;
@@ -119,8 +119,9 @@ export default function Input({
           <div
             className={`text-end ms-auto text-primary fw-semibold ${hood ? "" : "d-none"}`.trim()}
             style={{ fontSize: "12px", marginTop: "0.15rem" }}
-            dangerouslySetInnerHTML={{ __html: hood === false || hood == null ? "" : String(hood) }}
-          />
+          >
+            {hood === false || hood == null ? "" : String(hood)}
+          </div>
         </label>
         <input
           ref={ref}
@@ -139,9 +140,7 @@ export default function Input({
           }}
           {...rest}
         />
-        <div className={`position-absolute bottom-0 end-0 pe-1 max text-muted ${max != null ? "" : "d-none"}`.trim()}>
-          {maxCounter}
-        </div>
+        <div className={`position-absolute bottom-0 end-0 pe-1 max text-muted ${max != null ? "" : "d-none"}`.trim()}>{maxCounter}</div>
       </div>
       <div id={`${inputId}Help`} className={`form-text mt-1 text-danger ${err ? "" : "d-none"}`.trim()}>
         {typeof err === "string" ? err : ""}

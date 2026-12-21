@@ -27,7 +27,7 @@
 }
 
 // Sidebar / accordion scrollbar (thinner like wallet)
-.wrapper>aside .offcanvas-body {
+.wrapper > aside .offcanvas-body {
   @supports (-moz-appearance: none) {
     scrollbar-width: thin;
     scrollbar-color: var(--app-muted) var(--app-surface-alt);

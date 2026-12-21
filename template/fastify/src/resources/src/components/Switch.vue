@@ -2,12 +2,12 @@
 
 <template>
   <div :class="wrapperClass">
-    <label :class="props.vertical ? 'form-check-label d-block' : 'd-none'">
+    <label :for="inputId" :class="props.vertical ? 'form-check-label d-block' : 'd-none'">
       <span v-html="statusHtml"></span>
     </label>
     <div class="form-check form-switch d-inline-block">
-      <input class="form-check-input shadow-none border-primary" type="checkbox" :checked="isChecked" v-bind="$attrs">
-      <label :class="props.vertical ? 'd-none' : 'form-check-label'">
+      <input :id="inputId" class="form-check-input shadow-none border-primary" type="checkbox" :checked="isChecked" v-bind="$attrs">
+      <label :for="inputId" :class="props.vertical ? 'd-none' : 'form-check-label'">
         <span v-html="statusHtml"></span>
       </label>
     </div>
@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { computed, useAttrs, useId } from "vue";
 
 defineOptions({ name: "Switch", inheritAttrs: false });
 
@@ -28,6 +28,8 @@ interface SwitchProps {
 
 const $attrs = useAttrs();
 const props = defineProps<SwitchProps>();
+const autoId = useId();
+const inputId = computed(() => ($attrs.id as string | undefined) || autoId);
 
 const textLabel = computed(() => ($attrs.text as string | undefined) || "");
 const blankLabel = computed(() => ($attrs.blank as string | undefined) || "");

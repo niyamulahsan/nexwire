@@ -3,7 +3,10 @@
 <template>
   <DataTableSkeleton v-if="props.loading || !props.data" :row="props.skeletonRows" :col="props.skeletonCols" />
   <div v-else class="card border">
-    <div class="card-header pb-0 border-bottom-0 bg-transparent" :class="{ 'd-none': !(props.removable || props.searchable || props.optionable) }">
+    <div
+      class="card-header pb-0 border-bottom-0 bg-transparent"
+      :class="{ 'd-none': !(props.removable || props.searchable || props.optionable) }"
+    >
       <div class="row align-items-center gx-1">
         <div class="col-12 col-md-3">
           <SelectOption :is-options="props.optionable" :option="props.option" :selectedoption="selectedoption" :navigate="navigate" />
@@ -56,7 +59,13 @@
             <template v-if="tableRows.length > 0">
               <tr v-for="(dt, i) in tableRows" :key="`${dt.id}-${i}`">
                 <td class="align-middle" :class="{ 'd-none': !props.removable || !props.data.current_page }">
-                  <Checkbox v-model="checked.checkcolumn" topclass="ms-2" :value="dt.id" :disabled="props.disabled" @change="updateChecked" />
+                  <Checkbox
+                    v-model="checked.checkcolumn"
+                    topclass="ms-2"
+                    :value="dt.id"
+                    :disabled="props.disabled"
+                    @change="updateChecked"
+                  />
                 </td>
                 <td class="text-center align-middle" :class="{ 'd-none': !props.countable }">
                   {{ props.data.current_page ? props.data.per_page * (props.data.current_page - 1) + (i + 1) : i + 1 }}
@@ -73,7 +82,10 @@
         </table>
       </div>
     </div>
-    <div class="card-footer pt-0 border-top-0 bg-transparent" :class="{ 'd-none': !props.data || props.data.total <= (props.data.data?.length || 0) }">
+    <div
+      class="card-footer pt-0 border-top-0 bg-transparent"
+      :class="{ 'd-none': !props.data || props.data.total <= (props.data.data?.length || 0) }"
+    >
       <Pagination :data="props.data" :navigate="navigate" />
     </div>
   </div>
@@ -152,7 +164,8 @@ const checkAll = () => {
     checked.checkcolumn = [];
   }
 };
-const updateChecked = () => (checked.checkcolumn.length === (props.data?.data?.length || 0) ? (checked.check = true) : (checked.check = false));
+const updateChecked = () =>
+  checked.checkcolumn.length === (props.data?.data?.length || 0) ? (checked.check = true) : (checked.check = false);
 
 // remove from parent
 const remove = () => {
@@ -162,7 +175,7 @@ const remove = () => {
 
 // for change data size show
 const selectedoption = ref<string | number | undefined>(undefined);
-const tableRows = computed<DataRow[]>(() => (props.loop ? props.loop : props.data?.data ?? []));
+const tableRows = computed<DataRow[]>(() => (props.loop ? props.loop : (props.data?.data ?? [])));
 
 const emptyColspan = computed(() => {
   if (props.emptyColspan != null) return Number(props.emptyColspan);

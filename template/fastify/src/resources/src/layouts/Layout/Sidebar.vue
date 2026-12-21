@@ -14,7 +14,7 @@
 
     <div class="offcanvas-header app-sidebar-brand">
       <router-link class="text-decoration-none fw-semibold" id="sidebarLabel" to="/">
-        <img src="@/assets/images/logo.png" class="img-fluid" width="180" alt="logo" />
+        <img src="@/assets/images/logo.png" class="img-fluid" width="180" alt="logo">
       </router-link>
     </div>
     <div class="offcanvas-body p-0">
@@ -63,8 +63,12 @@
                     <span>Media</span>
                   </a>
                   <ul id="menu-media" class="accordion-collapse collapse">
-                    <li class="list-group-item"><a href="#"><span>Images</span></a></li>
-                    <li class="list-group-item"><a href="#"><span>Audios</span></a></li>
+                    <li class="list-group-item">
+                      <a href="#"><span>Images</span></a>
+                    </li>
+                    <li class="list-group-item">
+                      <a href="#"><span>Audios</span></a>
+                    </li>
                     <li class="list-group-item accordion-item">
                       <a
                         class="collapsed"
@@ -77,8 +81,12 @@
                         <span>Settings</span>
                       </a>
                       <ul id="menu-settings" class="accordion-collapse collapse">
-                        <li class="list-group-item"><a href="#"><span>Users</span></a></li>
-                        <li class="list-group-item"><a href="#"><span>Role</span></a></li>
+                        <li class="list-group-item">
+                          <a href="#"><span>Users</span></a>
+                        </li>
+                        <li class="list-group-item">
+                          <a href="#"><span>Role</span></a>
+                        </li>
                       </ul>
                     </li>
                   </ul>

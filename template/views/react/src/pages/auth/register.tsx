@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import logo from "@/assets/images/logo.png";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
 import InputPasswordToggle from "@/components/InputPasswordToggle";
 import { useGum } from "@/plugins/gum";
-import { useAuthStore, type RegisterPayload } from "@/stores/auth";
-import logo from "@/assets/images/logo.png";
+import { type RegisterPayload, useAuthStore } from "@/stores/auth";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -31,7 +31,7 @@ export default function Register() {
         name: String(data.name || "").trim(),
         email: String(data.email || "").trim(),
         password: data.password,
-        password_confirmation: data.password_confirmation,
+        password_confirmation: data.password_confirmation
       }),
       onSuccess: async () => {
         if (useAuthStore.getState().isAuthenticated) {
@@ -44,7 +44,7 @@ export default function Register() {
       onError: (_errors: any, error: any) => {
         setIsError(true);
         setMessage(error instanceof Error ? error.message : "Unable to register right now");
-      },
+      }
     });
   };
 
@@ -57,27 +57,67 @@ export default function Register() {
               <img src={logo} alt="bscode" style={{ maxHeight: 50 }} />
               <h5 className="text-uppercase mt-2">Register</h5>
             </div>
-            {message ? <p className={`text-center alert py-1 mb-2 ${isError ? "alert-danger text-danger" : "alert-success text-success"}`}>{message}</p> : null}
+            {message ? (
+              <p className={`text-center alert py-1 mb-2 ${isError ? "alert-danger text-danger" : "alert-success text-success"}`}>
+                {message}
+              </p>
+            ) : null}
             <form onSubmit={onSubmit}>
               <div className="mb-2">
-                <Input id="name" value={form.data.name} onChange={(e: any) => form.set("name", e.target.value)} type="text" placeholder="Enter your name..." err={form.errors?.name} focus />
+                <Input
+                  id="name"
+                  value={form.data.name}
+                  onChange={(e: any) => form.set("name", e.target.value)}
+                  type="text"
+                  placeholder="Enter your name..."
+                  err={form.errors?.name}
+                  focus
+                />
               </div>
               <div className="mb-2">
-                <Input id="email" value={form.data.email} onChange={(e: any) => form.set("email", e.target.value)} type="email" placeholder="Enter your email..." err={form.errors?.email} />
+                <Input
+                  id="email"
+                  value={form.data.email}
+                  onChange={(e: any) => form.set("email", e.target.value)}
+                  type="email"
+                  placeholder="Enter your email..."
+                  err={form.errors?.email}
+                />
               </div>
               <div className="mb-2">
-                <InputPasswordToggle id="password" value={form.data.password} onChange={(e: any) => form.set("password", e.target.value)} placeholder="Create password..." err={form.errors?.password} />
+                <InputPasswordToggle
+                  id="password"
+                  value={form.data.password}
+                  onChange={(e: any) => form.set("password", e.target.value)}
+                  placeholder="Create password..."
+                  err={form.errors?.password}
+                />
               </div>
               <div className="mb-2">
                 <div className="d-flex">
-                  <InputPasswordToggle id="password_confirmation" value={form.data.password_confirmation} onChange={(e: any) => form.set("password_confirmation", e.target.value)} placeholder="Confirm password..." err={form.errors?.password_confirmation} must />
-                  <Button type="submit" className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2" label="Signup" icon="bi bi-person-plus" disabled={form.processing} />
+                  <InputPasswordToggle
+                    id="password_confirmation"
+                    value={form.data.password_confirmation}
+                    onChange={(e: any) => form.set("password_confirmation", e.target.value)}
+                    placeholder="Confirm password..."
+                    err={form.errors?.password_confirmation}
+                    must
+                  />
+                  <Button
+                    type="submit"
+                    className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2"
+                    label="Signup"
+                    icon="bi bi-person-plus"
+                    disabled={form.processing}
+                  />
                 </div>
               </div>
             </form>
             <div className="d-flex justify-content-between">
               <span>Already have an account?</span>
-              <Link to="/login" className="text-decoration-none">Login</Link>
+              <Link to="/login" className="text-decoration-none">
+                Login
+              </Link>
             </div>
           </div>
         </div>

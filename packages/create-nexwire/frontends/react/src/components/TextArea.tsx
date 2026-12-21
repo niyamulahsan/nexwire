@@ -1,4 +1,4 @@
-import { useEffect, useRef, type TextareaHTMLAttributes } from "react";
+import { type TextareaHTMLAttributes, useEffect, useRef } from "react";
 
 type Props = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "onChange"> & {
   value?: string | number;
@@ -53,7 +53,10 @@ export default function TextArea({
             maxLength={maxLength}
             aria-describedby={`${inputId}Help`}
             rows={rows}
-            onChange={(e) => { onChange?.(e); onValueChange?.(e.target.value, e); }}
+            onChange={(e) => {
+              onChange?.(e);
+              onValueChange?.(e.target.value, e);
+            }}
             {...rest}
           />
           <label htmlFor={inputId} className={`d-block placeholder-label border-0 ${placeholder ? "" : "d-none"}`.trim()}>

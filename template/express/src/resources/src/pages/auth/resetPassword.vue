@@ -6,7 +6,7 @@
       <div class="col-12">
         <div class="card card-body border-0 bg-transparent">
           <div class="text-center mb-2">
-            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px" />
+            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px;">
             <h5 class="text-uppercase mt-2">Reset Password</h5>
           </div>
           <p
@@ -72,7 +72,7 @@ const gum = useGum({
   email,
   token,
   password: "",
-  password_confirmation: "",
+  password_confirmation: ""
 });
 
 const form = gum.form;
@@ -99,7 +99,7 @@ const onSubmit = async () => {
       email: String(data.email || "").trim(),
       token: String(data.token || "").trim(),
       password: data.password,
-      password_confirmation: data.password_confirmation,
+      password_confirmation: data.password_confirmation
     }),
     onSuccess: (res) => {
       isError.value = false;
@@ -109,7 +109,7 @@ const onSubmit = async () => {
     onError: (_errors, error) => {
       isError.value = true;
       message.value = error instanceof Error ? error.message : "Failed to reset password";
-    },
+    }
   });
 };
 </script>

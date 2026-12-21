@@ -101,8 +101,9 @@ export default function InputPasswordToggle({
           <div
             className={`text-end ms-auto text-primary align-self-center ${hood ? "" : "d-none"}`.trim()}
             style={{ fontSize: "12px", marginTop: "0.15rem" }}
-            dangerouslySetInnerHTML={{ __html: hood === false || hood == null ? "" : String(hood) }}
-          />
+          >
+            {hood === false || hood == null ? "" : String(hood)}
+          </div>
         </label>
 
         <div className="input-group">

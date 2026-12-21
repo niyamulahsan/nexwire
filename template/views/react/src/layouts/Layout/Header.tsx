@@ -31,19 +31,31 @@ export default function Header(props: Props) {
           </button>
 
           <ul className="navbar-nav flex-row flex-wrap gap-1">
-            <li className="nav-item"><a className="nav-link" href="/">Home</a></li>
+            <li className="nav-item">
+              <a className="nav-link" href="/">
+                Home
+              </a>
+            </li>
             <li className="nav-item">
               <div className="d-flex align-items-center gap-1">
                 <div id="refresh"></div>
                 <div className="dropdown">
-                  <button className="btn btn-outline-secondary" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                  <button
+                    className="btn btn-outline-secondary"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    data-bs-display="static"
+                    aria-expanded="false"
+                  >
                     <i className="bi bi-person-circle"></i>
                   </button>
                   <ul className="dropdown-menu dropdown-menu-end">
                     <li>
                       <div className="dropdown-item-text">
                         <div className="d-flex align-items-center">
-                          <div className="flex-shrink-0 me-2"><i className="bi bi-person-circle fs-3"></i></div>
+                          <div className="flex-shrink-0 me-2">
+                            <i className="bi bi-person-circle fs-3"></i>
+                          </div>
                           <div className="flex-grow-1">
                             <h6 className="mb-0">{user?.name || "User"}</h6>
                             <small className="text-body-secondary">{user?.role?.name || ""}</small>
@@ -51,12 +63,28 @@ export default function Header(props: Props) {
                         </div>
                       </div>
                     </li>
-                    <li><hr className="dropdown-divider my-1" /></li>
-                    <li><a className="dropdown-item" href="#"><i className="bi bi-person-check me-2"></i>My Profile</a></li>
-                    <li><button type="button" className="dropdown-item" onClick={props.onLogout}><i className="bi bi-power me-2"></i>Log Out</button></li>
+                    <li>
+                      <hr className="dropdown-divider my-1" />
+                    </li>
+                    <li>
+                      <a className="dropdown-item" href="#">
+                        <i className="bi bi-person-check me-2"></i>My Profile
+                      </a>
+                    </li>
+                    <li>
+                      <button type="button" className="dropdown-item" onClick={props.onLogout}>
+                        <i className="bi bi-power me-2"></i>Log Out
+                      </button>
+                    </li>
                   </ul>
                 </div>
-                <button className="btn btn-outline-secondary" id="themeToggle" type="button" aria-label="Toggle theme" onClick={props.onToggleTheme}>
+                <button
+                  className="btn btn-outline-secondary"
+                  id="themeToggle"
+                  type="button"
+                  aria-label="Toggle theme"
+                  onClick={props.onToggleTheme}
+                >
                   <i className={themeIconClass} id="themeToggleIcon"></i>
                 </button>
               </div>

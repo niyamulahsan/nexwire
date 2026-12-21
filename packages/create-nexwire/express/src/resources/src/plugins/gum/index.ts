@@ -1,21 +1,13 @@
 // ./src/resources/src/plugins/gum.ts
 
-import type { AxiosError, AxiosProgressEvent, AxiosResponse } from "@/plugins/axios";
 import type { App } from "vue";
 import { computed, nextTick, onScopeDispose, reactive, ref, toRaw, watch } from "vue";
 import { type LocationQueryRaw, useRoute, useRouter } from "vue-router";
+import type { AxiosError, AxiosProgressEvent, AxiosResponse } from "@/plugins/axios";
 import {
   assertSource,
   clearRememberForPath,
   execute,
-  gumConfig,
-  normalizeValidationErrors,
-  processingStore,
-  readScrollY,
-  registerRememberKey,
-  restoreScroll,
-  runBefore,
-  startRecentTimer,
   type Fetcher,
   type FormMethod,
   type FormSubmitOptions,
@@ -23,10 +15,18 @@ import {
   type GumMethod,
   type GumPluginOptions,
   type GumVisitOptions,
+  gumConfig,
   type NormalizedErrors,
+  normalizeValidationErrors,
+  processingStore,
+  readScrollY,
+  registerRememberKey,
+  restoreScroll,
+  runBefore,
+  startRecentTimer,
   type ValidationErrorPayload,
   type VisitWithFetcherDataOptions,
-  type VisitWithFetcherOptions,
+  type VisitWithFetcherOptions
 } from "./core";
 
 export type { GumPluginOptions, NormalizedErrors } from "./core";
@@ -58,7 +58,14 @@ export function useGumRemember<T extends object>(key: string, initial: T) {
       const raw = localStorage.getItem(storageKey);
       if (raw == null) return structuredClone(initial);
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && initial && typeof initial === "object" && !Array.isArray(initial)) {
+      if (
+        parsed &&
+        typeof parsed === "object" &&
+        !Array.isArray(parsed) &&
+        initial &&
+        typeof initial === "object" &&
+        !Array.isArray(initial)
+      ) {
         return { ...(structuredClone(initial) as any), ...(parsed as any) };
       }
       return parsed as T;
@@ -74,9 +81,9 @@ export function useGumRemember<T extends object>(key: string, initial: T) {
     (value: T) => {
       try {
         localStorage.setItem(storageKey, JSON.stringify(value));
-      } catch { }
+      } catch {}
     },
-    { deep: true },
+    { deep: true }
   );
 
   if (typeof window !== "undefined") {
@@ -88,7 +95,14 @@ export function useGumRemember<T extends object>(key: string, initial: T) {
           return;
         }
         const parsed = JSON.parse(e.newValue);
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && initial && typeof initial === "object" && !Array.isArray(initial)) {
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          !Array.isArray(parsed) &&
+          initial &&
+          typeof initial === "object" &&
+          !Array.isArray(initial)
+        ) {
           state.value = { ...(structuredClone(initial) as any), ...(parsed as any) };
           return;
         }
@@ -136,7 +150,7 @@ function buildVisitApi() {
       preserveScroll = false,
       skipFetch = false,
       fetcher,
-      hooks = {},
+      hooks = {}
     } = params;
 
     const { onBefore, onStart, onProgress, onSuccess, onError, onFinish } = hooks;
@@ -194,7 +208,7 @@ function buildVisitApi() {
         preserveState: urlOrOptions.preserveState,
         preserveScroll: urlOrOptions.preserveScroll,
         skipFetch: urlOrOptions.skipFetch,
-        hooks: urlOrOptions,
+        hooks: urlOrOptions
       });
     }
     return runVisit({
@@ -208,7 +222,7 @@ function buildVisitApi() {
       preserveScroll: options.preserveScroll,
       skipFetch: options.skipFetch,
       fetcher: options.fetcher,
-      hooks: options,
+      hooks: options
     });
   }
 
@@ -226,7 +240,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     post: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) =>
       runVisit({
@@ -240,7 +254,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     put: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) =>
       runVisit({
@@ -254,7 +268,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     patch: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) =>
       runVisit({
@@ -268,7 +282,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     delete: (url: string, o: GumVisitOptions = {}) =>
       runVisit({
@@ -282,7 +296,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     reload: (o: GumVisitOptions = {}) =>
       runVisit({
@@ -294,7 +308,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
 
     /* URL-less, fetcher-based variants */
@@ -308,7 +322,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     postWith: (o: VisitWithFetcherDataOptions): Promise<AxiosResponse | undefined> =>
       runVisit({
@@ -321,7 +335,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     putWith: (o: VisitWithFetcherDataOptions): Promise<AxiosResponse | undefined> =>
       runVisit({
@@ -334,7 +348,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     patchWith: (o: VisitWithFetcherDataOptions): Promise<AxiosResponse | undefined> =>
       runVisit({
@@ -347,7 +361,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     deleteWith: (o: VisitWithFetcherDataOptions): Promise<AxiosResponse | undefined> =>
       runVisit({
@@ -360,7 +374,7 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
+        hooks: o
       }),
     reloadWith: (o: VisitWithFetcherOptions): Promise<AxiosResponse | undefined> =>
       runVisit({
@@ -372,8 +386,8 @@ function buildVisitApi() {
         preserveScroll: o.preserveScroll,
         skipFetch: o.skipFetch,
         fetcher: o.fetcher,
-        hooks: o,
-      }),
+        hooks: o
+      })
   });
 
   return api;
@@ -423,7 +437,7 @@ function createForm<T extends Record<string, unknown>>(defaults: T) {
     method: FormMethod,
     url: string | undefined,
     payload: Record<string, unknown> | undefined,
-    opts: FormSubmitOptions<T>,
+    opts: FormSubmitOptions<T>
   ): Promise<AxiosResponse | undefined> {
     const { onBefore, onStart, onProgress, onSuccess, onError, onFinish, validate, transform, fetcher } = opts;
     const userOnError = onError;
@@ -458,7 +472,7 @@ function createForm<T extends Record<string, unknown>>(defaults: T) {
           onProgress: (event) => {
             onProgress?.(event);
             if (event.total) progress.value = Math.round((event.loaded * 100) / event.total);
-          },
+          }
         });
       } catch (error) {
         const err = error as AxiosError<ValidationErrorPayload>;
@@ -503,7 +517,7 @@ function createForm<T extends Record<string, unknown>>(defaults: T) {
     postWith: (o: FormWithFetcherOptions<T>) => submitForm("post", undefined, undefined, o),
     putWith: (o: FormWithFetcherOptions<T>) => submitForm("put", undefined, undefined, o),
     patchWith: (o: FormWithFetcherOptions<T>) => submitForm("patch", undefined, undefined, o),
-    deleteWith: (o: FormWithFetcherOptions<T>) => submitForm("delete", undefined, undefined, o),
+    deleteWith: (o: FormWithFetcherOptions<T>) => submitForm("delete", undefined, undefined, o)
   });
 }
 
@@ -532,5 +546,5 @@ export const GumPlugin = {
     if (typeof options.recentlySuccessfulDuration === "number") {
       gumConfig.recentlySuccessfulDuration = options.recentlySuccessfulDuration;
     }
-  },
+  }
 };

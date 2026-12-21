@@ -7,7 +7,9 @@ type Props = {
 
 export default function SelectOpption({ navigate, isOptions = true, option = [], selectedoption }: Props) {
   return (
-    <div className={`d-flex align-items-center justify-content-center justify-content-md-start mb-2 mb-md-0 ${isOptions ? "" : "d-none"}`.trim()}>
+    <div
+      className={`d-flex align-items-center justify-content-center justify-content-md-start mb-2 mb-md-0 ${isOptions ? "" : "d-none"}`.trim()}
+    >
       Show
       <select
         value={selectedoption ?? ""}
@@ -19,7 +21,9 @@ export default function SelectOpption({ navigate, isOptions = true, option = [],
         }}
       >
         {option.map((val, i) => (
-          <option key={i} value={val}>{val}</option>
+          <option key={i} value={val}>
+            {val}
+          </option>
         ))}
       </select>
       entries

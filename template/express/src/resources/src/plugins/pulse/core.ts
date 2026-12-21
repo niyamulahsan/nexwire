@@ -176,4 +176,3 @@ function createPulse(): PulseClient {
 }
 
 export const pulse = createPulse();
-

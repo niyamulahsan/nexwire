@@ -50,7 +50,6 @@ body {
 
 ul.dropdown-menu {
   & li:hover {
-
     & a,
     & button {
       color: var(--app-link-hover);
@@ -72,7 +71,9 @@ ul.dropdown-menu {
   --vs-controls-color: var(--app-muted);
   background: var(--app-body-bg);
   border-radius: 5px;
-  transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
 
   & .vs__dropdown-toggle {
     border-color: var(--app-border);
@@ -97,7 +98,7 @@ ul.dropdown-menu {
       }
     }
 
-    & .vs__actions>.vs__clear svg {
+    & .vs__actions > .vs__clear svg {
       height: 14px;
     }
   }
@@ -112,7 +113,6 @@ ul.dropdown-menu {
     left: auto !important;
 
     li {
-
       &.vs__dropdown-option--highlight,
       &:hover {
         color: var(--app-link-hover);
@@ -122,7 +122,6 @@ ul.dropdown-menu {
   }
 
   &.vs--disabled {
-
     & .vs__selected-options,
     & .vs__dropdown-toggle,
     & .vs__clear,

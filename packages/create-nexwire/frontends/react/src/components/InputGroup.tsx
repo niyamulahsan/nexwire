@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type InputHTMLAttributes } from "react";
+import { type InputHTMLAttributes, useEffect, useMemo, useRef } from "react";
 
 type InputGroupCategory = "number" | "decimal" | "mobile" | string;
 
@@ -64,11 +64,9 @@ export default function InputGroup({
     return raw;
   };
 
-  const hoodClass = [
-    "text-uppercase w-50 text-end text-primary fw-semibold",
-    half ? "w-50" : "w-100",
-    !hood && "d-none",
-  ].filter(Boolean).join(" ");
+  const hoodClass = ["text-uppercase w-50 text-end text-primary fw-semibold", half ? "w-50" : "w-100", !hood && "d-none"]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className={topclass}>
@@ -78,7 +76,9 @@ export default function InputGroup({
             <span className="text-capitalize">{label}</span>
             <span className={`position-absolute text-danger rounded-circle bg-danger must ${must ? "" : "d-none"}`.trim()}></span>
           </div>
-          <div className={hoodClass} style={{ fontSize: "12px", marginTop: "0.15rem" }} dangerouslySetInnerHTML={{ __html: hood === false || hood == null ? "" : String(hood) }} />
+          <div className={hoodClass} style={{ fontSize: "12px", marginTop: "0.15rem" }}>
+            {hood === false || hood == null ? "" : String(hood)}
+          </div>
         </label>
         <div className="input-group">
           <div className="position-relative" style={{ width: half ? "50%" : "35%" }}>

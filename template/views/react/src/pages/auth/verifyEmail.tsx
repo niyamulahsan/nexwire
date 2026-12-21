@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import logo from "@/assets/images/logo.png";
 import { useGum } from "@/plugins/gum";
 import { useAuthStore } from "@/stores/auth";
-import logo from "@/assets/images/logo.png";
 
 export default function VerifyEmail() {
   const [params] = useSearchParams();
@@ -30,7 +30,7 @@ export default function VerifyEmail() {
         onError: (_errors: any, error: any) => {
           setIsError(true);
           setMessage(error instanceof Error ? error.message : "Failed to verify email");
-        },
+        }
       });
     })();
   }, []);
@@ -44,7 +44,11 @@ export default function VerifyEmail() {
               <img src={logo} alt="nexwire" style={{ maxHeight: 50 }} />
               <h5 className="text-center text-uppercase mt-2">Email Verification</h5>
             </div>
-            {message ? <p className={`text-center alert py-1 mb-2 ${isError ? "alert-danger text-danger" : "alert-success text-success"}`}>{message}</p> : null}
+            {message ? (
+              <p className={`text-center alert py-1 mb-2 ${isError ? "alert-danger text-danger" : "alert-success text-success"}`}>
+                {message}
+              </p>
+            ) : null}
             <div className="text-center">
               <Link to="/login" className="nav nav-link p-0">
                 <i className="bi bi-chevron-left"></i>

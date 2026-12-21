@@ -202,4 +202,3 @@ export const dialog: DialogClient = {
     (shell.querySelector("textarea[data-dialog='input']") as HTMLElement)?.focus();
   }
 };
-

@@ -47,7 +47,7 @@
                       </div>
                     </div>
                   </li>
-                  <li><hr class="dropdown-divider my-1" /></li>
+                  <li><hr class="dropdown-divider my-1"></li>
                   <li>
                     <router-link class="dropdown-item" to="#"><i class="bi bi-person-check me-2"></i>My Profile</router-link>
                   </li>

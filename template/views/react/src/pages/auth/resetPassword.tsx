@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import logo from "@/assets/images/logo.png";
 import Button from "@/components/Button";
 import InputPasswordToggle from "@/components/InputPasswordToggle";
 import { useGum } from "@/plugins/gum";
-import { useAuthStore, type ResetPayload } from "@/stores/auth";
-import logo from "@/assets/images/logo.png";
+import { type ResetPayload, useAuthStore } from "@/stores/auth";
 
 export default function ResetPassword() {
   const navigate = useNavigate();
@@ -36,7 +36,7 @@ export default function ResetPassword() {
         email: String(data.email || "").trim(),
         token: String(data.token || "").trim(),
         password: data.password,
-        password_confirmation: data.password_confirmation,
+        password_confirmation: data.password_confirmation
       }),
       onSuccess: async (res: any) => {
         setIsError(false);
@@ -46,7 +46,7 @@ export default function ResetPassword() {
       onError: (_errors: any, error: any) => {
         setIsError(true);
         setMessage(error instanceof Error ? error.message : "Failed to reset password");
-      },
+      }
     });
   };
 
@@ -59,15 +59,37 @@ export default function ResetPassword() {
               <img src={logo} alt="nexwire" style={{ maxHeight: 50 }} />
               <h5 className="text-uppercase mt-2">Reset Password</h5>
             </div>
-            {message ? <p className={`text-center alert py-1 mb-2 ${isError ? "alert-danger text-danger" : "alert-success text-success"}`}>{message}</p> : null}
+            {message ? (
+              <p className={`text-center alert py-1 mb-2 ${isError ? "alert-danger text-danger" : "alert-success text-success"}`}>
+                {message}
+              </p>
+            ) : null}
             <form id="formAuthentication" className={!isLinkValid ? "pe-none opacity-50" : ""} onSubmit={onSubmit}>
               <div className="mb-2">
-                <InputPasswordToggle id="password" value={form.data.password} onChange={(e: any) => form.set("password", e.target.value)} placeholder="New password..." err={form.errors?.password} />
+                <InputPasswordToggle
+                  id="password"
+                  value={form.data.password}
+                  onChange={(e: any) => form.set("password", e.target.value)}
+                  placeholder="New password..."
+                  err={form.errors?.password}
+                />
               </div>
               <div className="mb-2">
                 <div className="d-flex">
-                  <InputPasswordToggle id="password_confirmation" value={form.data.password_confirmation} onChange={(e: any) => form.set("password_confirmation", e.target.value)} placeholder="Confirm password..." err={form.errors?.password_confirmation} />
-                  <Button type="submit" label="Reset" className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2" icon="bi bi-key" disabled={form.processing} />
+                  <InputPasswordToggle
+                    id="password_confirmation"
+                    value={form.data.password_confirmation}
+                    onChange={(e: any) => form.set("password_confirmation", e.target.value)}
+                    placeholder="Confirm password..."
+                    err={form.errors?.password_confirmation}
+                  />
+                  <Button
+                    type="submit"
+                    label="Reset"
+                    className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2"
+                    icon="bi bi-key"
+                    disabled={form.processing}
+                  />
                 </div>
               </div>
             </form>

@@ -17,7 +17,7 @@ const Toast = forwardRef<ToastHandle, object>(function Toast(_props, ref) {
         if (!elRef.current) return;
         BsToast.getOrCreateInstance(elRef.current).show();
       }, 0);
-    },
+    }
   }));
 
   const target = typeof document !== "undefined" ? document.getElementById("toast-show") : null;

@@ -4,9 +4,9 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.min.css";
 import "./assets/scss/custom.scss";
 
+import { createHead, UnheadProvider } from "@unhead/react/client";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { createHead, UnheadProvider } from "@unhead/react/client";
 import App from "./App";
 
 const head = createHead();

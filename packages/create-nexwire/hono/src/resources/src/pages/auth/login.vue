@@ -6,7 +6,7 @@
       <div class="col-12">
         <div class="card card-body border-0 bg-transparent">
           <div class="text-center mb-2">
-            <img src="@/assets/images/logo.png" alt="logo" style="max-height: 50px" />
+            <img src="@/assets/images/logo.png" alt="logo" style="max-height: 50px;">
             <h5 class="text-uppercase mt-2">Login</h5>
           </div>
           <p v-if="errorMessage" class="text-center alert alert-danger text-danger py-1 mb-2">
@@ -60,7 +60,7 @@ const errorMessage = ref("");
 const gum = useGum({
   email: "",
   password: "",
-  remember: false,
+  remember: false
 });
 
 const form = gum.form;
@@ -73,7 +73,7 @@ const onSubmit = async () => {
     transform: (data) => ({
       email: String(data.email || "").trim(),
       password: data.password,
-      remember: !!data.remember,
+      remember: !!data.remember
     }),
     onSuccess: async () => {
       form.reset("password");
@@ -82,7 +82,7 @@ const onSubmit = async () => {
     onError: (_errors, error) => {
       errorMessage.value = error instanceof Error ? error.message : "Unable to login right now";
       form.reset("password");
-    },
+    }
   });
 };
 </script>

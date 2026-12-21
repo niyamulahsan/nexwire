@@ -1,36 +1,50 @@
 // Datatable + skeleton styles (compatible with vuets theme: data-bs-theme + --bs/--app vars)
 
-.datatable thead tr>th,
-.datatable tbody tr>td {
+.datatable thead tr > th,
+.datatable tbody tr > td {
   padding: 7.5px 10px;
 }
 
-.datatable thead tr>th:nth-child(-n + 2) {
+.datatable thead tr > th:nth-child(-n + 2) {
   width: 1%;
   white-space: nowrap;
 }
 
-.datatable thead tr>th:nth-child(-n + 1),
-.datatable tbody tr>td:nth-child(-n + 1) {
+.datatable thead tr > th:nth-child(-n + 1),
+.datatable tbody tr > td:nth-child(-n + 1) {
   padding-left: 6px !important;
   padding-right: 5px !important;
 }
 
-.datatable-pagination .page-item {
+.datatable-pagination {
+  ul.pagination {
+    margin: 0;
+  }
+
+  .page-item.disabled .page-link,
+  .page-link:disabled,
+  .page-link[aria-disabled="true"] {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
   .page-link {
-    border-radius: 5px;
+    border-radius: 5px !important;
     margin-left: 0;
     border: 1px solid var(--bs-border-color);
+    color: inherit;
+    box-shadow: none;
   }
 }
 
 // general table
-.datatable-general thead tr>th,
-.datatable-general tbody tr>td {
+.datatable-general thead tr > th,
+.datatable-general tbody tr > td {
   padding: 7.5px 10px;
 }
 
-.datatable-general thead tr>th:nth-child(-n + 1) {
+.datatable-general thead tr > th:nth-child(-n + 1) {
   width: 1%;
   white-space: nowrap;
 }
@@ -79,49 +93,47 @@
     dark: var(--bs-emphasis-color),
   );
 
-@each $name, $color in $pagination-variants {
-  .datatable-pagination.pagination-#{$name} {
-
-    input,
-    input:hover {
-      border: 1px solid #{$color} !important;
-    }
-
-    span.page-link {
-      border-color: #{$color} !important;
-      color: #{$color} !important;
-
-      &:hover {
-        background: none;
-      }
-    }
-
-    button {
-      &.page-link[aria-disabled="true"] {
-        background-color: #{$color} !important;
-        color: var(--bs-body-bg) !important;
+  @each $name, $color in $pagination-variants {
+    .datatable-pagination.pagination-#{$name} {
+      input,
+      input:hover {
+        border: 1px solid #{$color} !important;
       }
 
-      &.page-link {
-        color: #{$color} !important;
+      span.page-link {
         border-color: #{$color} !important;
+        color: #{$color} !important;
 
-        &:hover,
-        &:focus,
-        &:active,
-        &.active {
+        &:hover {
+          background: none;
+        }
+      }
+
+      button {
+        &.page-link[aria-disabled="true"] {
           background-color: #{$color} !important;
           color: var(--bs-body-bg) !important;
+        }
+
+        &.page-link {
+          color: #{$color} !important;
           border-color: #{$color} !important;
+
+          &:hover,
+          &:focus,
+          &:active,
+          &.active {
+            background-color: #{$color} !important;
+            color: var(--bs-body-bg) !important;
+            border-color: #{$color} !important;
+          }
         }
       }
     }
   }
 }
-}
 
 @keyframes skeleton-shimmer {
-
   0%,
   50%,
   100% {

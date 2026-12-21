@@ -25,7 +25,7 @@ defineOptions({ name: "Button", inheritAttrs: false });
 
 const slots = useSlots();
 const props = withDefaults(defineProps<ButtonProps>(), {
-  type: "button",
+  type: "button"
 });
 
 const hasDefaultSlot = computed(() => Boolean(slots.default?.().length));

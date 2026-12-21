@@ -4,6 +4,8 @@ import { useAdminUiStore } from "@/stores/admin-ui";
 
 export default function AuthLayout() {
   const initTheme = useAdminUiStore((s) => s.initTheme);
-  useEffect(() => { initTheme(); }, [initTheme]);
+  useEffect(() => {
+    initTheme();
+  }, [initTheme]);
   return <Outlet />;
 }

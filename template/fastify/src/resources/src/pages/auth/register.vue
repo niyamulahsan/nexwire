@@ -6,7 +6,7 @@
       <div class="col-12">
         <div class="card card-body border-0 bg-transparent">
           <div class="text-center mb-2">
-            <img src="@/assets/images/logo.png" alt="bscode" style="max-height: 50px" />
+            <img src="@/assets/images/logo.png" alt="bscode" style="max-height: 50px;">
             <h5 class="text-uppercase mt-2">Register</h5>
           </div>
           <p
@@ -79,7 +79,7 @@ const gum = useGum({
   name: "",
   email: "",
   password: "",
-  password_confirmation: "",
+  password_confirmation: ""
 });
 
 const form = gum.form;
@@ -103,7 +103,7 @@ const onSubmit = async () => {
       name: String(data.name || "").trim(),
       email: String(data.email || "").trim(),
       password: data.password,
-      password_confirmation: data.password_confirmation,
+      password_confirmation: data.password_confirmation
     }),
     onSuccess: async () => {
       if (auth.isAuthenticated) {
@@ -117,7 +117,7 @@ const onSubmit = async () => {
     onError: (_errors, error) => {
       isError.value = true;
       message.value = error instanceof Error ? error.message : "Unable to register right now";
-    },
+    }
   });
 };
 </script>

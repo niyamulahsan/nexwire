@@ -27,18 +27,18 @@ export default function Select({
   parentclass = "",
   disabled,
   name,
-  id,
+  id
 }: Props) {
   const normalized = options.map((o) => ({
     ...o,
     value: o.value ?? o.id ?? o.title,
-    label: o.label ?? o.title ?? String(o.id ?? ""),
+    label: o.label ?? o.title ?? String(o.id ?? "")
   }));
   const selected = normalized.find((o) => String(o.value) === String(value)) ?? null;
 
   return (
     <div className={parentclass}>
-      {(label || title) ? (
+      {label || title ? (
         <label htmlFor={id} className="text-capitalize d-flex align-items-center mb-1">
           <div className="position-relative">
             <span className="text-capitalize">{label || title}</span>
@@ -61,7 +61,9 @@ export default function Select({
       >
         <option value="">{placeholder}</option>
         {normalized.map((o, i) => (
-          <option key={i} value={o.value}>{o.label}</option>
+          <option key={i} value={o.value}>
+            {o.label}
+          </option>
         ))}
       </select>
 
@@ -71,4 +73,3 @@ export default function Select({
     </div>
   );
 }
-

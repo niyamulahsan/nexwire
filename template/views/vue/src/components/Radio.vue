@@ -11,7 +11,7 @@
       :value="props.value"
       :disabled="props.disabled"
       v-bind="$attrs"
-    />
+    >
     <label v-if="props.label" class="form-check-label" :for="String(props.id ?? '')">
       {{ props.label }}
     </label>

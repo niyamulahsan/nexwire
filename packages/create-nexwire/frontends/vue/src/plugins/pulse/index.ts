@@ -1,7 +1,7 @@
 // ./src/resources/src/plugins/pulse.ts
 
 import type { App } from "vue";
-import { pulse, type PulseClient } from "./core";
+import { type PulseClient, pulse } from "./core";
 
 export type { PulseClient, PulseToken } from "./core";
 export { pulse } from "./core";

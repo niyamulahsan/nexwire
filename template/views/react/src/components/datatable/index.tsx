@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import Button from "@/components/Button";
 import Checkbox from "@/components/Checkbox";
 import Input from "@/components/Input";
@@ -6,7 +6,7 @@ import DataTableSkeleton from "./DataTableSkeleton";
 import Pagination from "./Pagination";
 import SelectOpption from "./SelectOpption";
 
-type Row = { id: string | number;[k: string]: any };
+type Row = { id: string | number; [k: string]: any };
 type Props = {
   data: any;
   search?: string;
@@ -52,7 +52,7 @@ export default function DataTable({
   fetcher,
   onNavigate,
   extra,
-  extraTools,
+  extraTools
 }: Props) {
   const [checkedAll, setCheckedAll] = useState(false);
   const [checkedIds, setCheckedIds] = useState<Array<string | number>>([]);
@@ -60,8 +60,12 @@ export default function DataTable({
   const rows: Row[] = data?.data || [];
   const selectedoption = option.find((x) => Number(x) === Number(data?.per_page)) ?? option[0];
 
-  useEffect(() => { setSearchdata(search || ""); }, [search]);
-  useEffect(() => { setCheckedAll(checkedIds.length > 0 && checkedIds.length === rows.length); }, [checkedIds, rows.length]);
+  useEffect(() => {
+    setSearchdata(search || "");
+  }, [search]);
+  useEffect(() => {
+    setCheckedAll(checkedIds.length > 0 && checkedIds.length === rows.length);
+  }, [checkedIds, rows.length]);
 
   const computedEmptyColspan = useMemo(() => {
     if (emptyColspan != null) return Number(emptyColspan);
@@ -76,7 +80,7 @@ export default function DataTable({
     const query = {
       page: overrides.page ?? data?.current_page ?? 1,
       size: overrides.size ?? selectedoption,
-      search: overrides.search ?? searchdata,
+      search: overrides.search ?? searchdata
     };
     if (fetcher) return fetcher(query);
     onNavigate?.(query);
@@ -89,7 +93,7 @@ export default function DataTable({
   };
 
   const toggleOne = (id: string | number) => {
-    setCheckedIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+    setCheckedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   return (
@@ -105,14 +109,26 @@ export default function DataTable({
               <div className="d-flex align-items-center flex-wrap">
                 {checkedIds.length > 0 && removable && (
                   <div className="me-1 d-inline-block">
-                    <Button type="button" className="btn btn-outline-danger" onClick={() => { onRemove?.(checkedIds); setCheckedIds([]); setCheckedAll(false); }}>
+                    <Button
+                      type="button"
+                      className="btn btn-outline-danger"
+                      onClick={() => {
+                        onRemove?.(checkedIds);
+                        setCheckedIds([]);
+                        setCheckedAll(false);
+                      }}
+                    >
                       <i className="bi bi-trash"></i>
                     </Button>
                   </div>
                 )}
                 {searchable && (
                   <div className="d-flex align-items-center">
-                    <Button className="btn btn-outline-secondary rounded-0 rounded-start" type="button" onClick={() => navigate({ page: 1, search: searchdata })}>
+                    <Button
+                      className="btn btn-outline-secondary rounded-0 rounded-start"
+                      type="button"
+                      onClick={() => navigate({ page: 1, search: searchdata })}
+                    >
                       <i className="bi bi-search"></i>
                     </Button>
                     <Input
@@ -122,7 +138,9 @@ export default function DataTable({
                       topclass="mb-0"
                       placeholder="Search..."
                       onChange={(e) => setSearchdata(e.target.value)}
-                      onKeyUp={(e: any) => { if (e.key === "Enter" || e.key === "Backspace" || e.key === "Delete") navigate({ page: 1, search: e.target.value }); }}
+                      onKeyUp={(e: any) => {
+                        if (e.key === "Enter" || e.key === "Backspace" || e.key === "Delete") navigate({ page: 1, search: e.target.value });
+                      }}
                     />
                   </div>
                 )}
@@ -137,7 +155,7 @@ export default function DataTable({
           <table className="table table-bordered table-striped border-custom table-sm align-middle m-0 datatable no-shrink-table">
             <thead>
               <tr>
-                <th className={`align-middle ${(!removable || !data?.current_page) ? "d-none" : ""}`}>
+                <th className={`align-middle ${!removable || !data?.current_page ? "d-none" : ""}`}>
                   <Checkbox topclass="ms-2" checked={checkedAll} disabled={disabled} onChange={toggleAll} />
                 </th>
                 <th className={`text-center align-middle ${!countable ? "d-none" : ""}`}>#</th>
@@ -145,17 +163,24 @@ export default function DataTable({
               </tr>
             </thead>
             <tbody>
-              {rows.length > 0 ? rows.map((dt, i) => (
-                <tr key={`${dt.id}-${i}`}>
-                  <td className={`align-middle ${(!removable || !data?.current_page) ? "d-none" : ""}`}>
-                    <Checkbox topclass="ms-2" checked={checkedIds.includes(dt.id)} disabled={disabled} onChange={() => toggleOne(dt.id)} />
-                  </td>
-                  <td className={`text-center align-middle ${!countable ? "d-none" : ""}`}>
-                    {data?.current_page ? data.per_page * (data.current_page - 1) + (i + 1) : i + 1}
-                  </td>
-                  {renderRow(dt, i)}
-                </tr>
-              )) : (
+              {rows.length > 0 ? (
+                rows.map((dt, i) => (
+                  <tr key={`${dt.id}-${i}`}>
+                    <td className={`align-middle ${!removable || !data?.current_page ? "d-none" : ""}`}>
+                      <Checkbox
+                        topclass="ms-2"
+                        checked={checkedIds.includes(dt.id)}
+                        disabled={disabled}
+                        onChange={() => toggleOne(dt.id)}
+                      />
+                    </td>
+                    <td className={`text-center align-middle ${!countable ? "d-none" : ""}`}>
+                      {data?.current_page ? data.per_page * (data.current_page - 1) + (i + 1) : i + 1}
+                    </td>
+                    {renderRow(dt, i)}
+                  </tr>
+                ))
+              ) : (
                 <tr>
                   <td colSpan={computedEmptyColspan} className="text-center text-muted py-3">
                     {empty ?? emptyText}

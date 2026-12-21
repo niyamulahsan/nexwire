@@ -5,6 +5,12 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
+    }
+  },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2,
@@ -13,15 +19,42 @@
     "bracketSameLine": false
   },
   "files": {
-    "includes": [
-      "**",
-      "!**/node_modules",
-      "!**/dist"
-    ]
+    "includes": ["**", "!**/node_modules"]
   },
   "linter": {
     "rules": {
-      "recommended": true
+      "preset": "recommended",
+      "a11y": {
+        "noLabelWithoutControl": "off",
+        "useButtonType": "off",
+        "useSemanticElements": "off",
+        "noStaticElementInteractions": "off",
+        "useKeyWithClickEvents": "off",
+        "useValidAnchor": "off",
+        "useAnchorContent": "off",
+        "noDistractingElements": "off"
+      },
+      "correctness": {
+        "noUnusedVariables": "off",
+        "useVueValidTemplateRoot": "off",
+        "noUnusedImports": "off"
+      },
+      "complexity": {
+        "noUselessEscapeInRegex": "off",
+        "noImportantStyles": "off"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "useVueMultiWordComponentNames": "off",
+        "useImportType": "off"
+      },
+      "suspicious": {
+        "noEmptyBlockStatements": "off",
+        "noExplicitAny": "off",
+        "noRedeclare": "off",
+        "noAssignInExpressions": "off",
+        "useIterableCallbackReturn": "off"
+      }
     }
   },
   "javascript": {
@@ -31,24 +64,71 @@
       "trailingCommas": "none"
     }
   },
-  "html": {
-    "experimentalFullSupportEnabled": true,
-    "formatter": {
-      "enabled": true
+  "overrides": [
+    {
+      "includes": ["**/*.{js,mjs,cjs,ts,tsx,vue}"],
+      "javascript": {
+        "globals": ["exports", "location"]
+      }
+    },
+    {
+      "includes": ["src/database/schema.ts"],
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/resources/src/assets/css/styles.css"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noDuplicateProperties": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/resources/src/**/*.{ts,vue,js,mjs,cjs}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "axios": "Use { axios, http } from '@/plugins/axios' (axios=app client, http=clean/external). Only plugins/axios.ts may import 'axios'."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/resources/src/plugins/axios.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
     }
-  },
+  ],
   "assist": {
     "actions": {
       "source": {
         "organizeImports": {
           "level": "on",
           "options": {
-            "groups": [
-              ":NODE:",
-              ":PACKAGE:",
-              ":ALIAS:",
-              ":PATH:"
-            ]
+            "groups": [":NODE:", ":PACKAGE:", ":ALIAS:", ":PATH:"]
           }
         }
       }

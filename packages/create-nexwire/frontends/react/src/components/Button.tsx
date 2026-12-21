@@ -11,7 +11,9 @@ export default function Button({ label, icon, className = "", children, type = "
   const hasChildren = children !== undefined && children !== null && children !== false;
   return (
     <button type={type} className={`${className} shadow-none`.trim()} {...rest}>
-      {hasChildren ? (children) : (
+      {hasChildren ? (
+        children
+      ) : (
         <>
           {label ? <span className={`text-capitalize${icon ? " me-1" : ""}`}>{label}</span> : null}
           {icon ? (

@@ -11,7 +11,7 @@
         <div
           class="text-end ms-auto text-primary align-self-center"
           :class="{ 'd-none': !props.hood }"
-          style="font-size: 12px; margin-top: 0.15rem"
+          style="font-size: 12px; margin-top: 0.15rem;"
           v-html="hoodHtml"
         ></div>
       </label>
@@ -27,7 +27,7 @@
           v-bind="$attrs"
           @input="updateModel"
           aria-describedby="basic-addon2"
-        />
+        >
         <span class="input-group-text" id="basic-addon2" @click="togglePassword">
           <i :class="showPassword ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
         </span>
@@ -66,7 +66,7 @@ interface InputPasswordProps {
 
 const props = withDefaults(defineProps<InputPasswordProps>(), {
   err: false,
-  modelValue: "",
+  modelValue: ""
 });
 
 const topclass = computed(() => $attrs.topclass as string | undefined | "");

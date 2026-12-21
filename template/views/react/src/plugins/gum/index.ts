@@ -7,14 +7,6 @@ import {
   assertSource,
   clearRememberForPath,
   execute,
-  gumConfig,
-  normalizeValidationErrors,
-  processingStore,
-  readScrollY,
-  registerRememberKey,
-  restoreScroll,
-  runBefore,
-  startRecentTimer,
   type Fetcher,
   type FormMethod,
   type FormSubmitOptions,
@@ -22,10 +14,18 @@ import {
   type GumMethod,
   type GumPluginOptions,
   type GumVisitOptions,
+  gumConfig,
   type NormalizedErrors,
+  normalizeValidationErrors,
+  processingStore,
+  readScrollY,
+  registerRememberKey,
+  restoreScroll,
+  runBefore,
+  startRecentTimer,
   type ValidationErrorPayload,
   type VisitWithFetcherDataOptions,
-  type VisitWithFetcherOptions,
+  type VisitWithFetcherOptions
 } from "./core";
 
 export type { GumPluginOptions, NormalizedErrors } from "./core";
@@ -43,7 +43,14 @@ export function useGumRemember<T>(key: string, initial: T) {
       const raw = localStorage.getItem(storageKey);
       if (raw == null) return initial;
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && initial && typeof initial === "object" && !Array.isArray(initial)) {
+      if (
+        parsed &&
+        typeof parsed === "object" &&
+        !Array.isArray(parsed) &&
+        initial &&
+        typeof initial === "object" &&
+        !Array.isArray(initial)
+      ) {
         return { ...(initial as any), ...parsed };
       }
       return parsed as T;
@@ -54,7 +61,7 @@ export function useGumRemember<T>(key: string, initial: T) {
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(value));
-    } catch { }
+    } catch {}
   }, [storageKey, value]);
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -66,7 +73,14 @@ export function useGumRemember<T>(key: string, initial: T) {
           return;
         }
         const parsed = JSON.parse(e.newValue);
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && initial && typeof initial === "object" && !Array.isArray(initial)) {
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          !Array.isArray(parsed) &&
+          initial &&
+          typeof initial === "object" &&
+          !Array.isArray(initial)
+        ) {
           setValue({ ...(initial as any), ...parsed });
           return;
         }
@@ -88,7 +102,7 @@ function createFormApi<T extends Record<string, unknown>>(
   _getErrors: () => FormErrors<T>,
   setErrors: (v: FormErrors<T> | ((p: FormErrors<T>) => FormErrors<T>)) => void,
   _getMeta: () => any,
-  setMeta: (patch: any) => void,
+  setMeta: (patch: any) => void
 ) {
   const initial = structuredClone(defaults);
   const setError = (field: keyof T | string, message: string) => setErrors((p) => ({ ...(p as any), [String(field)]: message }));
@@ -126,7 +140,7 @@ function createFormApi<T extends Record<string, unknown>>(
     method: FormMethod,
     url: string | undefined,
     payload: Record<string, unknown> | undefined,
-    opts: FormSubmitOptions<T>,
+    opts: FormSubmitOptions<T>
   ): Promise<AxiosResponse | undefined> => {
     const { onBefore, onStart, onProgress, onSuccess, onError, onFinish, validate, transform, fetcher } = opts;
     const userOnError = onError;
@@ -155,7 +169,7 @@ function createFormApi<T extends Record<string, unknown>>(
           onProgress: (event) => {
             onProgress?.(event);
             if (event.total) setMeta({ progress: Math.round((event.loaded * 100) / event.total) });
-          },
+          }
         });
       } catch (error) {
         const err = error as AxiosError<ValidationErrorPayload>;
@@ -185,82 +199,314 @@ export function useGum<T extends Record<string, unknown>>(defaults?: T) {
 
   const [formData, setFormData] = useState<T | undefined>(() => (defaults ? structuredClone(defaults) : undefined));
   const [formErrors, setFormErrors] = useState<FormErrors<T>>({} as FormErrors<T>);
-  const [formMeta, setFormMetaState] = useState({ processing: false, progress: null as number | null, wasSuccessful: false, recentlySuccessful: false });
+  const [formMeta, setFormMetaState] = useState({
+    processing: false,
+    progress: null as number | null,
+    wasSuccessful: false,
+    recentlySuccessful: false
+  });
   const formDataRef = useRef(formData);
   const formErrorsRef = useRef(formErrors);
   const formMetaRef = useRef(formMeta);
-  useEffect(() => { formDataRef.current = formData; }, [formData]);
-  useEffect(() => { formErrorsRef.current = formErrors; }, [formErrors]);
-  useEffect(() => { formMetaRef.current = formMeta; }, [formMeta]);
+  useEffect(() => {
+    formDataRef.current = formData;
+  }, [formData]);
+  useEffect(() => {
+    formErrorsRef.current = formErrors;
+  }, [formErrors]);
+  useEffect(() => {
+    formMetaRef.current = formMeta;
+  }, [formMeta]);
   const setFormMeta = (patch: any) => setFormMetaState((p) => ({ ...p, ...patch }));
 
-  const runVisit = useCallback(async (params: { method: GumMethod; url?: string; data?: Record<string, unknown> | FormData; query?: Record<string, unknown>; routePath?: string; replace?: boolean; preserveState?: boolean; preserveScroll?: boolean; skipFetch?: boolean; fetcher?: Fetcher; hooks?: GumVisitOptions; }) => {
-    const { method, url, data, query, routePath, replace = false, preserveState = method !== "get", preserveScroll = false, skipFetch = false, fetcher, hooks = {} } = params;
-    const { onBefore, onStart, onProgress, onSuccess, onError, onFinish } = hooks;
-    if (!(await runBefore(onBefore))) return;
-    const savedY = readScrollY();
-    processingStore.start();
-    let response: AxiosResponse | undefined;
-    try {
-      await onStart?.();
-      if (!skipFetch) {
-        assertSource(url, fetcher, "visit");
-        try {
-          response = await execute({ method, url, payload: data, query, fetcher, onProgress });
-        } catch (error) {
-          const err = error as AxiosError<ValidationErrorPayload>;
-          const normalized = normalizeValidationErrors(err.response?.data);
-          await onError?.(normalized, err);
-          if (!onError) throw error;
-          return;
+  const runVisit = useCallback(
+    async (params: {
+      method: GumMethod;
+      url?: string;
+      data?: Record<string, unknown> | FormData;
+      query?: Record<string, unknown>;
+      routePath?: string;
+      replace?: boolean;
+      preserveState?: boolean;
+      preserveScroll?: boolean;
+      skipFetch?: boolean;
+      fetcher?: Fetcher;
+      hooks?: GumVisitOptions;
+    }) => {
+      const {
+        method,
+        url,
+        data,
+        query,
+        routePath,
+        replace = false,
+        preserveState = method !== "get",
+        preserveScroll = false,
+        skipFetch = false,
+        fetcher,
+        hooks = {}
+      } = params;
+      const { onBefore, onStart, onProgress, onSuccess, onError, onFinish } = hooks;
+      if (!(await runBefore(onBefore))) return;
+      const savedY = readScrollY();
+      processingStore.start();
+      let response: AxiosResponse | undefined;
+      try {
+        await onStart?.();
+        if (!skipFetch) {
+          assertSource(url, fetcher, "visit");
+          try {
+            response = await execute({ method, url, payload: data, query, fetcher, onProgress });
+          } catch (error) {
+            const err = error as AxiosError<ValidationErrorPayload>;
+            const normalized = normalizeValidationErrors(err.response?.data);
+            await onError?.(normalized, err);
+            if (!onError) throw error;
+            return;
+          }
         }
+        if (method === "get") {
+          const targetPath = routePath ?? location.pathname;
+          if (!preserveState) clearRememberForPath(targetPath);
+          const qs = query
+            ? "?" +
+              new URLSearchParams(
+                Object.entries(query)
+                  .filter(([, v]) => v !== undefined && v !== null && v !== "")
+                  .map(([k, v]) => [k, String(v)])
+              ).toString()
+            : routePath
+              ? ""
+              : location.search;
+          const to = targetPath + (qs === "?" ? "" : qs);
+          if (replace) navigate(to, { replace: true });
+          else navigate(to);
+        }
+        await onSuccess?.(response!);
+        return response;
+      } finally {
+        processingStore.end();
+        await onFinish?.();
+        await restoreScroll(preserveScroll, savedY);
       }
-      if (method === "get") {
-        const targetPath = routePath ?? location.pathname;
-        if (!preserveState) clearRememberForPath(targetPath);
-        const qs = query
-          ? ("?" + new URLSearchParams(Object.entries(query).filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => [k, String(v)])).toString())
-          : (routePath ? "" : location.search);
-        const to = targetPath + (qs === "?" ? "" : qs);
-        if (replace) navigate(to, { replace: true }); else navigate(to);
+    },
+    [location.pathname, location.search, navigate]
+  );
+
+  const visit = useCallback(
+    (urlOrOptions: string | (GumVisitOptions & { fetcher: Fetcher }), options: GumVisitOptions = {}) => {
+      if (typeof urlOrOptions === "object") {
+        return runVisit({
+          method: urlOrOptions.method ?? "get",
+          fetcher: urlOrOptions.fetcher,
+          data: urlOrOptions.data,
+          query: urlOrOptions.query,
+          routePath: urlOrOptions.routePath,
+          replace: urlOrOptions.replace,
+          preserveState: urlOrOptions.preserveState,
+          preserveScroll: urlOrOptions.preserveScroll,
+          skipFetch: urlOrOptions.skipFetch,
+          hooks: urlOrOptions
+        });
       }
-      await onSuccess?.(response!);
-      return response;
-    } finally {
-      processingStore.end();
-      await onFinish?.();
-      await restoreScroll(preserveScroll, savedY);
-    }
-  }, [location.pathname, location.search, navigate]);
+      return runVisit({
+        method: options.method ?? "get",
+        url: urlOrOptions,
+        data: options.data,
+        query: options.query,
+        routePath: options.routePath,
+        replace: options.replace,
+        preserveState: options.preserveState,
+        preserveScroll: options.preserveScroll,
+        skipFetch: options.skipFetch,
+        fetcher: options.fetcher,
+        hooks: options
+      });
+    },
+    [runVisit]
+  );
 
-  const visit = useCallback((urlOrOptions: string | (GumVisitOptions & { fetcher: Fetcher }), options: GumVisitOptions = {}) => {
-    if (typeof urlOrOptions === "object") {
-      return runVisit({ method: urlOrOptions.method ?? "get", fetcher: urlOrOptions.fetcher, data: urlOrOptions.data, query: urlOrOptions.query, routePath: urlOrOptions.routePath, replace: urlOrOptions.replace, preserveState: urlOrOptions.preserveState, preserveScroll: urlOrOptions.preserveScroll, skipFetch: urlOrOptions.skipFetch, hooks: urlOrOptions });
-    }
-    return runVisit({ method: options.method ?? "get", url: urlOrOptions, data: options.data, query: options.query, routePath: options.routePath, replace: options.replace, preserveState: options.preserveState, preserveScroll: options.preserveScroll, skipFetch: options.skipFetch, fetcher: options.fetcher, hooks: options });
-  }, [runVisit]);
-
-  const api = useMemo(() => ({
-    processing,
-    visit,
-    get: (url: string, o: GumVisitOptions = {}) => runVisit({ method: "get", url, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    post: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) => runVisit({ method: "post", url, data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    put: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) => runVisit({ method: "put", url, data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    patch: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) => runVisit({ method: "patch", url, data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    delete: (url: string, o: GumVisitOptions = {}) => runVisit({ method: "delete", url, data: o.data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    reload: (o: GumVisitOptions = {}) => runVisit({ method: "get", url: location.pathname, query: Object.fromEntries(new URLSearchParams(location.search)) as Record<string, unknown>, replace: true, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    getWith: (o: VisitWithFetcherOptions) => runVisit({ method: "get", query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    postWith: (o: VisitWithFetcherDataOptions) => runVisit({ method: "post", data: o.data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    putWith: (o: VisitWithFetcherDataOptions) => runVisit({ method: "put", data: o.data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    patchWith: (o: VisitWithFetcherDataOptions) => runVisit({ method: "patch", data: o.data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    deleteWith: (o: VisitWithFetcherDataOptions) => runVisit({ method: "delete", data: o.data, query: o.query, routePath: o.routePath, replace: o.replace, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-    reloadWith: (o: VisitWithFetcherOptions) => runVisit({ method: "get", query: (o.query ?? Object.fromEntries(new URLSearchParams(location.search))) as Record<string, unknown>, routePath: o.routePath, replace: true, preserveState: o.preserveState, preserveScroll: o.preserveScroll, skipFetch: o.skipFetch, fetcher: o.fetcher, hooks: o }),
-  }), [processing, runVisit, visit, location.pathname, location.search]);
+  const api = useMemo(
+    () => ({
+      processing,
+      visit,
+      get: (url: string, o: GumVisitOptions = {}) =>
+        runVisit({
+          method: "get",
+          url,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      post: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) =>
+        runVisit({
+          method: "post",
+          url,
+          data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      put: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) =>
+        runVisit({
+          method: "put",
+          url,
+          data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      patch: (url: string, data?: GumVisitOptions["data"], o: GumVisitOptions = {}) =>
+        runVisit({
+          method: "patch",
+          url,
+          data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      delete: (url: string, o: GumVisitOptions = {}) =>
+        runVisit({
+          method: "delete",
+          url,
+          data: o.data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      reload: (o: GumVisitOptions = {}) =>
+        runVisit({
+          method: "get",
+          url: location.pathname,
+          query: Object.fromEntries(new URLSearchParams(location.search)) as Record<string, unknown>,
+          replace: true,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      getWith: (o: VisitWithFetcherOptions) =>
+        runVisit({
+          method: "get",
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      postWith: (o: VisitWithFetcherDataOptions) =>
+        runVisit({
+          method: "post",
+          data: o.data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      putWith: (o: VisitWithFetcherDataOptions) =>
+        runVisit({
+          method: "put",
+          data: o.data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      patchWith: (o: VisitWithFetcherDataOptions) =>
+        runVisit({
+          method: "patch",
+          data: o.data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      deleteWith: (o: VisitWithFetcherDataOptions) =>
+        runVisit({
+          method: "delete",
+          data: o.data,
+          query: o.query,
+          routePath: o.routePath,
+          replace: o.replace,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        }),
+      reloadWith: (o: VisitWithFetcherOptions) =>
+        runVisit({
+          method: "get",
+          query: (o.query ?? Object.fromEntries(new URLSearchParams(location.search))) as Record<string, unknown>,
+          routePath: o.routePath,
+          replace: true,
+          preserveState: o.preserveState,
+          preserveScroll: o.preserveScroll,
+          skipFetch: o.skipFetch,
+          fetcher: o.fetcher,
+          hooks: o
+        })
+    }),
+    [processing, runVisit, visit, location.pathname, location.search]
+  );
 
   if (defaults === undefined) return api as any;
 
   const initial = useMemo(() => structuredClone(defaults), []); // stable
-  const formHelpers = useMemo(() => createFormApi<T>(initial, () => formDataRef.current as T, setFormData as any, () => formErrorsRef.current, setFormErrors as any, () => formMetaRef.current, setFormMeta), [initial]);
+  const formHelpers = useMemo(
+    () =>
+      createFormApi<T>(
+        initial,
+        () => formDataRef.current as T,
+        setFormData as any,
+        () => formErrorsRef.current,
+        setFormErrors as any,
+        () => formMetaRef.current,
+        setFormMeta
+      ),
+    [initial]
+  );
   const form = {
     data: formData as T,
     errors: formErrors as FormErrors<T>,
@@ -273,22 +519,26 @@ export function useGum<T extends Record<string, unknown>>(defaults?: T) {
     clearErrors: formHelpers.clearErrors,
     reset: formHelpers.reset,
     set: (field: keyof T | string, value: any) => setFormData((p: any) => ({ ...(p || {}), [String(field)]: value })),
-    setData: (patch: Partial<T> | ((prev: T) => T)) => setFormData((p: any) => (typeof patch === "function" ? (patch as any)(p) : { ...(p || {}), ...(patch as any) })),
-    submit: (method: FormMethod, url: string | undefined, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) => formHelpers.submitForm(method, url, payload, opts ?? {}),
-    post: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) => formHelpers.submitForm("post", url, payload, opts ?? {}),
-    put: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) => formHelpers.submitForm("put", url, payload, opts ?? {}),
-    patch: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) => formHelpers.submitForm("patch", url, payload, opts ?? {}),
-    delete: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) => formHelpers.submitForm("delete", url, payload, opts ?? {}),
+    setData: (patch: Partial<T> | ((prev: T) => T)) =>
+      setFormData((p: any) => (typeof patch === "function" ? (patch as any)(p) : { ...(p || {}), ...(patch as any) })),
+    submit: (method: FormMethod, url: string | undefined, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) =>
+      formHelpers.submitForm(method, url, payload, opts ?? {}),
+    post: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) =>
+      formHelpers.submitForm("post", url, payload, opts ?? {}),
+    put: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) =>
+      formHelpers.submitForm("put", url, payload, opts ?? {}),
+    patch: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) =>
+      formHelpers.submitForm("patch", url, payload, opts ?? {}),
+    delete: (url: string, payload?: Record<string, unknown>, opts?: FormSubmitOptions<T>) =>
+      formHelpers.submitForm("delete", url, payload, opts ?? {}),
     postWith: (o: FormWithFetcherOptions<T>) => formHelpers.submitForm("post", undefined, undefined, o),
     putWith: (o: FormWithFetcherOptions<T>) => formHelpers.submitForm("put", undefined, undefined, o),
     patchWith: (o: FormWithFetcherOptions<T>) => formHelpers.submitForm("patch", undefined, undefined, o),
-    deleteWith: (o: FormWithFetcherOptions<T>) => formHelpers.submitForm("delete", undefined, undefined, o),
+    deleteWith: (o: FormWithFetcherOptions<T>) => formHelpers.submitForm("delete", undefined, undefined, o)
   };
 
   return { ...api, form } as any;
 }
-
-
 
 export function useGumConfig(options: GumPluginOptions = {}) {
   if (options.rememberPrefix) gumConfig.rememberPrefix = options.rememberPrefix;

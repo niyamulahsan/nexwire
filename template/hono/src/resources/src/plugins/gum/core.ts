@@ -1,7 +1,7 @@
 // Shared gum core (framework-agnostic). Vue/React wrappers provide routing + reactivity.
 
-import { axios } from "@/plugins/axios";
 import type { AxiosError, AxiosProgressEvent, AxiosResponse } from "@/plugins/axios";
+import { axios } from "@/plugins/axios";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -73,7 +73,7 @@ export type ValidationErrorPayload = {
 
 export const gumConfig: Required<GumPluginOptions> = {
   rememberPrefix: "gum",
-  recentlySuccessfulDuration: 2000,
+  recentlySuccessfulDuration: 2000
 };
 
 const routeRememberKeys = new Map<string, Set<string>>();
@@ -126,7 +126,7 @@ export const processingStore = {
       globalProcessing = next;
       notifyProcessing();
     }
-  },
+  }
 };
 
 /* -------------------------------------------------------------------------- */
@@ -181,7 +181,7 @@ export function startRecentTimer(setRecently: (value: boolean) => void) {
 export function assertSource(url: string | undefined, fetcher: Fetcher | undefined, ctx: string) {
   if (!url && !fetcher) {
     throw new Error(
-      `gum: ${ctx} requires either "url" or "fetcher". Pass a URL for axios, or a fetcher (e.g. a store method) to delegate the call.`,
+      `gum: ${ctx} requires either "url" or "fetcher". Pass a URL for axios, or a fetcher (e.g. a store method) to delegate the call.`
     );
   }
   if ((import.meta as any).env?.DEV && url && fetcher) {
@@ -228,6 +228,6 @@ export async function execute(options: ExecuteOptions): Promise<AxiosResponse> {
     url: options.url,
     params: options.query,
     data: options.method === "get" ? undefined : options.payload,
-    onUploadProgress: options.onProgress,
+    onUploadProgress: options.onProgress
   });
 }

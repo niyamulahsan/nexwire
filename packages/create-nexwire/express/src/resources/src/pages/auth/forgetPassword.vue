@@ -6,7 +6,7 @@
       <div class="col-12">
         <div class="card card-body border-0 bg-transparent">
           <div class="text-center mb-2">
-            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px" />
+            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px;">
             <h5 class="text-uppercase mt-2">Forget Password</h5>
           </div>
           <p
@@ -63,7 +63,7 @@ const onSubmit = async () => {
   await form.postWith({
     fetcher: (body) => auth.forgotPassword(body as ForgotPayload),
     transform: (data) => ({
-      email: String(data.email || "").trim(),
+      email: String(data.email || "").trim()
     }),
     onSuccess: (res) => {
       isError.value = false;
@@ -73,7 +73,7 @@ const onSubmit = async () => {
     onError: (_errors, error) => {
       isError.value = true;
       message.value = error instanceof Error ? error.message : "Failed to process request";
-    },
+    }
   });
 };
 </script>

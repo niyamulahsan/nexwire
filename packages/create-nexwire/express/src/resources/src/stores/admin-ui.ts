@@ -157,6 +157,6 @@ export const useAdminUiStore = defineStore("admin-ui", () => {
     closeSidebar,
     sidebarOpenCollapseIds,
     initSidebarCollapsePersistence,
-    cleanupSidebarCollapsePersistence,
+    cleanupSidebarCollapsePersistence
   };
 });

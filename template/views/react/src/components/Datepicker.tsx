@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import ReactDatePickerModule from "react-datepicker";
 
 const ReactDatePicker: any = (ReactDatePickerModule as any).default ?? (ReactDatePickerModule as any);
+
 import "react-datepicker/dist/react-datepicker.css";
 
 type DateMode = "date" | "datetime" | "month" | "year";
@@ -69,7 +70,7 @@ export default function Datepicker({
   mode = "date",
   disabled,
   readOnly,
-  id,
+  id
 }: Props) {
   const selected = useMemo(() => toDate(value), [value]);
   const dateFormat = formatForMode(mode);
@@ -82,14 +83,18 @@ export default function Datepicker({
       {label ? (
         <label className="text-capitalize d-flex align-items-center mb-1" htmlFor={id} style={{ display: label ? undefined : "none" }}>
           <div className="position-relative">
-            <span className="text-capitalize" dangerouslySetInnerHTML={{ __html: label }} />
-            <span className={`position-absolute text-danger rounded-circle bg-danger must ${must ? "" : "d-none"}`.trim()} style={{ width: 4, height: 4, top: 0, marginTop: 5, marginLeft: 2 }}></span>
+            <span className="text-capitalize">{label}</span>
+            <span
+              className={`position-absolute text-danger rounded-circle bg-danger must ${must ? "" : "d-none"}`.trim()}
+              style={{ width: 4, height: 4, top: 0, marginTop: 5, marginLeft: 2 }}
+            ></span>
           </div>
           <div
             className={`text-uppercase w-100 text-end text-primary fw-semibold ${hood ? "" : "d-none"}`.trim()}
             style={{ fontSize: "12px", marginTop: "0.15rem" }}
-            dangerouslySetInnerHTML={{ __html: hood === false || hood == null ? "" : String(hood) }}
-          />
+          >
+            {hood === false || hood == null ? "" : String(hood)}
+          </div>
         </label>
       ) : null}
       <ReactDatePicker
@@ -113,4 +118,3 @@ export default function Datepicker({
     </div>
   );
 }
-

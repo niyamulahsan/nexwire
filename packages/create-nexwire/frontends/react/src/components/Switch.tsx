@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes } from "react";
+import { type InputHTMLAttributes, useId } from "react";
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
   vertical?: boolean;
@@ -8,7 +8,16 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
   topclass?: string;
 };
 
-export default function Switch({ vertical = false, checked = false, text = "", blank = "", topclass = "", className = "", id, ...rest }: Props) {
+export default function Switch({
+  vertical = false,
+  checked = false,
+  text = "",
+  blank = "",
+  topclass = "",
+  className = "",
+  id,
+  ...rest
+}: Props) {
   const autoId = useId();
   const inputId = id ?? autoId;
   const isChecked = Boolean(checked);

@@ -25,7 +25,7 @@
       <div class="col-12">
         <div class="card card-body border-0 bg-transparent">
           <div class="text-center mb-2">
-            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px" />
+            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px;">
             <h5 class="text-center text-uppercase mt-2">Email Verification</h5>
           </div>
           <p
@@ -82,7 +82,7 @@ const verify = async () => {
     onError: (_errors, error) => {
       isError.value = true;
       message.value = error instanceof Error ? error.message : "Failed to verify email";
-    },
+    }
   });
 };
 

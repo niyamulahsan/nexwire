@@ -1,5 +1,11 @@
 # Changelog
 
+## [4.5.3] - 2026-12-22
+
+### Fixed
+- **Template/UI (Vue/React lint + format)**: fixed frontend lint/format issues in Vue/React views and prevented SCSS formatting breakage (`_theme.scss` `color.channel()` tokens) by aligning Biome/formatter setup.
+- **Template/UI (Vue/React resource shape)**: normalized frontend resource shape/sync (Vue resources synced to all engines as the needed resource payload: `src/**`, `index.html`, `tsconfig.json`, `vite.config.ts`, `AGENTS.md`; removed unused Vue `public/` copy).
+
 ## [4.5.2] - 2026-12-21
 
 ### Fixed

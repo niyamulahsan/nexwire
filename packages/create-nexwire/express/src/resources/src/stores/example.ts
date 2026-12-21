@@ -1,8 +1,8 @@
 // ./src/resources/src/stores/example.ts
 
-import { axios } from "@/plugins/axios";
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import { axios } from "@/plugins/axios";
 
 export const useExample = defineStore("example", () => {
   const index = async (params: { search?: string; page?: number; size?: number } = {}) => {

@@ -8,7 +8,7 @@
           <span class="text-capitalize" v-html="inputLabel"></span>
           <span class="position-absolute text-danger rounded-circle bg-danger must" :class="{ 'd-none': !props.must }"></span>
         </div>
-        <div :class="hoodClass" style="font-size: 12px; margin-top: 0.15rem" v-html="hoodHtml"></div>
+        <div :class="hoodClass" style="font-size: 12px; margin-top: 0.15rem;" v-html="hoodHtml"></div>
       </label>
       <div class="input-group">
         <div class="position-relative" :style="props.half ? 'width: 50%;' : 'width: 35%;'">
@@ -21,7 +21,7 @@
             :value="props.modelValue"
             v-bind="$attrs"
             @input="updateModel"
-          />
+          >
           <div class="position-absolute bottom-0 end-0 pe-1 text-secondary max" :class="{ 'd-none': !max }">
             {{ maxCounter }}
           </div>
@@ -33,7 +33,7 @@
           :placeholder="placeholder1"
           :value="props.calcdata"
           readonly
-        />
+        >
       </div>
     </div>
     <div :id="`${inputId}Help`" class="form-text text-danger" :class="{ 'd-none': !props.err }">
@@ -65,7 +65,7 @@ const inputRef = ref<HTMLInputElement | null>(null);
 const props = withDefaults(defineProps<InputGroupProps>(), {
   err: false,
   modelValue: "",
-  calcdata: "",
+  calcdata: ""
 });
 
 const topclass = computed(() => ($attrs.topclass as string | undefined) || "");
@@ -85,7 +85,7 @@ const hoodHtml = computed(() => (props.hood === false || props.hood == null ? ""
 const hoodClass = computed(() => [
   "text-uppercase w-50 text-end text-primary fw-semibold",
   props.half ? "w-50" : "w-100",
-  !props.hood && "d-none",
+  !props.hood && "d-none"
 ]);
 
 const emit = defineEmits<(event: "update:modelValue", value: string | number) => void>();

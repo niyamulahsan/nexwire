@@ -120,15 +120,15 @@ The UI is Vue 3 + Pinia + Vue Router under `src/resources/`. Here `@/` is
 
 Reuse the shipped kit ΓÇö never hand-roll a control it already provides:
 
-| Need        | Component                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| buttons     | `@/components/Button.vue`, `FeatureButton.vue`, `FloatButton.vue`, `Href.vue`                                       |
+| Need        | Component                                                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| buttons     | `@/components/Button.vue`, `FeatureButton.vue`, `FloatButton.vue`, `Href.vue`                                                    |
 | fields      | `@/components/Input.vue`, `InputPasswordToggle.vue`, `InputGroup.vue`, `TextArea.vue`, `Checkbox.vue`, `Radio.vue`, `Switch.vue` |
-| dropdown    | `@/components/Select.vue`                                                                                           |
-| date        | `@/components/Datepicker.vue`                                                                                       |
-| table       | `@/components/datatable/index.vue` (+ `DataTableSkeleton.vue`)                                                      |
-| overlays    | `@/components/Modal.vue`, `Toast.vue`, `Spinner.vue`                                                                |
-| page chrome | `@/components/Pagebar.vue`, `Refresh.vue`, `FeatureButton.vue`                                                      |
+| dropdown    | `@/components/Select.vue`                                                                                                        |
+| date        | `@/components/Datepicker.vue`                                                                                                    |
+| table       | `@/components/datatable/index.vue` (+ `DataTableSkeleton.vue`)                                                                   |
+| overlays    | `@/components/Modal.vue`, `Toast.vue`, `Spinner.vue`                                                                             |
+| page chrome | `@/components/Pagebar.vue`, `Refresh.vue`, `FeatureButton.vue`                                                                   |
 
 Props, slots and events: https://niyamulahsan.github.io/nexwire/guide/resources/components
 

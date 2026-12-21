@@ -45,12 +45,24 @@ export default function Pagination({ data, navigate, variant = "dark" }: Props) 
         <nav className={`datatable-pagination pagination-${variant}`} aria-label="Page navigation">
           <ul className="pagination justify-content-center justify-content-md-end">
             <li className={`page-item ${noPreviousPage ? "disabled" : ""}`}>
-              <button type="button" className="page-link" aria-disabled={noPreviousPage} tabIndex={noPreviousPage ? -1 : 0} onClick={() => !noPreviousPage && loadPage(1)}>
+              <button
+                type="button"
+                className="page-link"
+                aria-disabled={noPreviousPage}
+                tabIndex={noPreviousPage ? -1 : 0}
+                onClick={() => !noPreviousPage && loadPage(1)}
+              >
                 <i className="bi bi-chevron-double-left"></i>
               </button>
             </li>
             <li className={`page-item ${noPreviousPage ? "disabled" : ""}`}>
-              <button type="button" className="page-link" aria-disabled={noPreviousPage} tabIndex={noPreviousPage ? -1 : 0} onClick={() => !noPreviousPage && loadPage((pageData.current_page || 1) - 1)}>
+              <button
+                type="button"
+                className="page-link"
+                aria-disabled={noPreviousPage}
+                tabIndex={noPreviousPage ? -1 : 0}
+                onClick={() => !noPreviousPage && loadPage((pageData.current_page || 1) - 1)}
+              >
                 <i className="bi bi-chevron-left"></i>
               </button>
             </li>
@@ -64,7 +76,9 @@ export default function Pagination({ data, navigate, variant = "dark" }: Props) 
                   className="text-center"
                   style={{ width: "100px" }}
                   onChange={(e: any) => setPageInput(e.target.value)}
-                  onKeyUp={(e: any) => { if (e.key === "Enter") loadPage(e.target.value); }}
+                  onKeyUp={(e: any) => {
+                    if (e.key === "Enter") loadPage(e.target.value);
+                  }}
                 />
               </div>
             </li>
@@ -72,12 +86,24 @@ export default function Pagination({ data, navigate, variant = "dark" }: Props) 
               <span className="page-link text-nowrap"> of {formatCompactNumber(pageData.last_page || 1)} </span>
             </li>
             <li className={`page-item ${noNextPage ? "disabled" : ""}`}>
-              <button type="button" className="page-link" aria-disabled={noNextPage} tabIndex={noNextPage ? -1 : 0} onClick={() => !noNextPage && loadPage((pageData.current_page || 1) + 1)}>
+              <button
+                type="button"
+                className="page-link"
+                aria-disabled={noNextPage}
+                tabIndex={noNextPage ? -1 : 0}
+                onClick={() => !noNextPage && loadPage((pageData.current_page || 1) + 1)}
+              >
                 <i className="bi bi-chevron-right"></i>
               </button>
             </li>
             <li className={`page-item ${noNextPage ? "disabled" : ""}`}>
-              <button type="button" className="page-link" aria-disabled={noNextPage} tabIndex={noNextPage ? -1 : 0} onClick={() => !noNextPage && loadPage(pageData.last_page || 1)}>
+              <button
+                type="button"
+                className="page-link"
+                aria-disabled={noNextPage}
+                tabIndex={noNextPage ? -1 : 0}
+                onClick={() => !noNextPage && loadPage(pageData.last_page || 1)}
+              >
                 <i className="bi bi-chevron-double-right"></i>
               </button>
             </li>

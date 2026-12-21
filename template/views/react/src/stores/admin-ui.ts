@@ -50,9 +50,12 @@ export const useAdminUiStore = create<AdminUiState>((set, get) => {
 
     initTheme: () => {
       const saved = localStorage.getItem(THEME_KEY);
-      const mode: ThemeMode = saved === "light" || saved === "dark"
-        ? saved
-        : (document.documentElement.getAttribute("data-bs-theme") === "light" ? "light" : "dark");
+      const mode: ThemeMode =
+        saved === "light" || saved === "dark"
+          ? saved
+          : document.documentElement.getAttribute("data-bs-theme") === "light"
+            ? "light"
+            : "dark";
       set({ themeMode: mode });
       applyThemeDom(mode);
     },
@@ -103,7 +106,8 @@ export const useAdminUiStore = create<AdminUiState>((set, get) => {
         }
       });
 
-      const sidebarAccordion = (document.querySelector("#accordion-sidebar") ?? document.querySelector(".sidebar .accordion")) as HTMLElement | null;
+      const sidebarAccordion = (document.querySelector("#accordion-sidebar") ??
+        document.querySelector(".sidebar .accordion")) as HTMLElement | null;
       if (sidebarAccordion) {
         const storedTop = Number(localStorage.getItem(SIDEBAR_SCROLL_KEY) || "0");
         const top = Number.isFinite(storedTop) ? storedTop : 0;
@@ -134,6 +138,6 @@ export const useAdminUiStore = create<AdminUiState>((set, get) => {
       }
       sidebarAccordionEl = null;
       sidebarScrollListener = null;
-    },
+    }
   };
 });

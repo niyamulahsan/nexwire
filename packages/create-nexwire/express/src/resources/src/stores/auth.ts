@@ -1,9 +1,9 @@
 // ./src/resources/src/stores/auth.ts
 
-import { axios } from "@/plugins/axios";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { type AuthUser, clearUser, setUser } from "@/composables/useAuth";
+import { axios } from "@/plugins/axios";
 
 export type LoginPayload = { email?: string; phone?: string; password: string; remember?: boolean };
 export type VerifyEmailPayload = { email: string; token: string };
@@ -32,7 +32,7 @@ async function request<T>(method: "GET" | "POST", path: string, payload?: unknow
     const response = await axios.request<ApiResponse<T>>({
       method,
       url: `/api/auth${path}`,
-      data: payload,
+      data: payload
     });
 
     return response.data;
@@ -184,6 +184,6 @@ export const useAuthStore = defineStore("auth", () => {
     forgotPassword,
     resetPassword,
     verifyEmail,
-    logout,
+    logout
   };
 });

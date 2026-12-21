@@ -1,17 +1,19 @@
 import { useEffect } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
+import { useAdminUiStore } from "@/stores/admin-ui";
+import { useAuthStore } from "@/stores/auth";
 import Footer from "./Footer";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
-import { useAdminUiStore } from "@/stores/admin-ui";
-import { useAuthStore } from "@/stores/auth";
 
 export default function DashboardLayout() {
   const ui = useAdminUiStore();
   const logout = useAuthStore((s) => s.logout);
   const navigate = useNavigate();
 
-  useEffect(() => { ui.initTheme(); }, []);
+  useEffect(() => {
+    ui.initTheme();
+  }, []);
 
   const onLogout = async () => {
     await logout();
@@ -29,7 +31,9 @@ export default function DashboardLayout() {
           onToggleSidebar={ui.toggleSidebar}
           onToggleTheme={ui.toggleTheme}
         />
-        <main><Outlet /></main>
+        <main>
+          <Outlet />
+        </main>
         <Footer />
       </div>
     </div>

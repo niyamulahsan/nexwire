@@ -11,7 +11,7 @@
         <div
           class="text-end ms-auto text-primary fw-semibold"
           :class="{ 'd-none': !props.hood }"
-          style="font-size: 12px; margin-top: 0.15rem"
+          style="font-size: 12px; margin-top: 0.15rem;"
           v-html="hoodHtml"
         ></div>
       </label>
@@ -24,7 +24,7 @@
         v-bind="$attrs"
         :autocomplete="inputAutocomplete"
         @input="updateModel"
-      />
+      >
       <div class="position-absolute bottom-0 end-0 pe-1 max text-muted" :class="{ 'd-none': !max }">
         {{ maxCounter }}
       </div>
@@ -59,7 +59,7 @@ interface InputProps {
 
 const props = withDefaults(defineProps<InputProps>(), {
   err: false,
-  modelValue: "",
+  modelValue: ""
 });
 
 const topclass = computed(() => ($attrs.topclass as string | undefined) || "");

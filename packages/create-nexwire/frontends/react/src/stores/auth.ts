@@ -1,7 +1,7 @@
 // ./src/stores/auth.ts
 
-import { axios } from "@/plugins/axios";
 import { create } from "zustand";
+import { axios } from "@/plugins/axios";
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -46,7 +46,7 @@ async function request<T>(method: "GET" | "POST", path: string, payload?: unknow
     const response = await axios.request<ApiResponse<T>>({
       method,
       url: `/api/auth${path}`,
-      data: payload,
+      data: payload
     });
     return response.data;
   } catch (error: unknown) {
@@ -184,7 +184,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       get().syncUser(null);
       set({ processing: false, initialized: true });
     }
-  },
+  }
 }));
 
 export const useAuth = () => useAuthStore((s) => ({ user: s.user, isAuthenticated: s.isAuthenticated }));

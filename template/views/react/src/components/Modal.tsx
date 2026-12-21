@@ -1,5 +1,5 @@
 import { Modal as BsModal } from "bootstrap";
-import { forwardRef, useEffect, useImperativeHandle, useRef, type ReactNode } from "react";
+import { forwardRef, type ReactNode, useEffect, useImperativeHandle, useRef } from "react";
 import { createPortal } from "react-dom";
 
 export type ModalHandle = { open: () => void; close: () => void };
@@ -27,7 +27,7 @@ const Modal = forwardRef<ModalHandle, Props>(function Modal({ id, title = "", si
 
   useImperativeHandle(ref, () => ({
     open: () => modalRef.current?.show(),
-    close: () => modalRef.current?.hide(),
+    close: () => modalRef.current?.hide()
   }));
 
   const target = typeof document !== "undefined" ? document.getElementById("modal-show") : null;
@@ -39,13 +39,17 @@ const Modal = forwardRef<ModalHandle, Props>(function Modal({ id, title = "", si
       data-bs-backdrop="static"
       data-bs-keyboard="false"
       tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
       aria-labelledby={`${id}Label`}
     >
       <div className={`modal-dialog modal-dialog-centered modal-dialog-scrollable modal-${size}`}>
         <div className="modal-content border">
           <div className="modal-header">
             <div className="d-flex w-100 justify-content-between align-items-center">
-              <h5 id="modalScrollableTitle" className="modal-title me-3">{title}</h5>
+              <h5 id={`${id}Label`} className="modal-title me-3">
+                {title}
+              </h5>
               <button type="button" className="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
               {headerExtra}
             </div>

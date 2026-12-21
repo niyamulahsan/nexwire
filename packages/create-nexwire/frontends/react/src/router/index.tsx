@@ -1,13 +1,13 @@
-import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/Layout";
-import Dashboard from "@/pages/dashboard/index";
+import ForgetPassword from "@/pages/auth/forgetPassword";
 import Login from "@/pages/auth/login";
 import Register from "@/pages/auth/register";
-import ForgetPassword from "@/pages/auth/forgetPassword";
 import ResetPassword from "@/pages/auth/resetPassword";
 import VerifyEmail from "@/pages/auth/verifyEmail";
+import Dashboard from "@/pages/dashboard/index";
 import { setupRouteProgress } from "@/plugins/routeProgress";
 import { useAuthStore } from "@/stores/auth";
 
@@ -17,7 +17,12 @@ function RequireAuth() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => { (async () => { await bootstrap(); setReady(true); })(); }, [bootstrap]);
+  useEffect(() => {
+    (async () => {
+      await bootstrap();
+      setReady(true);
+    })();
+  }, [bootstrap]);
   if (!ready && !initialized) return null;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   return <Outlet />;
@@ -29,7 +34,12 @@ function GuestOnly() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => { (async () => { await bootstrap(); setReady(true); })(); }, [bootstrap]);
+  useEffect(() => {
+    (async () => {
+      await bootstrap();
+      setReady(true);
+    })();
+  }, [bootstrap]);
   if (!ready && !initialized) return null;
   if (isAuthenticated) return <Navigate to="/" replace />;
   return <Outlet />;
@@ -41,11 +51,9 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <DashboardLayout />,
-        children: [
-          { path: "/", element: <Dashboard /> },
-        ],
-      },
-    ],
+        children: [{ path: "/", element: <Dashboard /> }]
+      }
+    ]
   },
   {
     element: <GuestOnly />,
@@ -57,11 +65,11 @@ export const router = createBrowserRouter([
           { path: "/register", element: <Register /> },
           { path: "/forget-password", element: <ForgetPassword /> },
           { path: "/reset-password", element: <ResetPassword /> },
-          { path: "/verify-email", element: <VerifyEmail /> },
-        ],
-      },
-    ],
-  },
+          { path: "/verify-email", element: <VerifyEmail /> }
+        ]
+      }
+    ]
+  }
 ]);
 
 setupRouteProgress(router);

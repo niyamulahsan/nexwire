@@ -36,5 +36,5 @@ export const browserDetect: BrowserDetectResult = {
   isAndroid,
   isIOS,
   isWindows,
-  isMac,
+  isMac
 };
