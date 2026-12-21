@@ -1,30 +1,57 @@
-# Hooks (Composables equivalent)
+# Hooks / Composables
 
-Vue uses composables; React uses **custom hooks** for the same purpose.
+Vue calls these "composables"; in React the equivalent is custom hooks.
 
-In the React view, shared logic can live as hooks (for example in `src/hooks/` or feature folders) when it is reusable and stateful.
+In the current React template, auth helpers are exported from `src/resources/src/stores/auth.ts` (there is no separate `src/resources/src/composables/` folder by default).
 
-## When to use a hook
+## `useAuth`
 
-- Reusable stateful UI logic (toggle, debounce, media query, form helpers)
-- Shared data-loading logic (when not better placed in a Zustand store)
-- Encapsulating browser APIs
+```ts
+import { useAuth } from "@/stores/auth";
+```
 
-## Example
+Typical return values:
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `user` | `User \| null` | Current authenticated user |
+| `isAuthenticated` | `boolean` | `true` when a user is logged in |
+
+### Usage
 
 ```tsx
-import { useEffect, useState } from "react";
+import { useAuth } from "@/stores/auth";
 
-export function useDebouncedValue<T>(value: T, delay = 300) {
-  const [debounced, setDebounced] = useState(value);
-  useEffect(() => {
-    const t = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(t);
-  }, [value, delay]);
-  return debounced;
+export default function Profile() {
+  const { user, isAuthenticated } = useAuth();
+  if (!isAuthenticated) return null;
+  return <div>Welcome, {user?.name}</div>;
 }
 ```
 
+## `hasRole` / `authUser`
+
+The React auth store also exports `hasRole(...)` and `authUser()` helpers (same intent as Vue).
+
+```ts
+import { hasRole, authUser } from "@/stores/auth";
+
+if (hasRole("admin")) {
+  // show admin panel
+}
+
+const user = authUser();
+```
+
+## Vue vs React
+
+| Topic | Vue | React |
+| --- | --- | --- |
+| Name | Composable (`useAuth`) | Hook/helper (`useAuth`) |
+| Location | `src/resources/src/composables/useAuth.ts` | `src/resources/src/stores/auth.ts` (current template) |
+| Reactivity | Vue refs/computed | Zustand selectors / store state |
+| Usage | SFC `<script setup>` | function component/hook |
+
 ::: tip
-Use hooks for reusable UI logic. Use Zustand stores for shared app/business state and API actions.
+For new React code, prefer direct Zustand selectors (`useAuthStore((s) => s.user)`) when simple. Use `useAuth()` when you want a small convenience API.
 :::

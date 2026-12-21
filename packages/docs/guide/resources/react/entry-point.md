@@ -1,4 +1,4 @@
-# Entry Point (React)
+# Entry Point
 
 ## `main.tsx`
 
@@ -23,7 +23,7 @@ createRoot(document.getElementById("app")!).render(
     <UnheadProvider head={head}>
       <App />
     </UnheadProvider>
-  </StrictMode>
+  </StrictMode>,
 );
 ```
 
@@ -40,29 +40,31 @@ export default function App() {
 }
 ```
 
+## `index.html`
+
+`src/resources/index.html` is the HTML shell (same role as Vue). The React app mounts into `#app` and overlays/modals use portal targets (e.g. `#modal-show`, toast target) when present.
+
 ## Bootstrap order
 
-| Import / Setup                    | Purpose                                                                    |
-| --------------------------------- | -------------------------------------------------------------------------- |
-| `@/plugins/axios` (side-effect)   | Configures app axios defaults + 401 interceptor; exports `{ axios, http }` |
-| Bootstrap + icons + SCSS          | UI styles/scripts                                                          |
-| `createHead()` + `UnheadProvider` | Head/title/meta management (`useHead`)                                     |
-| `RouterProvider`                  | React Router app routing                                                   |
+| Import / setup | Purpose |
+| --- | --- |
+| `@/plugins/axios` (side-effect) | Configures app axios defaults + 401 interceptor; exports `{ axios, http }` |
+| Bootstrap CSS/JS + icons | UI framework styles and JS behavior (dropdown/modal/collapse) |
+| `custom.scss` | Project theme/layout/component styles |
+| `createHead()` + `UnheadProvider` | Head/title/meta management (`@unhead/react`) |
+| `RouterProvider` | React Router app routing |
 
-## Head (`useHead`)
+## Vue vs React (entry)
 
-Use `useHead()` in pages/components:
-
-```tsx
-import { useHead } from "@unhead/react";
-
-export default function UsersPage() {
-  useHead({ title: "Users" });
-  return <div />;
-}
-```
+| Topic | Vue | React |
+| --- | --- | --- |
+| Entry file | `main.ts` | `main.tsx` |
+| Root mount | `createApp(App).mount('#app')` | `createRoot(...).render(...)` |
+| Root component | `App.vue` with `<router-view />` | `App.tsx` with `<RouterProvider router={router} />` |
+| Plugin registration | `app.use(pinia/router/head/Dialog/Gum/Pulse)` | No Vue plugin install; modules/hooks are imported directly |
+| Head | `@unhead/vue/client` | `@unhead/react/client` + `UnheadProvider` |
 
 ## Notes
 
 - Use `import { axios, http } from "@/plugins/axios"` in app code (do not import `"axios"` package directly).
-- Zustand and app plugins (gum/dialog/pulse) are module/hook based in React view (no Vue-style `app.use(...)` registration).
+- Gum/Pulse/Dialog are used as modules/hooks/components in React (not Vue global plugin registration).

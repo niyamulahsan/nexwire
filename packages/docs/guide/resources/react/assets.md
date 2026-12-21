@@ -1,24 +1,59 @@
-# Assets & Theme (React)
+# Assets & Theme
 
 Assets live in `src/resources/src/assets/`.
 
-## Typical structure
+## Directory structure
 
 ```text
 assets/
-├── scss/
-│   └── custom.scss
-├── css/
-└── images/
+  css/
+  scss/
+    custom.scss
+    _base.scss
+    _layout.scss
+    _theme.scss
+    _print.scss
+    _datatable.scss
+    ...
+  fonts/
+    public-sans/
+  images/
 ```
 
-## Styling
+## Typography
 
-- Bootstrap 5 is imported in `main.tsx`.
-- Project theme overrides live in `assets/scss/custom.scss`.
-- Prefer Bootstrap utility classes and existing theme variables/classes before adding custom CSS.
+The default UI font is **Public Sans**, self-hosted in `assets/fonts/public-sans/` and wired via SCSS/Bootstrap variables.
 
-## Icons / Images
+## Theme system
 
-- Bootstrap Icons are imported globally in the React view (`bootstrap-icons` CSS).
-- Place app images under `assets/images/` and import them from components/pages when needed.
+The React UI uses the same SCSS theme approach as Vue (Bootstrap theme variables + app variables).
+
+- Light/dark theme is applied via Bootstrap theme attributes (`data-bs-theme="light" | "dark"`)
+- Theme toggle is handled by the admin UI store/layout controls
+
+## Print styles
+
+Print rules are centralized in `assets/scss/_print.scss` and included by `custom.scss`.
+
+- Print background is always forced to light (even in dark mode)
+- Non-print layout chrome is hidden (sidebar/header/footer areas as configured)
+
+## Useful CSS variables
+
+| Variable | Purpose |
+| --- | --- |
+| `--app-bg` | Page background |
+| `--app-text` | Default text color |
+| `--app-primary` | Brand primary color |
+| `--app-skeleton` | Skeleton loader base color |
+| `--app-skeleton-hi` | Skeleton loader highlight color |
+
+Both skeleton variables are used by DataTable skeleton loading and adapt to theme.
+
+## Vue vs React
+
+| Topic | Vue | React |
+| --- | --- | --- |
+| SCSS structure | `assets/scss/*` | Same |
+| Theme mechanism | Bootstrap/data-theme + store toggle | Same |
+| Print rules | `_print.scss` included by `custom.scss` | Same |

@@ -1,30 +1,44 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "@/components/Button";
 import Checkbox from "@/components/Checkbox";
 import Input from "@/components/Input";
 import InputPasswordToggle from "@/components/InputPasswordToggle";
+import { useGum } from "@/plugins/gum";
 import { useAuthStore, type LoginPayload } from "@/stores/auth";
 import logo from "@/assets/images/logo.png";
 
 export default function Login() {
   const navigate = useNavigate();
-  const login = useAuthStore((s) => s.login);
-  const processing = useAuthStore((s) => s.processing);
+  const auth = useAuthStore();
   const [errorMessage, setErrorMessage] = useState("");
-  const [form, setForm] = useState({ email: "", password: "", remember: false });
+
+  const gum = useGum({
+    email: "",
+    password: "",
+    remember: false,
+  });
+  const form = (gum as any).form;
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
-    try {
-      await login({ email: form.email.trim(), password: form.password, remember: !!form.remember } as LoginPayload);
-      setForm((f) => ({ ...f, password: "" }));
-      navigate("/");
-    } catch (err: any) {
-      setErrorMessage(err?.message || "Unable to login right now");
-      setForm((f) => ({ ...f, password: "" }));
-    }
+    await form.postWith({
+      fetcher: (body: any) => auth.login(body as LoginPayload),
+      transform: (data: any) => ({
+        email: String(data.email || "").trim(),
+        password: data.password,
+        remember: !!data.remember,
+      }),
+      onSuccess: async () => {
+        form.reset("password");
+        navigate("/");
+      },
+      onError: (_errors: any, error: any) => {
+        setErrorMessage(error instanceof Error ? error.message : "Unable to login right now");
+        form.reset("password");
+      },
+    });
   };
 
   return (
@@ -39,14 +53,14 @@ export default function Login() {
             {errorMessage ? <p className="text-center alert alert-danger text-danger py-1 mb-2">{errorMessage}</p> : null}
             <form onSubmit={onSubmit}>
               <div className="mb-2">
-                <Input id="email" type="email" placeholder="Enter your email..." focus value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                <Input id="email" type="email" placeholder="Enter your email..." focus value={form.data.email} onChange={(e: any) => form.set("email", e.target.value)} />
               </div>
               <div className="d-flex mb-2">
-                <InputPasswordToggle id="password" placeholder="Enter your password..." value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
-                <Button type="submit" className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2 align-items-start" label="Login" icon="bi bi-box-arrow-in-right" disabled={processing} />
+                <InputPasswordToggle id="password" placeholder="Enter your password..." value={form.data.password} onChange={(e: any) => form.set("password", e.target.value)} />
+                <Button type="submit" className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2 align-items-start" label="Login" icon="bi bi-box-arrow-in-right" disabled={form.processing} />
               </div>
               <div className="mb-2">
-                <Checkbox id="remember-me" label="Remember me" checked={form.remember} onChange={(e) => setForm({ ...form, remember: e.target.checked })} />
+                <Checkbox id="remember-me" label="Remember me" checked={!!form.data.remember} onChange={(e: any) => form.set("remember", e.target.checked)} />
               </div>
             </form>
             <div className="d-flex justify-content-between">

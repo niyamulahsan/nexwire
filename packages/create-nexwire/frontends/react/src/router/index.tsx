@@ -2,15 +2,13 @@ import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/Layout";
-import Dashboard from "@/pages/dashboard";
+import Dashboard from "@/pages/dashboard/index";
 import Login from "@/pages/auth/login";
 import Register from "@/pages/auth/register";
 import ForgetPassword from "@/pages/auth/forgetPassword";
 import ResetPassword from "@/pages/auth/resetPassword";
 import VerifyEmail from "@/pages/auth/verifyEmail";
-import PluginsTest from "@/pages/test/plugins";
-import SourcesTest from "@/pages/test/sources";
-import ServiceRunsTest from "@/pages/test/service-runs";
+import { setupRouteProgress } from "@/plugins/routeProgress";
 import { useAuthStore } from "@/stores/auth";
 
 function RequireAuth() {
@@ -45,9 +43,6 @@ export const router = createBrowserRouter([
         element: <DashboardLayout />,
         children: [
           { path: "/", element: <Dashboard /> },
-          { path: "/test/plugins", element: <PluginsTest /> },
-          { path: "/test/sources", element: <SourcesTest /> },
-          { path: "/test/service-runs", element: <ServiceRunsTest /> },
         ],
       },
     ],
@@ -68,3 +63,5 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
+
+setupRouteProgress(router);

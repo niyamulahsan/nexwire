@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes } from "react";
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
   vertical?: boolean;
@@ -8,7 +8,9 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
   topclass?: string;
 };
 
-export default function Switch({ vertical = false, checked = false, text = "", blank = "", topclass = "", className = "", ...rest }: Props) {
+export default function Switch({ vertical = false, checked = false, text = "", blank = "", topclass = "", className = "", id, ...rest }: Props) {
+  const autoId = useId();
+  const inputId = id ?? autoId;
   const isChecked = Boolean(checked);
   const wrapperClass = vertical ? `text-center ${topclass}`.trim() : "";
   const status = isChecked ? text : blank;
@@ -16,7 +18,7 @@ export default function Switch({ vertical = false, checked = false, text = "", b
 
   return (
     <div className={wrapperClass}>
-      <label className={vertical ? "form-check-label d-block" : "d-none"}>
+      <label htmlFor={inputId} className={vertical ? "form-check-label d-block" : "d-none"}>
         <div className="d-flex justify-content-center">
           <span>{status}</span>
           <div className={`rounded-circle ${indicatorClass} indicator`}></div>
@@ -24,12 +26,13 @@ export default function Switch({ vertical = false, checked = false, text = "", b
       </label>
       <div className="form-check form-switch d-inline-block">
         <input
+          id={inputId}
           className={`form-check-input shadow-none border-primary ${className}`.trim()}
           type="checkbox"
           checked={isChecked}
           {...rest}
         />
-        <label className={vertical ? "d-none" : "form-check-label"}>
+        <label htmlFor={inputId} className={vertical ? "d-none" : "form-check-label"}>
           <div className="d-flex justify-content-center">
             <span>{status}</span>
             <div className={`rounded-circle ${indicatorClass} indicator`}></div>

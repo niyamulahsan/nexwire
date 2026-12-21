@@ -1,12 +1,14 @@
 # Changelog
 
-## [4.5.0] - 2026-12-19
+## [4.5.0] - 2026-12-21
 
 ### Added
 - **Template/UI (all engines)**: added `Radio.vue` form component (`v-model` selected value, `value/name/label/disabled/topclass`) and synced it across `views/vue`, engine `src/resources`, and `packages/create-nexwire/*` scaffolder copies.
 - **Template/UI (views/react base)**: scaffolded/ported initial React view components closer to Vue behavior (Button, Checkbox, Href, Input, InputGroup, InputPasswordToggle, Modal, Pagebar, Refresh, Select, Spinner, Switch, TextArea, Toast, datatable pieces) plus dashboard demo wiring for UI checks (work in progress, not engine-default).
 - **create-nexwire**: added frontend selection (`--frontend=<vue|react>`, interactive prompt, default Vue). Non-Vue scaffolds replace `src/resources/` with the selected frontend and merge a frontend package manifest into the engine `package.json` (backend deps/scripts preserved; frontend deps/scripts swapped). Added synced frontend templates (`packages/create-nexwire/frontends/*`) and `scripts/sync-template.mjs` frontend sync.
 - **Template/UI (Vue DataTable, all engines)**: added built-in DataTable loading skeleton and empty-state support (`loading`, `skeletonRows`, `skeletonCols`, `emptyText`, `emptyColspan`, `#empty` slot) and synced datatable component/SCSS across Vue view, engine resources, and create-nexwire copies.
+- **Template/UI (React plugins, views/react)**: added React `browserDetect` and `routeProgress` plugins (parity with Vue) and wired route progress in the React router.
+- **Docs (notifications UI)**: added framework-specific notification UI guides at `guide/resources/vue/notifications.md` and `guide/resources/react/notifications.md` (NotificationBell + page/route/realtime examples) and linked them from the main notifications guide.
 
 ### Changed
 - **Template/AGENTS (all engines)**: split frontend rules from root template `AGENTS.md` into `src/resources/AGENTS.md` (full Vue UI rules/contracts/examples) and kept a short root "MUST follow" frontend stub with critical guardrails (DataTable fetcher/no `watch(route.query)`, no axios in pages/components, dumb components, paginator shape). Renumbered root sections after the merge. Frontend resources AGENTS synced across `views/vue` and express/hono/fastify.
@@ -15,10 +17,16 @@
 - **Template/views**: added/normalized standalone view testing setup (`.env`/`.env.example`, `biome.json`, lint/format scripts) for `views/vue` and `views/react` to support `UI=false` engine + view dev workflow.
 - **Template/UI (Vue Gum plugin, all engines + views)**: refactored gum into `plugins/gum/core.ts` (shared core) + `plugins/gum/index.ts` (Vue wrapper) with the same Gum API; form state is returned as a `reactive(...)` wrapper for reliable template unwrapping. Removed deprecated `useGumForm` and replaced VueUse-based remember with localStorage + `storage` event sync (no `@vueuse/core` dependency in gum). Synced across Vue view, engine resources, and create-nexwire copies.
 - **Template/UI (Vue Pulse plugin, all engines + views)**: refactored pulse into `plugins/pulse/core.ts` (shared core) + `plugins/pulse/index.ts` (Vue wrapper) with the same Pulse API. Synced across Vue view, engine resources, and create-nexwire copies.
+- **Template/UI (React parity pass, views/react)**: aligned React frontend closer to Vue reference (Pulse split to `core.ts` + wrapper with shared core, DataTable/Pagination/Select behavior, Gum-based auth pages, `react-datepicker` Datepicker, component/SCSS parity updates) and updated React frontend AGENTS/contracts.
+- **Docs (frontend)**: moved notification UI integration docs from `guide/notification.md` into Vue/React resource docs (kept backend/contract in `notification.md`) and expanded React resource docs with Vue-vs-React comparisons and closer parity coverage.
+- **Template/UI (print styles, Vue + React)**: extracted print media styles into `_print.scss` and included from `custom.scss`; print output is always forced light (including dark theme via `data-bs-theme="dark"` overrides).
 
 ### Fixed
 - **Template/UI (vue-select styling, Vue)**: adjusted vue-select styling for dark/light consistency (theme vars, hover/focus/placeholder parity, option highlight behavior) in Vue resources/views; engine copies synced with user-applied fixes.
 - **Template/UI (Vue DataTable skeleton/layout, all engines + views)**: fixed DataTableSkeleton shimmer to a left-to-right animation and made it theme-aware (`--app-skeleton` / `--app-skeleton-hi` with `--bs-border-color` fallback) to prevent dark-mode overrides; added `.app-main > main { min-width: 0; }` to prevent datatable/grid horizontal overflow on small screens. Synced across Vue view, engine resources, and create-nexwire copies.
+- **Template/UI (Switch, Vue + React)**: fixed switch label clicks not toggling by wiring `id`/`htmlFor` (with generated fallback id).
+- **Template/UI (React utils)**: replaced direct `"axios"` package import in `helpers/utils.ts` with `@/plugins/axios` app client import.
+- **Template/UI (React routeProgress)**: fixed TypeScript router type to include `state.location.key` for navigation progress subscription.
 
 ## [4.4.9] - 2026-06-04
 

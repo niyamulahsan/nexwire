@@ -1,10 +1,10 @@
-# Validation (React)
+# Validation
 
-Backend validation errors are returned by API responses and should be displayed in form components.
+The UI uses backend Zod validation responses. When a form submission fails, API validation errors are surfaced in form components.
 
 ## Error format
 
-Typical validation error payload is keyed by field:
+Validation errors are returned as an object keyed by field name:
 
 ```json
 {
@@ -13,34 +13,55 @@ Typical validation error payload is keyed by field:
 }
 ```
 
-## With gum form
+## In components (React + Gum)
 
-`useGum(defaults)` normalizes validation errors into `form.errors`.
+The Gum plugin normalises errors from the API into `form.errors`.
 
 ```tsx
 import { useGum } from "@/plugins/gum";
 import Input from "@/components/Input";
+import InputPasswordToggle from "@/components/InputPasswordToggle";
 import Button from "@/components/Button";
 
-export function LoginForm() {
-  const gum = useGum({ email: "", password: "" });
-  const { form } = gum as any; // current React gum typing
+export default function LoginForm() {
+  const form = useGum({ email: "", password: "" }).form;
 
-  const submit = async (e: React.FormEvent) => {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    await form.post("/api/auth/login");
-  };
+    form.post("/api/auth/login", undefined, {
+      onSuccess: () => { /* redirect */ },
+      onError: () => { /* errors populate automatically */ },
+    });
+  }
 
   return (
-    <form onSubmit={submit}>
-      <Input label="Email" value={form.data.email} onChange={(e) => form.set("email", e.target.value)} err={form.errors?.email} />
-      <Input label="Password" type="password" value={form.data.password} onChange={(e) => form.set("password", e.target.value)} err={form.errors?.password} />
-      <Button type="submit" label="Login" />
+    <form onSubmit={onSubmit}>
+      <Input label="Email" value={form.data.email}
+        onChange={(e) => form.set("email", e.target.value)} err={form.errors?.email} />
+      <InputPasswordToggle label="Password" value={form.data.password}
+        onChange={(e) => form.set("password", e.target.value)} err={form.errors?.password} />
+      <Button type="submit" label="Sign In" disabled={form.processing} />
     </form>
   );
 }
 ```
 
-## Manual/API errors
+## Error display per component
 
-When not using gum, catch Axios errors and map `error.response?.data?.errors` (or message) to local state.
+| Component | Prop | Example |
+| --- | --- | --- |
+| `Input` | `err` | `err={form.errors?.email}` |
+| `InputPasswordToggle` | `err` | `err={form.errors?.password}` |
+| `Select` | `err` | `err={form.errors?.user_id}` |
+| `TextArea` | `err` | `err={form.errors?.bio}` |
+| `Datepicker` | `err` | `err={form.errors?.date}` |
+
+When `err` is a string it displays below the input. If your API returns arrays, pass the first message (or normalize in the form/store layer).
+
+## Vue vs React
+
+| Topic | Vue | React |
+| --- | --- | --- |
+| Binding | `v-model="form.data.email"` | `value={form.data.email}` + `onChange={(e) => form.set("email", e.target.value)}` |
+| Error prop | `:err="form.errors?.email"` | `err={form.errors?.email}` |
+| Processing state | `form.processing` (reactive) | `form.processing` (hook state) |

@@ -24,9 +24,9 @@
     <div class="row">
       <div class="col-12">
         <div class="card card-body border-0 bg-transparent">
-          <div class="d-flex align-items-center justify-content-between mb-3 gap-2">
-            <img src="@/assets/images/logo.png" alt="bscode" style="max-height: 50px" />
-            <h5 class="text-center text-uppercase m-0">Email Verification</h5>
+          <div class="text-center mb-2">
+            <img src="@/assets/images/logo.png" alt="nexwire" style="max-height: 50px" />
+            <h5 class="text-center text-uppercase mt-2">Email Verification</h5>
           </div>
           <p
             v-if="message"
@@ -69,7 +69,7 @@ const gum = useGum();
 const verify = async () => {
   if (!email || !token) {
     isError.value = true;
-    message.value = "Invalid verification link. Please request a new one.";
+    message.value = "Invalid verification link. Request a new one.";
     return;
   }
 

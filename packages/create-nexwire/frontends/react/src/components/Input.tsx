@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, type InputHTMLAttributes } from "react";
+import { browserDetect } from "@/plugins/browserDetect";
 
 type InputCategory = "number" | "decimal" | "+decimal-" | "mobile" | "tax-period" | "bin" | "challan-number" | "echallan-number" | string;
 
@@ -15,11 +16,6 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange"> &
   label?: string;
   topclass?: string;
 };
-
-function isFirefox() {
-  if (typeof navigator === "undefined") return false;
-  return navigator.userAgent.toLowerCase().includes("firefox");
-}
 
 export default function Input({
   value = "",
@@ -51,7 +47,7 @@ export default function Input({
 
   const maxCounter = useMemo(() => {
     if (max == null) return "";
-    if (!isFirefox() && type === "month") return "";
+    if (!browserDetect.isFirefox && type === "month") return "";
     return String(max - String(value).length);
   }, [max, type, value]);
 

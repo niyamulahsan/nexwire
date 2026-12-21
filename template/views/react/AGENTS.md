@@ -10,11 +10,73 @@ Scope: `src/resources/` (React UI). Backend rules remain in the root project `AG
 - Use existing UI components from `@/components/**` before adding new ones.
 - Keep behavior unchanged when refactoring; prefer typed props.
 
-## Plugins (use as-is)
-- `@/plugins/axios` — exports `{ axios, http }`. Use `axios` for app API (baseURL/credentials/401 redirect). Use `http` for external APIs (clean instance). Never import `"axios"` package directly.
-- `@/plugins/gum` — `useGum()` for visit/reload and `useGum(defaults).form` for form submit/validation/errors/processing.
+## Plugins (same role as Vue)
+- `@/plugins/axios` — same as Vue: exports `{ axios, http }`. Use `axios` for app API, `http` for clean external requests.
+- `@/plugins/gum` — same core/pattern as Vue (`core.ts` + framework wrapper). Use `useGum()` for visit/reload and `useGum(defaults).form` for form submit/validation/errors/processing. React form is hook-state based (use `form.data`, `form.set(field, value)`, `form.errors`, `form.processing`, `form.reset(...)`, `form.postWith/putWith/patchWith/deleteWith`).
+- `@/plugins/pulse` — same core/API as Vue (`core.ts` + wrapper; core is shared). Use `pulse.channel(name).listen(event, cb)` and cleanup with `stopListening` / `pulse.leave(...)`.
 - `@/plugins/dialog` — `dialog.alert/confirm/prompt`.
-- `@/plugins/pulse` — socket channel wrapper (`pulse.channel(name).listen(event, cb)`, cleanup with `stopListening`).
+
+## React usage notes
+- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `onChange={(e) => form.set("email", e.target.value)}`.
+- For checkbox/switch/radio, set boolean/value via `form.set(...)`.
+- Page submits should use `form.postWith({ fetcher: (body) => store.action(body), transform, onSuccess, onError })` (same pattern as Vue).
+- Use Zustand stores for state/actions (`useXStore()` / `useXStore.getState()` when needed outside React render flow).
+
+## Component Contracts (exact)
+Use these components as-is (do not replace with raw HTML/third-party widgets unless asked).
+
+- `Button` (`@/components/Button`)
+  - Props: `label?`, `icon?`, `children?`, `type?` (`button|submit|reset`, default `button`), plus native button attrs (`className`, `onClick`, `disabled`, etc.)
+  - Renders `children` when provided; otherwise renders `label` + `icon`.
+
+- `Input` (`@/components/Input`)
+  - Props: `value?`, `onChange?`, `onValueChange?(value,e)?`, `label?`, `focus?`, `must?`, `err?` (string|boolean), `category?`, `hood?`, `readonly?`, `topclass?`, `id?`, `type?`, `maxLength?`, `autoComplete?`, plus native input attrs.
+  - `category` formats input: `number`, `decimal`, `+decimal-`, `mobile`, `tax-period`, `bin`, `challan-number`, `echallan-number`.
+
+- `InputGroup` (`@/components/InputGroup`)
+  - Props: `value?`, `onChange?`, `onValueChange?`, `label?`, `focus?`, `must?`, `half?`, `err?`, `category?` (`number|decimal|mobile`), `calcdata?` (readonly right-side value), `hood?`, `placeholder1?`, `topclass?`, plus native input attrs.
+
+- `InputPasswordToggle` (`@/components/InputPasswordToggle`)
+  - Props: `value?`, `onChange?`, `onValueChange?`, `label?`, `focus?`, `must?`, `err?`, `category?`, `hood?`, `readonly?`, `topclass?`, plus native input attrs (component toggles password/text internally).
+
+- `Select` (`@/components/Select`)
+  - Props: `options?` (`{id?,title?,label?,value?,...}[]`), `value?`, `onChange?(value, option)`, `placeholder?` (default `Select...`), `label?`/`title?`, `must?`, `err?`, `parentclass?` (default `""`), `disabled?`, `name?`, `id?`.
+  - Normalizes options (`value ?? id ?? title`, `label ?? title ?? id`).
+
+- `Checkbox` (`@/components/Checkbox`)
+  - Props: `id?`, `label?`, `topclass?`, `onCheckedChange?(checked)?`, plus native checkbox input attrs (`checked`, `disabled`, `onChange`, etc.).
+
+- `Radio` (`@/components/Radio`)
+  - Props: `id?`, `label?`, `topclass?`, plus native radio input attrs (`name`, `checked`, `onChange`, etc.).
+
+- `Switch` (`@/components/Switch`)
+  - Props: `vertical?`, `checked?` (boolean|number), `text?`, `blank?`, `topclass?`, plus native checkbox input attrs.
+
+- `TextArea` (`@/components/TextArea`)
+  - Props: `value?`, `onChange?`, `onValueChange?(value,e)?`, `label?`, `placeholder?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxLength?`, `rows?`, plus native textarea attrs.
+
+- `Datepicker` (`@/components/Datepicker`)
+  - Props: `value?` (`string|number|Date|null`), `onChange?(date|null)`, `label?`, `placeholder?`, `topclass?`, `className?`, `must?`, `err?`, `hood?`, `mode?` (`date|datetime|month|year`, default `date`), `disabled?`, `readOnly?`, `id?`.
+  - Uses `react-datepicker`; keep API/behavior parity with Vue Datepicker intent.
+
+- `Modal` (`@/components/Modal`)
+  - Props: `id` (required), `title?`, `size?` (default `md`), `headerExtra?`, `children?` (body), `footer?`.
+  - Ref handle (`ModalHandle`): `open()`, `close()`. Portals to `#modal-show` when present.
+
+- `Pagebar` (`@/components/Pagebar`)
+  - Props: `title?`, `children?`. Portals into `#pagebar` (falls back to `title`).
+
+- `Refresh` (`@/components/Refresh`)
+  - Props: `children?`. Portals into `#refresh`.
+
+- `Toast` (`@/components/Toast`)
+  - Ref handle (`ToastHandle`): `toastme(msg, bg)`. Portals into `#toast-show`.
+
+- `Spinner` (`@/components/Spinner`)
+  - Props: `size?` (default `3rem`), `text?`, `textsize?`, plus native div attrs.
+
+- `Href` (`@/components/Href`)
+  - Props: `label?`, `icon?`, `to?`, `children?`, plus native anchor attrs. Use for styled anchor actions/links; use router `Link` for internal SPA navigation when appropriate.
 
 ## DataTable
 ### DataTable (`@/components/datatable/index.tsx`)
@@ -22,5 +84,5 @@ Scope: `src/resources/` (React UI). Backend rules remain in the root project `AG
 - Behavior: when `loading` is true or `data` is missing, renders `DataTableSkeleton` (`skeletonRows`/`skeletonCols`). When loaded with no rows, renders an empty-state row (`emptyText` / `empty`).
 
 ## Notes
-- Follow Vue view (`template/views/vue`) as behavior/reference for component parity.
+- Follow `template/views/vue` as behavior/reference for component parity.
 - If a component contract changes, update this file in the same change.

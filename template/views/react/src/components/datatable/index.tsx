@@ -94,7 +94,7 @@ export default function DataTable({
 
   return (
     <div className="card border">
-      <div className={`card-header ${!(removable || searchable || optionable) ? "d-none" : ""}`}>
+      <div className={`card-header pb-0 border-bottom-0 bg-transparent ${!(removable || searchable || optionable) ? "d-none" : ""}`}>
         <div className="row align-items-center gx-1">
           <div className="col-12 col-md-3">
             <SelectOpption isOptions={optionable} option={option} selectedoption={selectedoption} navigate={navigate} />
@@ -102,7 +102,7 @@ export default function DataTable({
           <div className="col-12 col-md-9">
             <div className="gap-2 d-flex align-items-center justify-content-center justify-content-md-end flex-column flex-md-row">
               {extraTools}
-              <div className="d-block">
+              <div className="d-flex align-items-center flex-wrap">
                 {checkedIds.length > 0 && removable && (
                   <div className="me-1 d-inline-block">
                     <Button type="button" className="btn btn-outline-danger" onClick={() => { onRemove?.(checkedIds); setCheckedIds([]); setCheckedAll(false); }}>
@@ -166,7 +166,7 @@ export default function DataTable({
           </table>
         </div>
       </div>
-      <div className={`card-footer ${data?.total <= rows.length ? "d-none" : ""}`}>
+      <div className={`card-footer pt-0 border-top-0 bg-transparent ${data?.total <= rows.length ? "d-none" : ""}`}>
         <Pagination data={data || { current_page: 1, last_page: 1 }} navigate={navigate} />
       </div>
     </div>

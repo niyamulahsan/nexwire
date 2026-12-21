@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type InputHTMLAttributes } from "react";
+import { browserDetect } from "@/plugins/browserDetect";
 
 type InputPasswordCategory = "number" | "decimal" | "mobile" | "tax-period" | "bin" | "challan-number" | string;
 
@@ -15,11 +16,6 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | 
   label?: string;
   topclass?: string;
 };
-
-function isFirefox() {
-  if (typeof navigator === "undefined") return false;
-  return navigator.userAgent.toLowerCase().includes("firefox");
-}
 
 export default function InputPasswordToggle({
   value = "",
@@ -45,7 +41,7 @@ export default function InputPasswordToggle({
 
   const maxCounter = useMemo(() => {
     if (max == null) return "";
-    if (!isFirefox()) return String(max - String(value).length);
+    if (!browserDetect.isFirefox) return String(max - String(value).length);
     return String(max - String(value).length);
   }, [max, value]);
 

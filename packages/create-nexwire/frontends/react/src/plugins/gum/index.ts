@@ -54,7 +54,7 @@ export function useGumRemember<T>(key: string, initial: T) {
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(value));
-    } catch {}
+    } catch { }
   }, [storageKey, value]);
   useEffect(() => {
     if (typeof window === "undefined") return;

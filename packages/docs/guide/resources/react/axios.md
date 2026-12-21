@@ -1,4 +1,4 @@
-# Axios (React)
+# Axios
 
 The React UI uses the same axios plugin contract as Vue: `src/resources/src/plugins/axios.ts`.
 
@@ -9,6 +9,8 @@ import "@/plugins/axios";
 ```
 
 ## Exports
+
+`@/plugins/axios` exports two named clients:
 
 ```ts
 import { axios, http } from "@/plugins/axios";
@@ -21,31 +23,54 @@ import { axios, http } from "@/plugins/axios";
 
 ::: warning Import rule
 Do not import from the `"axios"` package directly in UI code. Import from `@/plugins/axios`.
+The template enforces this with Biome `noRestrictedImports` for `src/resources/src/**` (except `plugins/axios.ts`).
 :::
 
 ## `axios` defaults (app client)
 
 | Setting | Value |
 | --- | --- |
-| `baseURL` | `VITE_API_URL` env var (or Vite proxy setup) |
-| `withCredentials` | `true` |
+| `baseURL` | `VITE_API_URL` env var (empty by default — proxied by Vite to `APP_URL`) |
+| `withCredentials` | `true` (sends cookies cross-origin) |
 | `Accept` | `application/json` |
 | `X-Requested-With` | `XMLHttpRequest` |
 
 ## 401 interceptor (app client)
 
-On `401` (non-auth pages), axios redirects to `/login?redirect=...` so the user returns after login.
+When a response returns `401` and the current page is not an auth page, `axios` redirects to `/login` with a `redirect` query param so the user returns after login.
+
+Auth pages (`/login`, `/register`, `/forget-password`, `/reset-password`, `/verify-email`) are excluded from redirect.
 
 ## Usage
 
+Use `axios` for app API (stores/actions):
+
 ```ts
-import { axios, http } from "@/plugins/axios";
+import { axios } from "@/plugins/axios";
 
-// app API
-const res = await axios.get("/api/users");
-
-// external API
-const publicRes = await http.get("https://api.example.com/data");
+const response = await axios.get("/api/users");
 ```
 
-For shared full details, see [Vue Axios](/guide/resources/vue/axios).
+Use `http` for external APIs (no app base URL/cookies/interceptor):
+
+```ts
+import { http } from "@/plugins/axios";
+
+const res = await http.get("https://api.example.com/public-data");
+```
+
+Use Gum for SPA-style visits/forms when appropriate:
+
+```ts
+const gum = useGum();
+await gum.get("/api/users", { params: { page: 1 } });
+```
+
+## Vue vs React
+
+| Topic | Vue | React |
+| --- | --- | --- |
+| Import | `import { axios, http } from "@/plugins/axios"` | Same |
+| Boot wiring | side-effect import in `main.ts` | side-effect import in `main.tsx` |
+| Typical usage | stores/composables/pages | stores/hooks/pages |
+| Rule | no `"axios"` package import | same |

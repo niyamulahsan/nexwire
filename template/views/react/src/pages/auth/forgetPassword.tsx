@@ -2,34 +2,62 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Button from "@/components/Button";
 import Input from "@/components/Input";
+import { useGum } from "@/plugins/gum";
 import { useAuthStore, type ForgotPayload } from "@/stores/auth";
 import logo from "@/assets/images/logo.png";
 
 export default function ForgetPassword() {
-  const forgotPassword = useAuthStore((s) => s.forgotPassword);
-  const processing = useAuthStore((s) => s.processing);
-  const [email, setEmail] = useState("");
+  const auth = useAuthStore();
   const [message, setMessage] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [isError, setIsError] = useState(false);
+
+  const gum = useGum({ email: "" });
+  const form = (gum as any).form;
 
   const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault(); setErrorMessage(""); setMessage("");
-    try { setMessage(await forgotPassword({ email: email.trim() } as ForgotPayload)); }
-    catch (err: any) { setErrorMessage(err?.message || "Unable to process request"); }
+    e.preventDefault();
+    setMessage("");
+    setIsError(false);
+    await form.postWith({
+      fetcher: (body: any) => auth.forgotPassword(body as ForgotPayload),
+      transform: (data: any) => ({ email: String(data.email || "").trim() }),
+      onSuccess: async (res: any) => {
+        setIsError(false);
+        setMessage(typeof res === "string" ? res : String(res?.data || "If this email exists, a reset link has been sent"));
+        form.reset();
+      },
+      onError: (_errors: any, error: any) => {
+        setIsError(true);
+        setMessage(error instanceof Error ? error.message : "Failed to process request");
+      },
+    });
   };
 
   return (
     <main className="container-fluid d-flex justify-content-center align-items-center vh-100" style={{ width: "24rem" }}>
-      <div className="row"><div className="col-12"><div className="card card-body border-0 bg-transparent">
-        <div className="text-center mb-2"><img src={logo} alt="logo" style={{ maxHeight: 50 }} /><h5 className="text-uppercase mt-2">Forget Password</h5></div>
-        {message ? <p className="text-center alert alert-success py-1 mb-2">{message}</p> : null}
-        {errorMessage ? <p className="text-center alert alert-danger text-danger py-1 mb-2">{errorMessage}</p> : null}
-        <form onSubmit={onSubmit}>
-          <div className="mb-2"><Input type="email" placeholder="Enter your email..." value={email} onChange={(e) => setEmail(e.target.value)} /></div>
-          <Button type="submit" className="btn btn-primary w-100" label="Send reset link" disabled={processing} />
-        </form>
-        <div className="mt-2 text-center"><Link to="/login" className="text-decoration-none">Back to login</Link></div>
-      </div></div></div>
+      <div className="row">
+        <div className="col-12">
+          <div className="card card-body border-0 bg-transparent">
+            <div className="text-center mb-2">
+              <img src={logo} alt="nexwire" style={{ maxHeight: 50 }} />
+              <h5 className="text-uppercase mt-2">Forget Password</h5>
+            </div>
+            {message ? <p className={`text-center alert py-1 mb-2 ${isError ? "alert-danger text-danger" : "alert-success text-success"}`}>{message}</p> : null}
+            <form id="formAuthentication" onSubmit={onSubmit}>
+              <div className="d-flex mb-2">
+                <Input type="email" id="email" value={form.data.email} onChange={(e: any) => form.set("email", e.target.value)} placeholder="Enter your email..." focus />
+                <Button type="submit" label="Link" className="btn btn-primary d-flex flex-shrink-0 flex-nowrap ms-2" icon="bi bi-send" disabled={form.processing} />
+              </div>
+            </form>
+            <div className="text-start">
+              <Link to="/login" className="text-decoration-none">
+                <i className="bi bi-chevron-left"></i>
+                <span>Back to login</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
   );
 }
