@@ -302,7 +302,7 @@ All URLs are printed in the console when the dev server starts:
 - `http://localhost:3000` — API server
 - `http://localhost:3000/api-docs` — API documentation (Scalar)
 - `http://localhost:3000/queues` — BullMQ queue dashboard (auto-enabled when Redis is on)
-- `http://localhost:5173` — Vue 3 UI (hot reload)
+- `http://localhost:5173` — Frontend UI (hot reload, Vue or React)
 
 ### Sidecar Tools
 

@@ -12,7 +12,7 @@ my-project/
 │   ├── middlewares/        # Auth, role middlewares
 │   ├── modules/            # Application modules
 │   ├── providers/          # App-wide provider implementations (auto-imported)
-│   ├── resources/          # Vue 3 UI app
+│   ├── resources/          # Frontend UI app (Vue default, React optional)
 │   ├── storage/            # Uploaded and generated files
 │   ├── types/              # TS global support
 │   └── env.ts              # env validation with zod
@@ -25,7 +25,7 @@ my-project/
 
 - **Framework** — Reusable engine (HTTP, database, Redis, cache, session, queue, events, realtime, scheduler, storage). Lives in `src/framework/`.
 - **Modules** — Your application code. Auto-discovered for routes, jobs, console commands, models, seeders.
-- **Resources** — Vue 3 UI built with Vite.
+- **Resources** — Frontend UI built with Vite (Vue by default, React optional).
 - **Database** — Drizzle schema and migrations, dialect-aware.
 
 ## Sharing Logic Across Modules
@@ -120,7 +120,7 @@ Stack details:
 4. **Queue jobs** — Scans modules and registers `shouldQueue` handlers with BullMQ
 5. **Module routes** — Auto-discovers all route files under `src/modules/*/routes/` and registers them on the app
 6. **BullBoard** — Mounts the BullMQ queue management dashboard
-7. **UI** — If `UI=true` and a production build exists, serves the Vue 3 UI as static files
+7. **UI** — If `UI=true` and a production build exists, serves the built frontend UI (Vue/React) as static files
 
 ### Stage 3 — Server (`server.ts`)
 

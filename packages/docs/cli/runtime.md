@@ -658,7 +658,7 @@ The wordmark is decoration, so it stays out of the way rather than insisting on 
 
 ```text
 Getting started
-  dev                Start API + Vue 3 UI plus optional workers/tools
+  dev                Start API + frontend UI plus optional workers/tools
   serve              Start HTTP server (dist first if built, else src)
 
 Generators - global

@@ -58,7 +58,7 @@ await broadcast(
 
 ### Real world — keeping clients in sync
 
-Server emits with the channel name embedded in the event name (`<channel>.<action>`); the Vue UI listens on `pulse.channel(...)` and registers `.listen(event)` — no custom channel strings to keep in sync:
+Server emits with the channel name embedded in the event name (`<channel>.<action>`); the frontend UI listens on `pulse.channel(...)` and registers `.listen(event)` — no custom channel strings to keep in sync:
 
 ```ts
 // modules/activity/controllers/activity.controller.ts — after a mutation

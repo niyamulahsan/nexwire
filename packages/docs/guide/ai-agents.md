@@ -147,7 +147,7 @@ yourself:
 
 ```bash
 npx tsc -p tsconfig.json --noEmit   # types
-npm run typecheck:ui                # the Vue UI
+npm run typecheck:ui                # the frontend UI (Vue/React)
 npm run lint                        # biome
 npm run test:run                    # vitest
 ```
