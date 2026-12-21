@@ -13,9 +13,9 @@
 // Light mode palette
 $light-palette: (
   // Brand / accent
-  "primary": #0d6efd,
+  "primary": #198754,
   "secondary": #6c757d,
-  "success": #198754,
+  "success": #0d6efd,
   "info": #0dcaf0,
   "warning": #ffc107,
   "danger": #dc3545,
@@ -34,14 +34,17 @@ $light-palette: (
   "link": #0d6efd,
   "link-hover": #212529,
   // #0a58ca
+
+  // Overlay
+  "backdrop": rgba(0, 0, 0, 0.5)
 ) !default;
 
 /// Dark mode palette
 $dark-palette: (
   // Brand / accent
-  "primary": #6ea8fe,
+  "primary": #75b798,
   "secondary": #a7acb1,
-  "success": #75b798,
+  "success": #6ea8fe,
   "info": #6edff6,
   "warning": #ffda6a,
   "danger": #ea868f,
@@ -57,6 +60,9 @@ $dark-palette: (
   // Links
   "link": #6ea8fe,
   "link-hover": #8bb9fe,
+
+  // Overlay
+  "backdrop": rgba(0, 0, 0, 0.6)
 ) !default;
 
 // ------------------------------------------------------------

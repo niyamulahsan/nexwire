@@ -26,6 +26,7 @@ $dark-palette: palette.$dark-palette;
   $muted: map.get($palette, "muted");
   $link: map.get($palette, "link");
   $link-hover: map.get($palette, "link-hover");
+  $backdrop: map.get($palette, "backdrop");
 
   // --- Bootstrap core tokens (picked up by Bootstrap components) ---
   --bs-primary: #{$primary};
@@ -75,12 +76,14 @@ $dark-palette: palette.$dark-palette;
 
   --app-body-bg: #{$body-bg};
   --app-body-color: #{$body-color};
+  --app-text: #{$body-color};
   --app-surface: #{$surface};
   --app-surface-alt: #{$surface-alt};
   --app-border: #{$border};
   --app-muted: #{$muted};
   --app-link: #{$link};
   --app-link-hover: #{$link-hover};
+  --app-backdrop: #{$backdrop};
 }
 
 // Apply light palette by default (and when explicitly set to light).

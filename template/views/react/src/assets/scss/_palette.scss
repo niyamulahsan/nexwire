@@ -13,9 +13,9 @@
 // Light mode palette
 $light-palette: (
   // Brand / accent
-  "primary": #0d6efd,
+  "primary": #198754,
   "secondary": #6c757d,
-  "success": #198754,
+  "success": #0d6efd,
   "info": #0dcaf0,
   "warning": #ffc107,
   "danger": #dc3545,
@@ -25,22 +25,26 @@ $light-palette: (
   "body-color": #212529,
   "surface": #ffffff,
   // #ffffff
-  "surface-alt": #f8f9fa,
+  "surface-alt": #e9e9e9,
   "border": #bdbdbd,
   // #dee2e6
   "muted": #6c757d,
 
   // Links
   "link": #0d6efd,
-  "link-hover": #212529, // #0a58ca
+  "link-hover": #212529,
+  // #0a58ca
+
+  // Overlay
+  "backdrop": rgba(0, 0, 0, 0.5)
 ) !default;
 
 /// Dark mode palette
 $dark-palette: (
   // Brand / accent
-  "primary": #6ea8fe,
+  "primary": #75b798,
   "secondary": #a7acb1,
-  "success": #75b798,
+  "success": #6ea8fe,
   "info": #6edff6,
   "warning": #ffda6a,
   "danger": #ea868f,
@@ -49,13 +53,16 @@ $dark-palette: (
   "body-bg": #121212,
   "body-color": #dee2e6,
   "surface": #1b1b1f,
-  "surface-alt": #343a40,
+  "surface-alt": #292d31,
   "border": #495057,
   "muted": #adb5bd,
 
   // Links
   "link": #6ea8fe,
   "link-hover": #8bb9fe,
+
+  // Overlay
+  "backdrop": rgba(0, 0, 0, 0.6)
 ) !default;
 
 // ------------------------------------------------------------
