@@ -27,6 +27,7 @@
 - **Template/UI (Switch, Vue + React)**: fixed switch label clicks not toggling by wiring `id`/`htmlFor` (with generated fallback id).
 - **Template/UI (React utils)**: replaced direct `"axios"` package import in `helpers/utils.ts` with `@/plugins/axios` app client import.
 - **Template/UI (React routeProgress)**: fixed TypeScript router type to include `state.location.key` for navigation progress subscription.
+- **create-nexwire (React frontend manifest)**: stopped removing backend `lodash-es`/`@types/lodash-es` when scaffolding with `--frontend=react` (lodash-es is required by framework runtime).
 
 ## [4.4.9] - 2026-06-04
 

@@ -7,12 +7,10 @@
     "@unhead/vue",
     "@vitejs/plugin-vue",
     "vue-select",
-    "@vuepic/vue-datepicker",
-    "lodash-es"
+    "@vuepic/vue-datepicker"
   ],
   "removeDevDependencies": [
-    "vue-tsc",
-    "@types/lodash-es"
+    "vue-tsc"
   ],
   "scripts": {
     "build:ui": "npm run typecheck:ui && node src/framework/maker-cli/runtime/build-ui.mjs",
