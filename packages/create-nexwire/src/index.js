@@ -29,8 +29,8 @@ const BACKENDS = [
 const BACKEND_NAMES = BACKENDS.map((b) => b.value);
 
 const FRONTENDS = [
-  { value: "vue", label: "Vue", hint: "Default Vue 3 UI (stable)" },
-  { value: "react", label: "React", hint: "React UI (WIP)" }
+  { value: "vue", label: "Vue", hint: "Default Vue 3 UI" },
+  { value: "react", label: "React", hint: "React UI" }
 ];
 
 const FRONTEND_NAMES = FRONTENDS.map((f) => f.value);
@@ -304,8 +304,8 @@ async function main() {
     console.log("  fastify  Fastify-based HTTP layer and OpenAPI");
     console.log();
     console.log("Frontends:");
-    console.log("  vue      (default) Vue 3 UI (stable)");
-    console.log("  react    React UI (WIP)");
+    console.log("  vue      (default) Vue 3 UI");
+    console.log("  react    React UI");
     console.log();
     console.log("Tip:");
     console.log("  Use '.' to scaffold into the current directory (must be empty).");

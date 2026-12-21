@@ -4,8 +4,8 @@ The React UI lives under `src/resources/` and is served by the framework's Vite 
 
 It uses **React + Vite + React Router + Zustand + Bootstrap 5**.
 
-::: warning Work in progress
-The React view is being aligned with Vue and is used as an alternative frontend base. Some pages/components may still evolve while parity is finalized.
+::: tip React frontend
+React is a supported alternative frontend base in Nexwire (Vue remains the default template). It follows the same backend contract and the same UI component/plugin patterns where applicable.
 :::
 
 ## Project structure
