@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Input from "@/components/Input";
 import { formatCompactNumber } from "@/helpers/nformatter";
 

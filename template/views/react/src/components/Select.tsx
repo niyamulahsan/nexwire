@@ -1,4 +1,4 @@
-﻿type Option = { id?: string | number; title?: string; label?: string; value?: any; [k: string]: any };
+type Option = { id?: string | number; title?: string; label?: string; value?: any; [k: string]: any };
 
 type Props = {
   options?: Option[];

@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.5.2] - 2026-12-21
+
+### Fixed
+- **Template/UI (React scaffold)**: converted React template files saved with UTF-16 BOM/UTF-8 BOM to UTF-8 (notably `pages/dashboard/index.tsx`, which caused Vite/Rolldown scan error `stream did not contain valid UTF-8` in freshly scaffolded React apps). Synced template + `packages/create-nexwire/frontends/react`.
+
+### Changed
+- **Template/UI (React dashboard)**: simplified dashboard page to match Vue's placeholder layout (removed temporary component demo content).
+
 ## [4.5.1] - 2026-12-21
 
 ### Fixed

@@ -1,4 +1,4 @@
-﻿import type { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type Props = { col?: number | string; row?: number | string; extraOption?: ReactNode };
 

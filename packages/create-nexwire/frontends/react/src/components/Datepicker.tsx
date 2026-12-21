@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import ReactDatePickerModule from "react-datepicker";
 
 const ReactDatePicker: any = (ReactDatePickerModule as any).default ?? (ReactDatePickerModule as any);
