@@ -4,6 +4,7 @@
 
 ### Fixed
 - **create-nexwire (React frontend manifest)**: stopped removing backend `lodash-es`/`@types/lodash-es` when scaffolding with `--frontend=react` (lodash-es is required by framework runtime).
+- **Docs/READMEs**: updated root/create-nexwire/engine READMEs and quick-start/architecture/CLI docs to document Vue (default) + React frontend selection and include Fastify where missing.
 
 ## [4.5.0] - 2026-12-21
 

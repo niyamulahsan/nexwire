@@ -28,6 +28,29 @@ nexwire ships that stack **already connected**. Auth reads the database. Enqueue
 
 ## Quick Start
 
+### Choose a backend
+
+When `--engine` is not passed, the CLI asks which backend to scaffold:
+
+```
+Choose a backend:
+❯ Hono      Hono-based HTTP layer and OpenAPI
+  Express   Express-based HTTP layer and OpenAPI
+  Fastify   Fastify-based HTTP layer and OpenAPI
+```
+
+### Choose a frontend
+
+When `--frontend` is not passed, the CLI asks which frontend to scaffold:
+
+```
+Choose a frontend:
+❯ Vue    Default Vue 3 UI
+  React  React UI
+```
+
+Skip prompts with `--engine=...`, `--frontend=...`, or `-y` for defaults.
+
 ### Hono (default)
 
 ```bash
@@ -92,10 +115,10 @@ All examples use `npm` as the default. nexwire works with any major package mana
 
 nexwire runs on **Node.js** or **Bun** — pick whichever fits your deployment:
 
-| Runtime     | Minimum version | Notes                                                                 |
-| ----------- | --------------- | --------------------------------------------------------------------- |
-| **Node.js** | `>= 22`         | Default. Uses `node` in Dockerfile. Required by Fastify.              |
-| **Bun**     | `>= 1.3`        | Hono and Express only. Pass `--runtime=bun` to deploy:init.           |
+| Runtime     | Minimum version | Notes                                                       |
+| ----------- | --------------- | ----------------------------------------------------------- |
+| **Node.js** | `>= 22`         | Default. Uses `node` in Dockerfile. Required by Fastify.    |
+| **Bun**     | `>= 1.3`        | Hono and Express only. Pass `--runtime=bun` to deploy:init. |
 
 ## Demo
 
@@ -126,7 +149,7 @@ Real recordings from a freshly scaffolded project — no mockups, no staging dat
 | **Scheduler**       | Cron-based task scheduling with distributed Redis lock                                                                                        |
 | **Storage**         | Local disk or S3-compatible (AWS S3, R2, MinIO, DigitalOcean Spaces)                                                                          |
 | **Notifications**   | Database-persisted notifications with broadcast + mail delivery                                                                               |
-| **Frontend**        | Vue 3 (default) or React SPA — Vite, Bootstrap 5, realtime Pulse plugin; Vue uses Pinia/Vue Router, React uses Zustand/React Router             |
+| **Frontend**        | Vue 3 (default) or React SPA — Vite, Bootstrap 5, realtime Pulse plugin; Vue uses Pinia/Vue Router, React uses Zustand/React Router           |
 | **Security**        | CSP, HSTS, X-Frame headers — configured in one place, toggled per environment                                                                 |
 | **Reliability**     | Circuit breakers for Redis, mail, and S3 with auto-fallback; startup config validation                                                        |
 | **CLI**             | `maker` command for code generation, migrations, runtime, and deploy                                                                          |

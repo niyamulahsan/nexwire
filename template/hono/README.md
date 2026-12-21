@@ -22,7 +22,7 @@
 
 ---
 
-nexwire is a batteries-included TypeScript framework that combines modular backends (Hono, Express) with Drizzle ORM, BullMQ, Socket.IO, Redis, and a Vue 3 SPA frontend — all scaffolded with a single command and deployed with Docker Compose.
+nexwire is a batteries-included TypeScript framework that combines modular backends (Hono, Express, Fastify) with Drizzle ORM, BullMQ, Socket.IO, Redis, and a Vue/React frontend — all scaffolded with a single command and deployed with Docker Compose.
 
 ## Quick Start
 
@@ -46,9 +46,21 @@ npm run maker db:migrate --seed
 npm run maker dev
 ```
 
-Your API is live at `http://localhost:3000`, Scalar docs at `/api-docs`, and the Vue frontend at `http://localhost:5173`.
+### Fastify
 
-Requires **Node.js >= 22.12** or **Bun >= 1.3**.
+```bash
+npm create nexwire@latest my-app -- --engine=fastify
+cd my-app
+npm install
+npm run maker db:migrate --seed
+npm run maker dev
+```
+
+Pick frontend during scaffold with `--frontend=vue` (default) or `--frontend=react` (example: `npm create nexwire@latest my-app -- --engine=fastify --frontend=react`).
+
+Your API is live at `http://localhost:3000`, Scalar docs at `/api-docs`, and the frontend dev server at `http://localhost:5173`.
+
+Requires **Node.js >= 22.12**. Hono and Express also support **Bun >= 1.3**; Fastify is Node-only.
 
 ### Current directory
 
@@ -57,6 +69,8 @@ Scaffold directly into the current directory:
 ```bash
 npm create nexwire@latest .
 npm create nexwire@latest . -- --engine=express
+npm create nexwire@latest . -- --engine=fastify
+npm create nexwire@latest . -- --engine=fastify --frontend=react
 ```
 
 Works with any package manager: `pnpm`, `yarn`, or `bun`.
@@ -110,7 +124,7 @@ src/
 ├── framework/          # Reusable engine (HTTP, auth, queue, cache, etc.)
 ├── modules/            # Application modules (auto-discovered)
 ├── middlewares/        # Auth & role guards
-├── resources/          # Vue 3 SPA frontend
+├── resources/          # Frontend SPA (Vue default, React optional)
 └── storage/            # Uploaded files & logs
 ```
 
