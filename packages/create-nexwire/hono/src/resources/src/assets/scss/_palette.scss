@@ -19,6 +19,8 @@ $light-palette: (
   "info": #0dcaf0,
   "warning": #ffc107,
   "danger": #dc3545,
+  "light": #f8f9fa,
+  "dark": #212529,
 
   // Surfaces & text
   "body-bg": #f5f5f9,
@@ -34,7 +36,9 @@ $light-palette: (
   "link": #0d6efd,
   "link-hover": #212529,
   // #0a58ca
-) !default;
+  // Overlay
+  "backdrop": rgba(0, 0, 0, 0.5),
+  ) !default;
 
 /// Dark mode palette
 $dark-palette: (
@@ -45,6 +49,8 @@ $dark-palette: (
   "info": #6edff6,
   "warning": #ffda6a,
   "danger": #ea868f,
+  "light": #e9ecef,
+  "dark": #0f1011,
 
   // Surfaces & text
   "body-bg": #121212,
@@ -57,7 +63,10 @@ $dark-palette: (
   // Links
   "link": #6ea8fe,
   "link-hover": #8bb9fe,
-) !default;
+
+  // Overlay
+  "backdrop": rgba(0, 0, 0, 0.6),
+  ) !default;
 
 // ------------------------------------------------------------
 // Optional preset example (uncomment & assign to use):

@@ -19,6 +19,7 @@ interface FetchPack {
   data?: string | null;
   params?: AnyRecord;
   mapFn?: (x: AnyRecord) => AnyRecord;
+  rows?: AnyRecord[];
   option?: ((value: unknown) => void | Promise<void>) | Array<(value: unknown) => void | Promise<void>>;
   reset?: boolean;
   reload?: boolean;
@@ -230,20 +231,23 @@ const fetchedDropdown = async (search: string, pack: FetchPack | null = null) =>
   // log once (don't call axios twice)
   // console.log('GET', pack.url, { params: pack.params ? { ...pack.params, ...param } : param });
 
-  if (!url || !data) {
+  let rows: AnyRecord[] = [];
+  if (url && data) {
+    let key: any;
+    try {
+      key = await axios.get(url, { params: params ? { ...params, ...param } : param });
+    } catch {
+      return; // failed to fetch (e.g. cascade with missing parent)
+    }
+    const payload = key.data[data as string] as AnyRecord;
+    fieldData.value = payload;
+    rows = Array.isArray((payload as { data?: unknown }).data) ? (payload as { data: AnyRecord[] }).data : [];
+  } else if (Array.isArray(pack?.rows)) {
+    fieldData.value = { data: pack.rows };
+    rows = pack.rows;
+  } else {
     return;
   }
-
-  let key: any;
-  try {
-    key = await axios.get(url, { params: params ? { ...params, ...param } : param });
-  } catch {
-    return; // failed to fetch (e.g. cascade with missing parent)
-  }
-  const payload = key.data[data as string] as AnyRecord;
-
-  fieldData.value = payload;
-  const rows = Array.isArray((payload as { data?: unknown }).data) ? (payload as { data: AnyRecord[] }).data : [];
 
   const options = rows.map((dt) => (dt == null ? null : mapFn(dt))).filter((opt): opt is AnyRecord => opt != null);
 

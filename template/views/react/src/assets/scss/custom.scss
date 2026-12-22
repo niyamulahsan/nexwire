@@ -1,19 +1,19 @@
 @use "sass:map";
 @use "./palette" as palette;
 
-@use "bootstrap/scss/bootstrap" as * with (
-  $primary: map.get(palette.$light-palette, "primary"),
+@use "bootstrap/scss/bootstrap" as * with ($primary: map.get(palette.$light-palette, "primary"),
   $secondary: map.get(palette.$light-palette, "secondary"),
   $success: map.get(palette.$light-palette, "success"),
   $info: map.get(palette.$light-palette, "info"),
   $warning: map.get(palette.$light-palette, "warning"),
   $danger: map.get(palette.$light-palette, "danger"),
+  $light: map.get(palette.$light-palette, "light"),
+  $dark: map.get(palette.$light-palette, "dark"),
   $body-bg: map.get(palette.$light-palette, "body-bg"),
   $body-color: map.get(palette.$light-palette, "body-color"),
   $border-color: map.get(palette.$light-palette, "border"),
   $link-color: map.get(palette.$light-palette, "link"),
-  $link-hover-color: map.get(palette.$light-palette, "link-hover")
-);
+  $link-hover-color: map.get(palette.$light-palette, "link-hover"));
 
 @use "./theme";
 @use "./fonts";
@@ -24,38 +24,3 @@
 @use "./print";
 
 @include print.styles($spacers);
-
-/* component parity (TextArea/Switch) */
-.form-floating {
-  label {
-    top: -1px;
-    left: 1px;
-  }
-
-  textarea:focus + label,
-  textarea:not(:placeholder-shown) + label {
-    top: -6px;
-  }
-}
-
-.placeholder-label {
-  color: #cccccc !important;
-}
-
-.must {
-  width: 4px;
-  height: 4px;
-  margin-left: 2px;
-  margin-top: 5px;
-}
-
-.max {
-  font-size: 0.6rem;
-}
-
-.indicator {
-  width: 4px;
-  height: 4px;
-  margin-left: 2px;
-  margin-top: 5px;
-}

@@ -37,7 +37,7 @@ Use these components as-is (do not replace with raw HTML/third-party widgets unl
   - Props: `value?`, `onChange?`, `onValueChange?`, `label?`, `focus?`, `must?`, `half?`, `err?`, `category?` (`number|decimal|mobile`), `calcdata?` (readonly right-side value), `hood?`, `placeholder1?`, `topclass?`, plus native input attrs.
 
 - `InputPasswordToggle` (`@/components/InputPasswordToggle`)
-  - Props: `value?`, `onChange?`, `onValueChange?`, `label?`, `focus?`, `must?`, `err?`, `category?`, `hood?`, `readonly?`, `topclass?`, plus native input attrs (component toggles password/text internally).
+  - Props: `value?`, `onChange?`, `onValueChange?(value)?`, `label?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxLength?`, plus native input attrs (component toggles password/text internally).
 
 - `Select` (`@/components/Select`)
   - Props: `options?` (`{id?,title?,label?,value?,...}[]`), `value?`, `onChange?(value, option)`, `placeholder?` (default `Select...`), `label?`/`title?`, `must?`, `err?`, `parentclass?` (default `""`), `disabled?`, `name?`, `id?`.

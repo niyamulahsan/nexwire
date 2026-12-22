@@ -89,17 +89,27 @@ ul.dropdown-menu {
 
       & .vs__selected {
         color: var(--app-body-color);
+        margin-top: 0;
+        padding-top: 2px;
+        padding-bottom: 2px;
       }
 
       & .vs__search {
+        margin-top: 0;
+        padding-top: 2px;
+        padding-bottom: 2px;
         &::placeholder {
           color: color-mix(in srgb, var(--app-muted) 35%, #cdcdcd 35%);
         }
       }
     }
 
-    & .vs__actions > .vs__clear svg {
-      height: 14px;
+    & .vs__actions {
+      padding-top: 2px;
+      padding-bottom: 2px;
+      > .vs__clear svg {
+        height: 13px;
+      }
     }
   }
 

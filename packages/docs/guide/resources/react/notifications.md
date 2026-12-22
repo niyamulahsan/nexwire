@@ -95,7 +95,7 @@ export default function NotificationBell() {
     <div className="btn-group order-3">
       <button type="button" className="nav-btn position-relative" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="notifications">
         <i className="bi bi-bell"></i>
-        {unread > 0 && <span className="badge bg-danger notification-badge position-absolute" style={{ top: "7.5%", right: "7.5%" }}>{unread > 99 ? "99+" : unread}</span>}
+        {unread > 0 && <span className="badge bg-danger notification-badge position-absolute top-0 right-0">{unread > 99 ? "99+" : unread}</span>}
       </button>
       <div className="dropdown-menu notification-dropdown p-0">
         <div className="dropdown-header d-flex align-items-center justify-content-between px-3 py-2">

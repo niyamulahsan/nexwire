@@ -18,6 +18,8 @@ $dark-palette: palette.$dark-palette;
   $info: map.get($palette, "info");
   $warning: map.get($palette, "warning");
   $danger: map.get($palette, "danger");
+  $light: map.get($palette, "light");
+  $dark: map.get($palette, "dark");
   $body-bg: map.get($palette, "body-bg");
   $body-color: map.get($palette, "body-color");
   $surface: map.get($palette, "surface");
@@ -26,6 +28,7 @@ $dark-palette: palette.$dark-palette;
   $muted: map.get($palette, "muted");
   $link: map.get($palette, "link");
   $link-hover: map.get($palette, "link-hover");
+  $backdrop: map.get($palette, "backdrop");
 
   // --- Bootstrap core tokens (picked up by Bootstrap components) ---
   --bs-primary: #{$primary};
@@ -40,6 +43,10 @@ $dark-palette: palette.$dark-palette;
   --bs-warning-rgb: #{to-rgb($warning)};
   --bs-danger: #{$danger};
   --bs-danger-rgb: #{to-rgb($danger)};
+  --bs-light: #{$light};
+  --bs-light-rgb: #{to-rgb($light)};
+  --bs-dark: #{$dark};
+  --bs-dark-rgb: #{to-rgb($dark)};
 
   --bs-body-bg: #{$body-bg};
   --bs-body-bg-rgb: #{to-rgb($body-bg)};
@@ -72,15 +79,19 @@ $dark-palette: palette.$dark-palette;
   --app-info: #{$info};
   --app-warning: #{$warning};
   --app-danger: #{$danger};
+  --app-light: #{$light};
+  --app-dark: #{$dark};
 
   --app-body-bg: #{$body-bg};
   --app-body-color: #{$body-color};
+  --app-text: #{$body-color};
   --app-surface: #{$surface};
   --app-surface-alt: #{$surface-alt};
   --app-border: #{$border};
   --app-muted: #{$muted};
   --app-link: #{$link};
   --app-link-hover: #{$link-hover};
+  --app-backdrop: #{$backdrop};
 }
 
 // Apply light palette by default (and when explicitly set to light).
@@ -94,4 +105,35 @@ $dark-palette: palette.$dark-palette;
 [data-bs-theme="dark"] {
   @include emit-theme($dark-palette);
   color-scheme: dark;
+
+  // Bootstrap compiles .btn-dark/.btn-light from SCSS at build time, so the
+  // runtime --bs-dark/--bs-light CSS vars above don't restyle the button
+  // variants. Override them here so they stay visible in dark mode.
+  .btn-dark {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--app-dark);
+    --bs-btn-border-color: color-mix(in srgb, var(--app-dark), white 15%);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: color-mix(in srgb, var(--app-dark), white 10%);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--app-dark), white 25%);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: color-mix(in srgb, var(--app-dark), white 15%);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--app-dark), white 30%);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--app-dark);
+    --bs-btn-disabled-border-color: color-mix(in srgb, var(--app-dark), white 15%);
+  }
+
+  .btn-outline-dark {
+    --bs-btn-color: var(--app-body-color);
+    --bs-btn-border-color: color-mix(in srgb, var(--app-dark), white 25%);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--app-dark);
+    --bs-btn-hover-border-color: var(--app-dark);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: color-mix(in srgb, var(--app-dark), white 10%);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--app-dark), white 10%);
+    --bs-btn-disabled-color: var(--app-body-color);
+    --bs-btn-disabled-border-color: color-mix(in srgb, var(--app-dark), white 25%);
+  }
 }

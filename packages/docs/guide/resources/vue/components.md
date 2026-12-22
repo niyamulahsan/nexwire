@@ -93,7 +93,7 @@ Common attrs passed via `$attrs`: `id`, `label`, `type`, `placeholder`, `maxleng
 
 `src/resources/src/components/InputPasswordToggle.vue`
 
-Password input with visibility toggle. Supports the same formatting categories as `Input` (except `+decimal-`).
+Password input with visibility toggle.
 
 ```vue
 <InputPasswordToggle
@@ -109,15 +109,14 @@ Password input with visibility toggle. Supports the same formatting categories a
 
 ### Props
 
-| Prop         | Type                          | Default | Description               |
-| ------------ | ----------------------------- | ------- | ------------------------- |
-| `modelValue` | `string \| number`            | `""`    | Input value (`v-model`)   |
-| `focus`      | `boolean`                     | -       | Focus on mount            |
-| `must`       | `boolean`                     | -       | Required marker           |
-| `err`        | `string \| boolean`           | `false` | Error text                |
-| `category`   | `string`                      | -       | Input formatting category |
-| `hood`       | `string \| boolean \| number` | -       | Hint text                 |
-| `readonly`   | `boolean`                     | -       | Readonly input            |
+| Prop         | Type                | Default | Description             |
+| ------------ | ------------------- | ------- | ----------------------- |
+| `modelValue` | `string \| number`  | `""`    | Input value (`v-model`) |
+| `focus`      | `boolean`           | -       | Focus on mount          |
+| `must`       | `boolean`           | -       | Required marker         |
+| `err`        | `string \| boolean` | `false` | Error text              |
+
+Also supports common input attrs passed through (e.g. `id`, `label`, `topclass`, `placeholder`, `maxlength`, `autocomplete`, `disabled`).
 
 ---
 

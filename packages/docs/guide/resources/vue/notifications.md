@@ -23,8 +23,7 @@ Create `src/resources/src/components/NotificationBell.vue`:
       <i class="bi bi-bell"></i>
       <span
         v-if="unread > 0"
-        class="badge bg-danger notification-badge position-absolute"
-        style="top:7.5%; right: 7.5%;"
+        class="badge bg-danger notification-badge position-absolute top-0 right-0"
         >{{ unread > 99 ? "99+" : unread }}</span
       >
     </button>

@@ -67,7 +67,9 @@ ul.dropdown-menu {
 //   --vs-controls-color: var(--app-muted);
 //   background: var(--app-body-bg);
 //   border-radius: 5px;
-//   transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+//   transition:
+//     border-color 0.15s ease-in-out,
+//     box-shadow 0.15s ease-in-out;
 
 //   & .vs__dropdown-toggle {
 //     border-color: var(--app-border);
@@ -83,9 +85,15 @@ ul.dropdown-menu {
 
 //       & .vs__selected {
 //         color: var(--app-body-color);
+//         margin-top: 0;
+//         padding-top: 2px;
+//         padding-bottom: 2px;
 //       }
 
 //       & .vs__search {
+//         margin-top: 0;
+//         padding-top: 2px;
+//         padding-bottom: 2px;
 //         &::placeholder {
 //           color: color-mix(in srgb, var(--app-muted) 35%, #cdcdcd 35%);
 //         }
@@ -93,27 +101,10 @@ ul.dropdown-menu {
 //     }
 
 //     & .vs__actions {
-//       display: flex;
-//       align-items: center;
-//       padding: 0 8px 0 3px;
-//       gap: 4px;
-
-//       & .vs__clear,
-//       & .vs__open-indicator {
-//         display: inline-flex;
-//         align-items: center;
-//         justify-content: center;
-//         color: var(--app-muted);
-//       }
-
-//       & .vs__clear svg {
-//         height: 14px;
-//         width: 14px;
-//       }
-
-//       & .vs__open-indicator svg {
-//         width: 14px;
-//         height: 10px;
+//       padding-top: 2px;
+//       padding-bottom: 2px;
+//       > .vs__clear svg {
+//         height: 13px;
 //       }
 //     }
 //   }
@@ -128,7 +119,6 @@ ul.dropdown-menu {
 //     left: auto !important;
 
 //     li {
-
 //       &.vs__dropdown-option--highlight,
 //       &:hover {
 //         color: var(--app-link-hover);
@@ -138,7 +128,6 @@ ul.dropdown-menu {
 //   }
 
 //   &.vs--disabled {
-
 //     & .vs__selected-options,
 //     & .vs__dropdown-toggle,
 //     & .vs__clear,

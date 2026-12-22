@@ -67,12 +67,18 @@ Key props: `value`, `onChange/onValueChange`, `calcdata`, `placeholder1`, `half`
 
 ```tsx
 <InputPasswordToggle
+  id="password"
   label="Password"
+  topclass="mb-3"
   value={form.data.password}
   onChange={(e) => form.set("password", e.target.value)}
-  err={form.errors.password}
+  err={form.errors?.password}
+  must
+  focus
 />
 ```
+
+Key props: `id`, `label`, `topclass`, `value` (`string|number`), `onChange`, `onValueChange(value)`, `must`, `err`, `maxLength`, `focus`, plus normal input attributes (`placeholder`, `autoComplete`, etc.).
 
 ## Select
 

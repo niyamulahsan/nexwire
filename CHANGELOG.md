@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.5.5] - 2026-12-22
+
+### Fixed
+- **Template/UI (Vue/React)**: fixed broken styles and component issues across views/engine resources (SCSS/theme/base/palette/custom + Select/InputPasswordToggle), kept in sync across engines.
+- **Template/UI (React InputPasswordToggle)**: aligned React `InputPasswordToggle` with Vue shape and added `focus` support.
+- **Docs/AGENTS**: updated Vue/React InputPasswordToggle docs and UI AGENTS to match actual component props/shape.
+
 ## [4.5.4] - 2026-12-22
 
 ### Fixed

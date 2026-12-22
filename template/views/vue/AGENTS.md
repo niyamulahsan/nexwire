@@ -30,8 +30,8 @@ Scope: `src/resources/` (Vue UI). Backend rules remain in the root project `AGEN
 - Behavior: category-based formatting/masking.
 
 ### InputPasswordToggle (`@/components/InputPasswordToggle.vue`)
-- Props: `modelValue?: string|number`, `focus?: boolean`, `must?: boolean`, `err?: string|boolean`, `category?: string`, `hood?: string|boolean|number`, `readonly?: boolean`.
-- Attrs used: `id`, `label`, `topclass`, `maxlength`, `type`, etc.
+- Props: `modelValue?: string|number`, `focus?: boolean`, `must?: boolean`, `err?: string|boolean`.
+- Attrs used: `id`, `label`, `topclass`, `maxlength`, etc.
 - Emits: `update:modelValue`.
 
 ### InputGroup (`@/components/InputGroup.vue`)
