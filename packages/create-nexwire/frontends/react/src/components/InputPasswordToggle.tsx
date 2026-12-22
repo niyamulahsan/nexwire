@@ -42,15 +42,12 @@ export default function InputPasswordToggle({
   }, [focus]);
 
   return (
-    <div className={topclass}>
+    <div className={`${topclass} nex-input-password-toggle`.trim()}>
       <div className="position-relative">
         <label htmlFor={inputId} className={`d-flex align-items-center mb-1 ${label ? "" : "d-none"}`.trim()}>
           <div className="position-relative">
             <span className="text-capitalize">{label}</span>
-            <span
-              className={`position-absolute text-danger rounded-circle bg-danger must ${must ? "" : "d-none"}`.trim()}
-              style={{ width: 4, height: 4, marginLeft: 2, marginTop: 5 }}
-            ></span>
+            <span className={`position-absolute text-danger rounded-circle bg-danger must ${must ? "" : "d-none"}`.trim()}></span>
           </div>
         </label>
 
@@ -80,10 +77,7 @@ export default function InputPasswordToggle({
               <i className={showPassword ? "bi bi-eye" : "bi bi-eye-slash"}></i>
             </button>
           </div>
-          <div
-            className={`position-absolute bottom-0 end-0 max text-muted ${max != null ? "" : "d-none"}`.trim()}
-            style={{ fontSize: "0.6rem", zIndex: 5, paddingRight: "2.75rem" }}
-          >
+          <div className={`position-absolute bottom-0 end-0 max text-muted ${max != null ? "" : "d-none"}`.trim()}>
             {maxCounter}
           </div>
         </div>

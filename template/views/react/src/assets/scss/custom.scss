@@ -21,6 +21,7 @@
 @use "./layout";
 @use "./scrollbar";
 @use "./datatable";
+@use "./input-password-toggle";
 @use "./print";
 
 @include print.styles($spacers);

@@ -1,5 +1,10 @@
 # Changelog
 
+## [4.5.6] - 2026-12-22
+
+### Fixed
+- **Template/UI (React InputPasswordToggle)**: moved InputPasswordToggle styles to assets SCSS partial (`_input-password-toggle.scss`) and imported via `custom.scss` (synced template + create-nexwire frontend).
+
 ## [4.5.5] - 2026-12-22
 
 ### Fixed
