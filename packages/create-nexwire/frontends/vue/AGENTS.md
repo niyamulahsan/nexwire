@@ -11,10 +11,10 @@ Scope: `src/resources/` (Vue UI). Backend rules remain in the root project `AGEN
 - Keep behavior unchanged when refactoring; prefer typed props/emits/expose.
 
 ## Plugins (use as-is)
-- `@/plugins/axios` — exports `{ axios, http }`. Use `axios` for app API (baseURL/credentials/401 redirect). Use `http` for external APIs (clean instance). Never import `"axios"` package directly.
-- `@/plugins/gum` — `useGum()` for visit/reload and `useGum(defaults).form` for form submit/validation/errors/processing.
-- `@/plugins/dialog` — `dialog.alert/confirm/prompt`.
-- `@/plugins/pulse` — socket channel wrapper (`pulse.channel(name).listen(event, cb)`, cleanup with `stopListening`).
+- `@/plugins/axios`  --  exports `{ axios, http }`. Use `axios` for app API (baseURL/credentials/401 redirect). Use `http` for external APIs (clean instance). Never import `"axios"` package directly.
+- `@/plugins/gum`  --  `useGum()` for visit/reload and `useGum(defaults).form` for form submit/validation/errors/processing.
+- `@/plugins/dialog`  --  `dialog.alert/confirm/prompt`.
+- `@/plugins/pulse`  --  socket channel wrapper (`pulse.channel(name).listen(event, cb)`, cleanup with `stopListening`).
 
 ## Component Contracts (exact)
 
@@ -118,7 +118,7 @@ Scope: `src/resources/` (Vue UI). Backend rules remain in the root project `AGEN
 The UI is Vue 3 + Pinia + Vue Router under `src/resources/`. Here `@/` is
 `src/resources/src/`.
 
-Reuse the shipped kit ΓÇö never hand-roll a control it already provides:
+Reuse the shipped kit  --  never hand-roll a control it already provides:
 
 | Need        | Component                                                                                                                        |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -144,7 +144,7 @@ Guest pages go under `authlayout` with `meta: { guestOnly: true }`. Set the tab
 title with `useHead({ title: "Posts" })` and the in-app header with
 `<Pagebar title="Posts" />`.
 
-Canonical form submit ΓÇö the page owns the form and submits it to a store action
+Canonical form submit  --  the page owns the form and submits it to a store action
 through the matching `*With` helper:
 
 ```vue
@@ -172,7 +172,7 @@ const onSubmit = () =>
   carries server validation errors (`:err="form.errors.email"`), `form.processing`
   disables submit, and `form.reset("password")` clears one field (no argument
   clears the form).
-- `useGum()` with no defaults has no `form` ΓÇö use `gum.postWith({ fetcher })` /
+- `useGum()` with no defaults has no `form`  --  use `gum.postWith({ fetcher })` /
   `gum.getWith(...)` for a request with no form.
 
 Never:
@@ -182,8 +182,8 @@ Never:
 - Call axios from a page. A page calls a store action through
   `form.postWith` / `putWith` / `patchWith` / `deleteWith`, or
   `gum.postWith` / `getWith` for a visit with no form.
-- Put a pure function in a component. Pure ΓåÆ `@/helpers/`; shared reactive state
-  ΓåÆ `@/composables/`.
+- Put a pure function in a component. Pure -> `@/helpers/`; shared reactive state
+  -> `@/composables/`.
 - Add a global plugin without registering it in `main.ts`.
 
 Full Gum surface: https://niyamulahsan.github.io/nexwire/guide/resources/gum
@@ -228,11 +228,11 @@ export const useCollectionStore = defineStore("collection", () => {
 
 Never:
 
-- Call `fetch` from a store. Use the shared axios instance ΓÇö `@/plugins/axios`
+- Call `fetch` from a store. Use the shared axios instance  --  `@/plugins/axios`
   holds the app config (base URL, `withCredentials`, `X-Requested-With`, the 401
   redirect) and is loaded once in `main.ts`.
 - Put request logic in a page.
-- Return the raw axios response from an action. Return what the page consumes ΓÇö
+- Return the raw axios response from an action. Return what the page consumes  -- 
   `response.data.data` for a list, `response.data.message` for a write.
 - Skip the loading flag on a list fetch.
 
@@ -353,8 +353,8 @@ Rules:
   store call.
 - `DataTable` needs all three of `data`, `search` and `option`, and renders its
   slots. `data` must be the paginator's object
-  (`{ data, current_page, last_page, per_page, total, path }`) ΓÇö never a bare
-  array ΓÇö because the component reads `data.path`, `data.current_page` and
+  (`{ data, current_page, last_page, per_page, total, path }`)  --  never a bare
+  array  --  because the component reads `data.path`, `data.current_page` and
   `data.per_page` to drive its search, page-size select and pagination. `option`
   is the page-size list. The page never builds rows.
 - The `DataTable`'s built-in search, page-size select and pagination **preserve
@@ -362,11 +362,11 @@ Rules:
   `:filters` prop last, so filters in the URL survive a search or a page change.
   **Prefer fetcher mode** whenever the page has a store action:
   `:fetcher="store.index"` calls the store through `gum.getWith` and still pushes
-  the URL, so the table owns its own fetches ΓÇö give the page a single `onMounted`
+  the URL, so the table owns its own fetches  --  give the page a single `onMounted`
   load and do **not** also `watch(route.query)`, or each navigation fetches twice.
   Fall back to **URL mode** (the default, no `:fetcher`) only when there is no
   store action: it calls `gum.get(..., { skipFetch: true })` to rewrite the query
-  and relies on the page's `watch(() => route.query, ...)` to re-fetch ΓÇö pass
+  and relies on the page's `watch(() => route.query, ...)` to re-fetch  --  pass
   `search` down so the footer reuses it.
 - Both modes keep the reader in place on a page click (`preserveScroll: true`),
   and the router does not scroll to the top on a same-path query change. Do not
@@ -379,8 +379,8 @@ Never:
 - Import a store inside a table/form/modal child.
 - Pass an entire store object (`:store="store"`) into a child.
 - Type a handler prop as `Function` or `any`.
-- Re-emit an event the page handles unchanged ΓÇö that is what a function prop is for.
-- Pass `:fetcher` to `DataTable` and keep a `watch(route.query)` on the page ΓÇö both
+- Re-emit an event the page handles unchanged  --  that is what a function prop is for.
+- Pass `:fetcher` to `DataTable` and keep a `watch(route.query)` on the page  --  both
   fetch, so each navigation fires twice.
 
 

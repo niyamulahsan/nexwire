@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.6.0] - 2026-12-25
+
+### Added
+- **Scaffolder/Frontend (Preact option)**: added `preact` as a selectable frontend in `create-nexwire` (`--frontend=preact`) and bundled the Preact frontend template (`packages/create-nexwire/frontends/preact`).
+- **Docs (Preact UI)**: added Preact UI docs (`packages/docs/guide/resources/preact/*`), added Preact to docs navigation, and updated quick-start/home docs to list Vue/React/Preact frontend choices.
+
+### Changed
+- **Template/UI (React/Preact DataTable parity)**: aligned React/Preact DataTable behavior with Vue (`loop` data support, `tbody(row, index)` alias alongside `renderRow`, empty-state row rendering, lodash-es debounced search, and size changes without forcing `page=1`); synced template and scaffolder frontend copies.
+- **Template/Preact cleanup**: removed Preact test artifacts (audit-log page/route/sidebar entry and dashboard backup) and restored the base Preact dashboard page to match the React template.
+- **Docs/AGENTS**: updated React/Preact DataTable docs and frontend AGENTS notes to match the current component contract.
+
+### Fixed
+- **Template/UI (React/Preact DataTable typing)**: fixed `loop` prop handling/type narrowing for `false | Row[]`.
+- **Template/UI (Preact sidebar active state)**: fixed active menu detection to use pathname (not full URL with query params), so active state remains correct on paginated/search URL changes.
+
 ## [4.5.6] - 2026-12-22
 
 ### Fixed

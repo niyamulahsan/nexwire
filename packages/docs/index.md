@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "nexwire"
   text: "Full-stack TypeScript Framework"
-  tagline: Hono, Express or Fastify API + Vue/React UI + Drizzle ORM + Redis services
+  tagline: Hono, Express or Fastify API + Vue/React/Preact UI + Drizzle ORM + Redis services
   image:
     src: /nexwire-logo.png
     alt: nexwire
@@ -21,8 +21,8 @@ features:
     title: Hono, Express & Fastify API
     details: Triple-engine HTTP server — Hono (default), Express, or native Fastify — with Zod OpenAPI validation and middleware/hook support.
   - icon: 🖼️
-    title: Vue / React UI
-    details: Choose Vue 3 (default) or React during scaffold. Both use Vite + Bootstrap 5 and share the same backend contract.
+    title: Vue / React / Preact UI
+    details: Choose Vue 3 (default), React, or Preact during scaffold. All use Vite + Bootstrap 5 and share the same backend contract.
   - icon: 🗄️
     title: Drizzle ORM
     details: Type-safe database access with auto-generated schema for SQLite, MySQL, and PostgreSQL.

@@ -17,7 +17,7 @@ export default function SelectOpption({ navigate, isOptions = true, option = [],
         onChange={(e) => {
           const target = e.target as HTMLSelectElement;
           const val = target.options[target.selectedIndex]?.value;
-          navigate({ page: 1, size: val });
+          navigate({ size: val });
         }}
       >
         {option.map((val, i) => (

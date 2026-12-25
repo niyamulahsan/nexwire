@@ -1,0 +1,39 @@
+{
+  "name": "nexwire-preact-view",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "build:ui": "npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "luxon": "^3.7.2",
+    "preact": "^11.3.0",
+    "preact-iso": "^2.12.2",
+    "react-datepicker": "^7.6.0",
+    "sass": "^1.109.0",
+    "socket.io-client": "^4.8.4",
+    "lodash-es": "^4.18.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.7",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/bootstrap": "^5.2.11",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3",
+    "@types/lodash-es": "^4.17.12"
+  }
+}

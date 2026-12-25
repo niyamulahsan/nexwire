@@ -61,15 +61,15 @@ async function handleLogin() {
 
 ```
 src/resources/src/pages/
-├── auth/
-│   ├── login.vue
-│   ├── register.vue
-│   ├── forgetPassword.vue
-│   ├── resetPassword.vue
-│   └── verifyEmail.vue
-├── dashboard/
-│   └── index.vue
-└── (your feature pages)
+|-- auth/
+|   |-- login.vue
+|   |-- register.vue
+|   |-- forgetPassword.vue
+|   |-- resetPassword.vue
+|   -- verifyEmail.vue
+|-- dashboard/
+|   -- index.vue
+-- (your feature pages)
 ```
 
 Each feature area gets its own subdirectory under `pages/` with an `index.vue` as the main entry.

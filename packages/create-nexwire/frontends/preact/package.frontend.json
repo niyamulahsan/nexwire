@@ -1,0 +1,39 @@
+{
+  "frontend": "preact",
+  "removeDependencies": [
+    "vue",
+    "vue-router",
+    "pinia",
+    "@unhead/vue",
+    "@vitejs/plugin-vue",
+    "vue-select",
+    "@vuepic/vue-datepicker"
+  ],
+  "removeDevDependencies": [
+    "vue-tsc"
+  ],
+  "scripts": {
+    "build:ui": "npm run typecheck:ui && node src/framework/maker-cli/runtime/build-ui.mjs",
+    "typecheck:ui": "tsc --noEmit -p src/resources/tsconfig.json"
+  },
+  "dependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@preact/signals": "^2.12.0",
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "luxon": "^3.7.2",
+    "preact": "^11.3.0",
+    "preact-iso": "^2.12.2",
+    "react-datepicker": "^7.6.0",
+    "sass": "^1.109.0",
+    "socket.io-client": "^4.8.4",
+    "vite": "^8.4.3"
+  },
+  "devDependencies": {
+    "@types/bootstrap": "^5.2.11",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^25.9.9",
+    "typescript": "^6.0.3"
+  }
+}

@@ -154,7 +154,7 @@ export default function PostsPage() {
             search={params.search}
             option={[10, 25, 50]}
             onRemove={remove}
-            onNavigate={(q) => load({ page: Number(q.page || 1), size: Number(q.size || 10), search: String(q.search || "") })}
+            fetcher={(q) => load({ page: Number(q.page || 1), size: Number(q.size || 10), search: String(q.search || "") })}
             thead={<><th>Title</th><th>Status</th><th>Created</th></>}
             renderRow={(td: Row) => (<><td>{td.title}</td><td>{td.status}</td><td>{td.created_at}</td></>)}
           />
@@ -174,7 +174,7 @@ export default function PostsPage() {
 | Route/query | `useRoute()` / `useRouter()`, watch `route.query` | `useNavigate()`, `useParams()`, `useSearchParams()` (or Gum remember/get) |
 | Realtime | `onMounted/onUnmounted` + `pulse.channel().listen()` | `useEffect` + `pulse.channel().listen()` + cleanup return |
 | Forms | `v-model` + `useGum(defaults).form` (reactive) | `value` + `form.set(...)` + `useGum(defaults).form` (hook state) |
-| DataTable slots/props | `#thead` / `#tbody="{ td }"` slots | `thead` / `renderRow(row)` props |
+| DataTable slots/props | `#thead` / `#tbody="{ td }"` slots | `thead` / `tbody(row,i)` or `renderRow(row,i)` props (also `customhead`/`custombody`) |
 | Page title | `useHead({ title })` / router title patterns | `document.title = ...` (or `@unhead/react` where used) |
 
 ::: tip

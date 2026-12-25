@@ -1,21 +1,26 @@
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+﻿import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Button from "@/components/Button";
 import Checkbox from "@/components/Checkbox";
 import Input from "@/components/Input";
+import { debounce } from "lodash-es";
+import { useGum } from "@/plugins/gum";
 import DataTableSkeleton from "./DataTableSkeleton";
 import Pagination from "./Pagination";
 import SelectOpption from "./SelectOpption";
 
-type Row = { id: string | number; [k: string]: any };
+type Row = { id: string | number;[k: string]: any };
 type Props = {
   data: any;
   search?: string;
+  loop?: Row[] | false;
   option?: Array<string | number>;
   removable?: boolean;
   countable?: boolean;
   searchable?: boolean;
   optionable?: boolean;
   disabled?: boolean;
+  filters?: Record<string, unknown>;
   loading?: boolean;
   skeletonRows?: number | string;
   skeletonCols?: number | string;
@@ -23,10 +28,12 @@ type Props = {
   emptyColspan?: number | string;
   empty?: ReactNode;
   thead?: ReactNode;
-  renderRow: (row: Row, index: number) => ReactNode;
+  customhead?: ReactNode;
+  tbody?: (row: Row, index: number) => ReactNode;
+  custombody?: ReactNode;
+  renderRow?: (row: Row, index: number) => ReactNode;
   onRemove?: (ids: Array<string | number>) => void;
   fetcher?: (params: Record<string, unknown>) => Promise<any> | any;
-  onNavigate?: (query: Record<string, unknown>) => void;
   extra?: ReactNode;
   extraTools?: ReactNode;
 };
@@ -34,12 +41,14 @@ type Props = {
 export default function DataTable({
   data,
   search = "",
-  option = [10, 25, 50],
+  loop = false,
+  option = [],
   removable = true,
   countable = true,
   searchable = true,
   optionable = true,
   disabled = false,
+  filters = {},
   loading = false,
   skeletonRows = 5,
   skeletonCols = 4,
@@ -47,18 +56,24 @@ export default function DataTable({
   emptyColspan,
   empty,
   thead,
+  customhead,
+  tbody,
+  custombody,
   renderRow,
   onRemove,
   fetcher,
-  onNavigate,
   extra,
   extraTools
 }: Props) {
+  const gum = useGum();
+  const location = useLocation();
   const [checkedAll, setCheckedAll] = useState(false);
   const [checkedIds, setCheckedIds] = useState<Array<string | number>>([]);
   const [searchdata, setSearchdata] = useState(search || "");
-  const rows: Row[] = data?.data || [];
-  const selectedoption = option.find((x) => Number(x) === Number(data?.per_page)) ?? option[0];
+  // Use loop if provided and not false, otherwise use data.data
+  const rows: Row[] = loop ? loop : (data?.data ?? []);
+  const selectedoption = option.find((x) => Number(x) === Number(data?.per_page));
+  const renderRowFn = renderRow ?? tbody;
 
   useEffect(() => {
     setSearchdata(search || "");
@@ -69,7 +84,8 @@ export default function DataTable({
 
   const computedEmptyColspan = useMemo(() => {
     if (emptyColspan != null) return Number(emptyColspan);
-    return (removable ? 1 : 0) + (countable ? 1 : 0) + Number(skeletonCols || 1);
+    const base = (removable ? 1 : 0) + (countable ? 1 : 0);
+    return base + Number(skeletonCols || 1);
   }, [emptyColspan, removable, countable, skeletonCols]);
 
   if (loading || !data) {
@@ -77,23 +93,58 @@ export default function DataTable({
   }
 
   const navigate = (overrides: { page?: number; size?: string | number; search?: string } = {}) => {
-    const query = {
-      page: overrides.page ?? data?.current_page ?? 1,
+    const routeQuery = Object.fromEntries(new URLSearchParams(location.search));
+    const query: Record<string, unknown> = {
+      ...routeQuery,
+      page: overrides.page ?? data?.current_page,
       size: overrides.size ?? selectedoption,
-      search: overrides.search ?? searchdata
+      search: overrides.search ?? searchdata,
+      ...filters
     };
-    if (fetcher) return fetcher(query);
-    onNavigate?.(query);
+
+    if (fetcher) {
+      return (gum as any).getWith({
+        fetcher: () => fetcher(query),
+        query,
+        routePath: location.pathname,
+        preserveState: true,
+        preserveScroll: true
+      });
+    }
+
+    return (gum as any).get(location.pathname, {
+      query,
+      routePath: location.pathname,
+      preserveState: true,
+      preserveScroll: true,
+      skipFetch: true
+    });
   };
 
+  const searchMe = debounce(() => {
+    const isSearching = !!searchdata && searchdata.trim() !== "";
+    navigate({ page: isSearching ? 1 : data?.current_page, search: searchdata });
+  }, 500);
+
   const toggleAll = () => {
-    if (!checkedAll) setCheckedIds(rows.map((r) => r.id));
-    else setCheckedIds([]);
-    setCheckedAll(!checkedAll);
+    if (!checkedAll) {
+      const next = [...checkedIds];
+      rows.forEach((dt) => {
+        if (!next.includes(dt.id)) next.push(dt.id);
+      });
+      setCheckedIds(next);
+    } else {
+      setCheckedIds([]);
+    }
   };
 
   const toggleOne = (id: string | number) => {
     setCheckedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const remove = () => {
+    onRemove?.(checkedIds);
+    setCheckedAll(false);
   };
 
   return (
@@ -108,42 +159,30 @@ export default function DataTable({
               {extraTools}
               <div className="d-flex align-items-center flex-wrap">
                 {checkedIds.length > 0 && removable && (
-                  <div className="me-1 d-inline-block">
-                    <Button
-                      type="button"
-                      className="btn btn-outline-danger"
-                      onClick={() => {
-                        onRemove?.(checkedIds);
-                        setCheckedIds([]);
-                        setCheckedAll(false);
-                      }}
-                    >
+                  <div className="me-1">
+                    <Button type="button" className="btn btn-outline-danger" onClick={remove}>
                       <i className="bi bi-trash"></i>
                     </Button>
                   </div>
                 )}
-                {searchable && (
-                  <div className="d-flex align-items-center">
-                    <Button
-                      className="btn btn-outline-secondary rounded-0 rounded-start"
-                      type="button"
-                      onClick={() => navigate({ page: 1, search: searchdata })}
-                    >
-                      <i className="bi bi-search"></i>
-                    </Button>
-                    <Input
-                      value={searchdata}
-                      type="text"
-                      className="w-auto rounded-0 rounded-end"
-                      topclass="mb-0"
-                      placeholder="Search..."
-                      onChange={(e) => setSearchdata(e.target.value)}
-                      onKeyUp={(e: any) => {
-                        if (e.key === "Enter" || e.key === "Backspace" || e.key === "Delete") navigate({ page: 1, search: e.target.value });
-                      }}
-                    />
-                  </div>
-                )}
+                <div className={searchable ? "d-flex align-items-center" : "d-none"}>
+                  <Button className="btn btn-outline-secondary rounded-0 rounded-start" type="button" onClick={searchMe}>
+                    <i className="bi bi-search"></i>
+                  </Button>
+                  <Input
+                    value={searchdata}
+                    type="text"
+                    className="w-auto rounded-0 rounded-end"
+                    topclass="mb-0"
+                    placeholder="Search..."
+                    onChange={(e: any) => {
+                      setSearchdata(e.target.value);
+                    }}
+                    onKeyUp={(e: any) => {
+                      if (e.key === "Enter" || e.key === "Backspace" || e.key === "Delete") searchMe();
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -153,45 +192,53 @@ export default function DataTable({
         {extra}
         <div className="table-responsive">
           <table className="table table-bordered table-striped border-custom table-sm align-middle m-0 datatable no-shrink-table">
-            <thead>
-              <tr>
-                <th className={`align-middle ${!removable || !data?.current_page ? "d-none" : ""}`}>
-                  <Checkbox topclass="ms-2" checked={checkedAll} disabled={disabled} onChange={toggleAll} />
-                </th>
-                <th className={`text-center align-middle ${!countable ? "d-none" : ""}`}>#</th>
-                {thead}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.length > 0 ? (
-                rows.map((dt, i) => (
-                  <tr key={`${dt.id}-${i}`}>
-                    <td className={`align-middle ${!removable || !data?.current_page ? "d-none" : ""}`}>
-                      <Checkbox
-                        topclass="ms-2"
-                        checked={checkedIds.includes(dt.id)}
-                        disabled={disabled}
-                        onChange={() => toggleOne(dt.id)}
-                      />
-                    </td>
-                    <td className={`text-center align-middle ${!countable ? "d-none" : ""}`}>
-                      {data?.current_page ? data.per_page * (data.current_page - 1) + (i + 1) : i + 1}
-                    </td>
-                    {renderRow(dt, i)}
-                  </tr>
-                ))
-              ) : (
+            {customhead ? (
+              customhead
+            ) : (
+              <thead>
                 <tr>
-                  <td colSpan={computedEmptyColspan} className="text-center text-muted py-3">
-                    {empty ?? emptyText}
-                  </td>
+                  <th className={`align-middle ${!removable || !data?.current_page ? "d-none" : ""}`}>
+                    <Checkbox topclass="ms-2" checked={checkedAll} disabled={disabled} onChange={toggleAll} />
+                  </th>
+                  <th className={`text-center align-middle ${!countable ? "d-none" : ""}`}>#</th>
+                  {thead}
                 </tr>
-              )}
-            </tbody>
+              </thead>
+            )}
+            {custombody ? (
+              custombody
+            ) : (
+              <tbody>
+                {rows.length > 0 ? (
+                  rows.map((dt, i) => (
+                    <tr key={`${dt.id}-${i}`}>
+                      <td className={`align-middle ${!removable || !data?.current_page ? "d-none" : ""}`}>
+                        <Checkbox
+                          topclass="ms-2"
+                          checked={checkedIds.includes(dt.id)}
+                          disabled={disabled}
+                          onChange={() => toggleOne(dt.id)}
+                        />
+                      </td>
+                      <td className={`text-center align-middle ${!countable ? "d-none" : ""}`}>
+                        {data?.current_page ? data.per_page * (data.current_page - 1) + (i + 1) : i + 1}
+                      </td>
+                      {renderRowFn ? renderRowFn(dt, i) : null}
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={computedEmptyColspan} className="text-center text-muted py-3">
+                      {empty ?? emptyText}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            )}
           </table>
         </div>
       </div>
-      <div className={`card-footer pt-0 border-top-0 bg-transparent ${data?.total <= rows.length ? "d-none" : ""}`}>
+      <div className={`card-footer pt-0 border-top-0 bg-transparent ${!data || data.total <= (data?.data?.length || 0) ? "d-none" : ""}`}>
         <Pagination data={data || { current_page: 1, last_page: 1 }} navigate={navigate} />
       </div>
     </div>

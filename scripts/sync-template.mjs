@@ -251,6 +251,7 @@ for (const [name, cfg] of Object.entries(ENGINES)) {
 const frontends = {
   react: { src: join(ROOT, "template", "views", "react"), dest: join(PKG, "frontends", "react") },
   vue: { src: join(ROOT, "template", "views", "vue"), dest: join(PKG, "frontends", "vue") },
+  preact: { src: join(ROOT, "template", "views", "preact"), dest: join(PKG, "frontends", "preact") },
 };
 for (const [name, cfg] of Object.entries(frontends)) {
   syncFrontend(name, cfg.src, cfg.dest);

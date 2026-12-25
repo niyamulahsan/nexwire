@@ -30,7 +30,8 @@ const BACKEND_NAMES = BACKENDS.map((b) => b.value);
 
 const FRONTENDS = [
   { value: "vue", label: "Vue", hint: "Default Vue 3 UI" },
-  { value: "react", label: "React", hint: "React UI" }
+  { value: "react", label: "React", hint: "React UI" },
+  { value: "preact", label: "Preact", hint: "Preact UI" }
 ];
 
 const FRONTEND_NAMES = FRONTENDS.map((f) => f.value);
@@ -287,14 +288,14 @@ async function main() {
     console.log(`create-nexwire v${version}`);
     console.log();
     console.log("Usage:");
-    console.log("  npm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
-    console.log("  pnpm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
-    console.log("  bun create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
-    console.log("  npx create-nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react>] [--yes]");
+    console.log("  npm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact>] [--yes]");
+    console.log("  pnpm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact>] [--yes]");
+    console.log("  bun create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact>] [--yes]");
+    console.log("  npx create-nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact>] [--yes]");
     console.log();
     console.log("Options:");
     console.log("  --engine=<hono|express|fastify>  Backend to scaffold. Asked interactively when omitted.");
-    console.log("  --frontend=<vue|react>           Frontend to scaffold. Asked interactively when omitted.");
+    console.log("  --frontend=<vue|react|preact>    Frontend to scaffold. Asked interactively when omitted.");
     console.log("  -y, --yes                        Skip prompts and accept defaults (requires a project name).");
     console.log("  -h, --help                       Show this help.");
     console.log();
@@ -306,6 +307,7 @@ async function main() {
     console.log("Frontends:");
     console.log("  vue      (default) Vue 3 UI");
     console.log("  react    React UI");
+    console.log("  preact   Preact UI");
     console.log();
     console.log("Tip:");
     console.log("  Use '.' to scaffold into the current directory (must be empty).");
@@ -326,7 +328,7 @@ async function main() {
   }
 
   if (frontendArg === undefined && args.includes("--frontend")) {
-    console.error('Error: Missing value for --frontend. Use --frontend=vue or --frontend=react.');
+    console.error('Error: Missing value for --frontend. Use --frontend=vue, --frontend=react, or --frontend=preact.');
     process.exit(1);
   }
 

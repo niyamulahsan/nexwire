@@ -163,26 +163,31 @@ toast.current?.toastme("Saved", "success");
   data={users}
   search={params.search}
   option={[10, 25, 50]}
+  filters={{ status: "active" }}
   loading={loading}
-  onNavigate={(q) => load(q)}
+  fetcher={userStore.index}
   onRemove={(ids) => remove(ids)}
   thead={<><th>Name</th><th>Email</th></>}
   renderRow={(row) => (<><td>{row.name}</td><td>{row.email}</td></>)}
 />
 ```
 
-Key props: `data`, `search`, `option`, `removable/countable/searchable/optionable`, `disabled`, `loading`, `skeletonRows`, `skeletonCols`, `emptyText`, `emptyColspan`, `empty`, `thead`, `renderRow(row,index)`, `onRemove(ids)`, `fetcher` or `onNavigate`, `extra`, `extraTools`.
+Key props: `data`, `search`, `loop`, `option` (default `[]`), `removable/countable/searchable/optionable`, `disabled`, `filters`, `fetcher`, `loading`, `skeletonRows`, `skeletonCols`, `emptyText`, `emptyColspan`, `empty`, `thead`, `customhead`, `tbody(row,index)` / `renderRow(row,index)`, `custombody`, `extra`, `extraTools`, `onRemove(ids)`.
 
 Behavior:
 - `loading` or missing `data` => skeleton table
-- loaded but empty rows => empty-state row
+- loaded but empty rows => empty-state row (`empty` or `emptyText`)
+- `loop` overrides `data.data` rows when provided
+- built-in search/page-size/pagination preserve URL query and merge `filters` last
+- with `fetcher`, DataTable calls the fetcher via `gum.getWith` and syncs the URL (don't also `watch` the route query in the page)
+- without `fetcher`, DataTable updates the URL via `gum.get(..., { skipFetch: true })` and the page watches the query
 
 ## Vue vs React
 
 | Topic | Vue | React |
 | --- | --- | --- |
 | Value binding | `v-model` | `value` + `onChange` / `onValueChange` |
-| Slots | named/scoped slots (`#thead`, `#tbody`) | props/children (`thead`, `renderRow`, `children`) |
+| Slots | named/scoped slots (`#thead`, `#tbody`) | props/children (`thead`, `tbody`/`renderRow`, `children`) |
 | Modal/Toast control | template refs / exposed methods | `useRef<ModalHandle/ToastHandle>()` |
 | Datepicker lib | `@vuepic/vue-datepicker` | `react-datepicker` (same mode/prop intent) |
-| DataTable row render | slot | `renderRow(row, index)` function |
+| DataTable row render | slot (`#tbody="{ td }"`) | `renderRow(row, index)` / `tbody(row, index)` function |

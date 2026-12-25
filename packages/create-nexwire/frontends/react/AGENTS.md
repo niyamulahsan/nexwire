@@ -11,10 +11,10 @@ Scope: `src/resources/` (React UI). Backend rules remain in the root project `AG
 - Keep behavior unchanged when refactoring; prefer typed props.
 
 ## Plugins (same role as Vue)
-- `@/plugins/axios` — same as Vue: exports `{ axios, http }`. Use `axios` for app API, `http` for clean external requests.
-- `@/plugins/gum` — same core/pattern as Vue (`core.ts` + framework wrapper). Use `useGum()` for visit/reload and `useGum(defaults).form` for form submit/validation/errors/processing. React form is hook-state based (use `form.data`, `form.set(field, value)`, `form.errors`, `form.processing`, `form.reset(...)`, `form.postWith/putWith/patchWith/deleteWith`).
-- `@/plugins/pulse` — same core/API as Vue (`core.ts` + wrapper; core is shared). Use `pulse.channel(name).listen(event, cb)` and cleanup with `stopListening` / `pulse.leave(...)`.
-- `@/plugins/dialog` — `dialog.alert/confirm/prompt`.
+- `@/plugins/axios`  --  same as Vue: exports `{ axios, http }`. Use `axios` for app API, `http` for clean external requests.
+- `@/plugins/gum`  --  same core/pattern as Vue (`core.ts` + framework wrapper). Use `useGum()` for visit/reload and `useGum(defaults).form` for form submit/validation/errors/processing. React form is hook-state based (use `form.data`, `form.set(field, value)`, `form.errors`, `form.processing`, `form.reset(...)`, `form.postWith/putWith/patchWith/deleteWith`).
+- `@/plugins/pulse`  --  same core/API as Vue (`core.ts` + wrapper; core is shared). Use `pulse.channel(name).listen(event, cb)` and cleanup with `stopListening` / `pulse.leave(...)`.
+- `@/plugins/dialog`  --  `dialog.alert/confirm/prompt`.
 
 ## React usage notes
 - Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `onChange={(e) => form.set("email", e.target.value)}`.
@@ -80,8 +80,9 @@ Use these components as-is (do not replace with raw HTML/third-party widgets unl
 
 ## DataTable
 ### DataTable (`@/components/datatable/index.tsx`)
-- Props: `data` (required), `search?`, `option?` (default `[10,25,50]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `loading?: boolean` (default `false`), `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`, `empty?` (ReactNode), `thead`, `renderRow(row,index)`, `onRemove(ids)`, `fetcher?`, `onNavigate?`, `extra?`, `extraTools?`.
-- Behavior: when `loading` is true or `data` is missing, renders `DataTableSkeleton` (`skeletonRows`/`skeletonCols`). When loaded with no rows, renders an empty-state row (`emptyText` / `empty`).
+- Props: `data` (required), `search?`, `loop?: Row[] | false`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?: Record<string, unknown>`, `fetcher?: (params) => Promise<any> | any`, `loading?: boolean` (default `false`), `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`, `empty?` (ReactNode), `thead?`, `customhead?`, `tbody?(row,index)` / `renderRow?(row,index)`, `custombody?`, `extra?`, `extraTools?`, `onRemove?(ids)`.
+- Behavior: when `loading` is true or `data` is missing, renders `DataTableSkeleton`. When loaded with no rows, renders an empty-state row (`empty` or `emptyText`). `loop` overrides `data.data` rows when provided (array).
+- Navigation: built-in search/page-size/pagination preserve URL query and merge `filters` last. With `fetcher`, calls fetcher via `gum.getWith` and syncs URL (do not also watch route query in page). Without `fetcher`, updates URL via `gum.get(..., { skipFetch: true })` and the page watches the query.
 
 ## Notes
 - Follow `template/views/vue` as behavior/reference for component parity.

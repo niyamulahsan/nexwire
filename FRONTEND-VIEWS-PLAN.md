@@ -16,7 +16,6 @@ Target CLI flow:
    - Preact
    - Svelte
    - Solid
-   - Qwik
 
 ## Current State
 - Engine templates live in `template/express`, `template/hono`, `template/fastify`.
@@ -43,7 +42,6 @@ template/
     preact/
     svelte/
     solid/
-    qwik/
 ```
 
 Each `template/views/<frontend>/` should contain frontend-specific payload:
