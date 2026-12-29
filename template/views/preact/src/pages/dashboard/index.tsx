@@ -1,9 +1,11 @@
-﻿import { useEffect } from "preact/hooks";
+import { useEffect } from "preact/hooks";
 import Pagebar from "@/components/Pagebar";
 import "./index.scss";
 
 export default function Dashboard() {
-  useEffect(() => { document.title = "Dashboard | nexwire"; }, []);
+  useEffect(() => {
+    document.title = "Dashboard | nexwire";
+  }, []);
 
   return (
     <>

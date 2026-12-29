@@ -587,8 +587,8 @@ import DataTable from "@/components/datatable/index.vue";
 | `filters`    | `Record<string, unknown>` | `{}`  | Extra query params merged into every navigation (win over `page`/`size`/`search`)       |
 | `fetcher`    | `(params) => Promise<unknown>` | - | Store-owned fetch. When set, the controls call it and keep the URL in sync              |
 | `loading`    | `boolean`              | `false`  | Show built-in skeleton while data is loading                                           |
-| `skeletonRows` | `number \| string`   | `5`      | Skeleton row count (when `loading=true`)                                               |
-| `skeletonCols` | `number \| string`   | `4`      | Skeleton column count (when `loading=true`)                                            |
+| `skeletonRows` | `number \| string`   | `5`      | Skeleton row count (initial load)                                               |
+| `skeletonCols` | `number \| string`   | `4`      | Skeleton column count (initial load)                                            |
 | `emptyText`  | `string`               | `"No records found."` | Empty-state text when loaded but no rows                                  |
 | `emptyColspan` | `number \| string`   | auto     | Colspan for empty row (`removable + countable + skeletonCols` by default)              |
 
@@ -722,13 +722,15 @@ watch(
 ```
 
 > Do **not** combine `:fetcher` with `watch(route.query)` - both fetch, so every click fires two requests. With `:fetcher`, drop the watcher and load the first page once (`onMounted`).
+>
+> **Fetcher rule:** `fetcher(params)` should do the actual data request (e.g. `axios.get(...)` / store method) and return the data. Do **not** call `gum.get/getWith` inside the fetcher — DataTable already handles gum navigation/query sync.
 
 **URL mode** is the fallback when the page has no store action: the controls rewrite the URL and your `watch(() => route.query, ...)` does the fetching.
 
 ### Key points
 
 - **Pass all three: `data`, `search` and `option`.**
-- **Use `loading` for skeleton state** (`:loading="!data"` is the common pattern).
+- **Skeleton is automatic**: DataTable shows skeleton only when `data` is missing (`!data`) on initial load.
 - **Empty state is built in** when loaded but `data.data` is empty (`emptyText` / `#empty` slot).
 - **Search, page size and pagination preserve the URL query.**
 - **No sort functionality.** Sort server-side if needed.

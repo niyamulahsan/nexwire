@@ -1,0 +1,40 @@
+{
+  "name": "nexwire-solid-view",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "build:ui": "npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "dependencies": {
+    "@solidjs/meta": "^2.0.0",
+    "@solidjs/router": "^2.0.1",
+    "axios": "^1.22.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "lodash-es": "^4.18.1",
+    "luxon": "^3.7.2",
+    "socket.io-client": "^4.8.4",
+    "solid-js": "^2.0.6",
+    "@solidjs/web": "^2.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.7",
+    "@types/bootstrap": "^5.2.11",
+    "@types/lodash-es": "^4.17.12",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "sass": "^1.109.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/babel-plugin": "^2.0.0"
+  }
+}

@@ -9,6 +9,7 @@ import Register from "@/pages/auth/register";
 import ResetPassword from "@/pages/auth/resetPassword";
 import VerifyEmail from "@/pages/auth/verifyEmail";
 import Dashboard from "@/pages/dashboard/index";
+import NotFound from "@/pages/NotFound";
 import { RouteProgress } from "@/plugins/routeProgress";
 import { authInitialized, bootstrapAuth, isAuthenticated } from "@/stores/auth";
 
@@ -86,7 +87,7 @@ export function AppRouter() {
         <Route path="/forget-password" component={() => <GuestPage page="forget-password" />} />
         <Route path="/reset-password" component={() => <GuestPage page="reset-password" />} />
         <Route path="/verify-email" component={() => <GuestPage page="verify-email" />} />
-        <Route default component={() => <GuestPage page="login" />} />
+        <Route default component={NotFound} />
       </Router>
     </LocationProvider>
   );

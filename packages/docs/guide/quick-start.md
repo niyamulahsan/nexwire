@@ -73,13 +73,13 @@ See [Routing](/guide/routing) for how the engines differ, and [Fastify Engine](/
 
 ### Choosing a frontend
 
-When `--frontend` is not passed, `create-nexwire` asks which frontend to scaffold -- **Vue** (default), **React**, or **Preact**:
+When `--frontend` is not passed, `create-nexwire` asks which frontend to scaffold -- **Vue** (default), **React**, **Preact**, or **Solid**:
 
 ```
 Choose a frontend:
   > Vue     Default Vue 3 UI
     React   React UI
-    Preact  Preact UI
+    Preact  Preact UI\n    Solid   SolidJS UI
 ```
 
 To skip the question and pick one directly, pass `--frontend`:

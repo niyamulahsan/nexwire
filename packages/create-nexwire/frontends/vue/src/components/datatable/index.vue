@@ -1,7 +1,7 @@
 <!-- ./src/resources/src/components/datatable/index.vue -->
 
 <template>
-  <DataTableSkeleton v-if="props.loading || !props.data" :row="props.skeletonRows" :col="props.skeletonCols" />
+  <DataTableSkeleton v-if="!props.data" :row="props.skeletonRows" :col="props.skeletonCols" />
   <div v-else class="card border">
     <div
       class="card-header pb-0 border-bottom-0 bg-transparent"

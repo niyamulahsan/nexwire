@@ -26,7 +26,6 @@
     "preact": "^11.3.0",
     "preact-iso": "^2.12.2",
     "react-datepicker": "^7.6.0",
-    "sass": "^1.109.0",
     "socket.io-client": "^4.8.4",
     "vite": "^8.4.3"
   },
@@ -34,6 +33,7 @@
     "@types/bootstrap": "^5.2.11",
     "@types/luxon": "^3.7.6",
     "@types/node": "^25.9.9",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "sass": "^1.109.0"
   }
 }

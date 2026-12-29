@@ -172,15 +172,17 @@ toast.current?.toastme("Saved", "success");
 />
 ```
 
-Key props: `data`, `search`, `loop`, `option` (default `[]`), `removable/countable/searchable/optionable`, `disabled`, `filters`, `fetcher`, `loading`, `skeletonRows`, `skeletonCols`, `emptyText`, `emptyColspan`, `empty`, `thead`, `customhead`, `tbody(row,index)` / `renderRow(row,index)`, `custombody`, `extra`, `extraTools`, `onRemove(ids)`.
+Key props: `data`, `search`, `loop`, `option` (default `[]`), `removable/countable/searchable/optionable`, `disabled`, `filters`, `fetcher`, `skeletonRows`, `skeletonCols`, `emptyText`, `emptyColspan`, `empty`, `thead`, `customhead`, `tbody(row,index)` / `renderRow(row,index)`, `custombody`, `extra`, `extraTools`, `onRemove(ids)`.
 
 Behavior:
-- `loading` or missing `data` => skeleton table
+- missing `data` (initial load) => skeleton table
 - loaded but empty rows => empty-state row (`empty` or `emptyText`)
 - `loop` overrides `data.data` rows when provided
 - built-in search/page-size/pagination preserve URL query and merge `filters` last
 - with `fetcher`, DataTable calls the fetcher via `gum.getWith` and syncs the URL (don't also `watch` the route query in the page)
 - without `fetcher`, DataTable updates the URL via `gum.get(..., { skipFetch: true })` and the page watches the query
+
+**Fetcher rule:** when using DataTable, `fetcher(params)` should do the actual data request (e.g. `axios.get(...)` / store method) and return the data. Do **not** call `gum.get/getWith` inside the fetcher — DataTable already handles gum navigation/query sync.
 
 ## Vue vs React
 

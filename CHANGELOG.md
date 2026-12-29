@@ -4,6 +4,9 @@
 
 ### Added
 - **Scaffolder/Frontend (Preact option)**: added `preact` as a selectable frontend in `create-nexwire` (`--frontend=preact`) and bundled the Preact frontend template (`packages/create-nexwire/frontends/preact`).
+- **Template/Frontend (Solid 2 baseline)**: added native Solid 2 frontend template (`template/views/solid`, `solid-js@2` + `@solidjs/router@2`) and bundled scaffolder frontend (`packages/create-nexwire/frontends/solid`).
+- **Template/Frontend (Svelte 5 baseline)**: added native Svelte 5 frontend template (`template/views/svelte`, runes + `sv-router`) with gum/route-progress bindings and core UI components.
+- **Template/UI (NotFound pages)**: added NotFound pages and catch-all routes for Vue/React/Preact/Solid/Svelte template frontends.
 - **Docs (Preact UI)**: added Preact UI docs (`packages/docs/guide/resources/preact/*`), added Preact to docs navigation, and updated quick-start/home docs to list Vue/React/Preact frontend choices.
 
 ### Changed
@@ -14,6 +17,10 @@
 ### Fixed
 - **Template/UI (React/Preact DataTable typing)**: fixed `loop` prop handling/type narrowing for `false | Row[]`.
 - **Template/UI (Preact sidebar active state)**: fixed active menu detection to use pathname (not full URL with query params), so active state remains correct on paginated/search URL changes.
+- **Template/UI (Textarea floating label)**: fixed missing `placeholder=" "` on React/Preact/Solid/Vue TextArea components so Bootstrap floating labels animate correctly (template + scaffolder synced).
+- **Template/UI (React/Preact Modal loop)**: fixed audit-log modal ref/state loop by using stable `useRef` modal handles and stable `useImperativeHandle` deps.
+- **Template/UI (Solid Pagebar/Refresh)**: fixed portal target lookup to mount-time signal (`createEffect`/Solid 2) so pagebar/refresh render correctly after hard reload.
+- **Template/UI (Preact className)**: normalized touched Preact components to React-style `className` prop handling.
 
 ## [4.5.6] - 2026-12-22
 

@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="container-fluid">
       <div className="row">
         <div className="col-12 col-sm-6 text-center text-sm-start order-last order-sm-first">
-          Ac nexwire {startYear} - {currentYear} ©{" "}
+          © nexwire {startYear} - {currentYear} ❤️
           <a href="https://github.com/niyamulahsan" target="_blank" className="text-decoration-none" rel="noreferrer">
             niYam
           </a>

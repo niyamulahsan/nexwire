@@ -1,16 +1,16 @@
-﻿import type { ComponentChildren } from "preact";
+import { debounce } from "lodash-es";
+import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import Button from "@/components/Button";
 import Checkbox from "@/components/Checkbox";
 import Input from "@/components/Input";
-import { debounce } from "lodash-es";
 import { useGum } from "@/plugins/gum";
 import DataTableSkeleton from "./DataTableSkeleton";
 import Pagination from "./Pagination";
 import SelectOpption from "./SelectOpption";
 
-type Row = { id: string | number;[k: string]: any };
+type Row = { id: string | number; [k: string]: any };
 type Props = {
   data: any;
   search?: string;
@@ -22,7 +22,6 @@ type Props = {
   optionable?: boolean;
   disabled?: boolean;
   filters?: Record<string, unknown>;
-  loading?: boolean;
   skeletonRows?: number | string;
   skeletonCols?: number | string;
   emptyText?: string;
@@ -50,7 +49,6 @@ export default function DataTable({
   optionable = true,
   disabled = false,
   filters = {},
-  loading = false,
   skeletonRows = 5,
   skeletonCols = 4,
   emptyText = "No records found.",
@@ -89,7 +87,7 @@ export default function DataTable({
     return base + Number(skeletonCols || 1);
   }, [emptyColspan, removable, countable, skeletonCols]);
 
-  if (loading || !data) {
+  if (!data) {
     return <DataTableSkeleton row={skeletonRows} col={skeletonCols} />;
   }
 

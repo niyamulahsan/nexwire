@@ -52,6 +52,7 @@ export default function TextArea({
             className={`form-control mb-0 h-100 ${className}`.trim()}
             maxLength={maxLength}
             aria-describedby={`${inputId}Help`}
+            placeholder={placeholder || " "}
             rows={rows}
             onChange={(e) => {
               onChange?.(e);

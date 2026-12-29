@@ -22,7 +22,6 @@ type Props = {
   optionable?: boolean;
   disabled?: boolean;
   filters?: Record<string, unknown>;
-  loading?: boolean;
   skeletonRows?: number | string;
   skeletonCols?: number | string;
   emptyText?: string;
@@ -50,7 +49,6 @@ export default function DataTable({
   optionable = true,
   disabled = false,
   filters = {},
-  loading = false,
   skeletonRows = 5,
   skeletonCols = 4,
   emptyText = "No records found.",
@@ -89,7 +87,7 @@ export default function DataTable({
     return base + Number(skeletonCols || 1);
   }, [emptyColspan, removable, countable, skeletonCols]);
 
-  if (loading || !data) {
+  if (!data) {
     return <DataTableSkeleton row={skeletonRows} col={skeletonCols} />;
   }
 
