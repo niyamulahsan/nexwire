@@ -1,4 +1,4 @@
-﻿import { Portal } from "@solidjs/web";
+import { Portal } from "@solidjs/web";
 import { Toast as BsToast } from "bootstrap";
 import { createSignal } from "solid-js";
 

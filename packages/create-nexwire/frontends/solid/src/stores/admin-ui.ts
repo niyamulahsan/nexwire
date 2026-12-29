@@ -1,4 +1,4 @@
-﻿import { Offcanvas } from "bootstrap";
+import { Offcanvas } from "bootstrap";
 import { createSignal } from "solid-js";
 
 const THEME_KEY = "bs-theme";

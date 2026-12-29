@@ -1,4 +1,4 @@
-﻿import { useNavigate } from "@solidjs/router";
+import { useNavigate } from "@solidjs/router";
 import type { ParentProps } from "solid-js";
 import { initTheme, sidebarCollapsed, themeMode, toggleSidebar, toggleTheme } from "@/stores/admin-ui";
 import { logout } from "@/stores/auth";

@@ -1,4 +1,4 @@
-﻿import { createSignal } from "solid-js";
+import { createSignal } from "solid-js";
 import { axios } from "@/plugins/axios";
 
 type UnknownRecord = Record<string, unknown>;

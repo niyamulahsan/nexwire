@@ -24,7 +24,7 @@ Scope: `template/views/svelte/src/` (Svelte 5 UI). Backend rules remain in the r
 - `@/plugins/routeProgress` — route progress bar hooks used by router.
 
 ## Svelte usage notes
-- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `oninput={(e) => form.set("email", e.currentTarget.value)}` (or `onchange` where appropriate).
+- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `oninput={(e) => form.set("email", e.currentTarget.value)}` (or `onValueChange` where component supports it).
 - Form is `$state`-backed: `form.data`, `form.set(field, value)`, `form.errors`, `form.processing`, `form.reset(...)`, `form.postWith/putWith/patchWith/deleteWith`.
 - Use `sv-router` navigation: `navigate(path, { search, replace })` (do not append query strings manually to path).
 - For checkbox/switch/radio, update via callbacks/events and `form.set(...)` as needed.
@@ -36,37 +36,42 @@ Use these components as-is (do not replace with raw HTML/third-party widgets unl
 - `Button` (`@/components/Button.svelte`)
   - Props: `label?`, `icon?`, `type?` (`button|submit|reset`, default `button`), `class?`, `children?` (snippet), plus native button attrs.
 - `Input` (`@/components/Input.svelte`)
-  - Props: `value?`, `onValueChange?(value,e)?`, `label?`, `focus?`, `must?`, `err?`, `category?`, `hood?`, `readonly?`, `topclass?`, `id?`, `type?`, `maxlength?`, `autocomplete?`, plus native input attrs.
+  - Props: `value?` (bindable), `onValueChange?(value,e)?`, `oninput?`, `label?`, `focus?`, `must?`, `err?`, `category?`, `hood?`, `readonly?`, `topclass?`, `id?`, `type?`, `maxlength?`, `autocomplete?`, `class?`, plus native input attrs.
+  - `category` formats input: `number`, `decimal`, `+decimal-`, `mobile`, `tax-period`, `bin`, `challan-number`, `echallan-number`.
 - `InputGroup` (`@/components/InputGroup.svelte`)
-  - Props: `value?`, `onValueChange?(value,e)?`, `label?`, `focus?`, `must?`, `half?`, `err?`, `category?` (`number|decimal|mobile`), `calcdata?`, `hood?`, `placeholder1?`, `topclass?`, plus native input attrs.
+  - Props: `value?`, `onValueChange?(value,e)?`, `onchange?`, `label?`, `focus?`, `must?`, `half?`, `err?`, `category?` (`number|decimal|mobile`), `calcdata?`, `hood?`, `placeholder1?`, `topclass?`, `id?`, `maxlength?`, `class?`, plus native input attrs.
 - `InputPasswordToggle` (`@/components/InputPasswordToggle.svelte`)
-  - Props: `value?`, `onValueChange?(value)?`, `label?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxlength?`, plus native input attrs.
+  - Props: `value?` (bindable), `onValueChange?(value)?`, `oninput?`, `label?`, `focus?`, `must?`, `err?`, `topclass?`, `maxLength?`, `id?`, `class?`, plus native input attrs.
 - `Select` (`@/components/Select.svelte`)
-  - Props: `options?`, `value?`, `onChange?(value, option)`, `placeholder?`, `label?`, `must?`, `err?`, `topclass?`, `disabled?`, `name?`, `id?`.
-- `Checkbox` / `Radio` / `Switch`
-  - Checkbox: `id?`, `label?`, `topclass?`, `checked?`, `onchange?`, plus native attrs.
-  - Radio: `id?`, `label?`, `topclass?`, `name?`, `checked?`, `onchange?`, plus native attrs.
-  - Switch: `checked?`, `vertical?`, `text?`, `blank?`, `id?`, `topclass?`, `onchange?`, plus native attrs.
+  - Props: `value?`, `onChange?(value,e)?`, `onValueChange?(value,e)?`, `options?`, `label?`, `topclass?`, `class?`, `placeholder?`, plus native select attrs.
+- `Checkbox` (`@/components/Checkbox.svelte`)
+  - Props: `checked?`, `label?`, `id?`, `class?`, `topclass?`, `disabled?`, `onchange?`, plus native input attrs.
+- `Radio` (`@/components/Radio.svelte`)
+  - Props: `name?`, `label?`, `checked?`, `id?`, `class?`, `onchange?`, plus native input attrs.
+- `Switch` (`@/components/Switch.svelte`)
+  - Props: `checked?`, `vertical?`, `text?`, `blank?`, `id?`, `topclass?`, `class?`, plus native checkbox attrs (including `onchange`).
 - `TextArea` (`@/components/TextArea.svelte`)
-  - Props: `value?`, `onValueChange?(value,e)?`, `label?`, `placeholder?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxlength?`, `rows?`, plus native textarea attrs.
+  - Props: `value?`, `onValueChange?(value,e)?`, `label?`, `placeholder?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxlength?`, `rows?` (default `3`), `class?`, plus native textarea attrs.
 - `Datepicker` (`@/components/Datepicker.svelte`)
-  - Props: `value?` (`Date|string|null`), `onChange?(date|null)`, `label?`, `topclass?`, `class?`, `must?`, `err?`, `hood?`, `mode?` (`date|datetime|month|year`), `id?`, plus native attrs.
+  - Props: `value?` (`Date|string|null`), `onChange?(value, e)?` (`Date|null` for date/datetime, `string` for month/year), `mode?` (`date|datetime|month|year`), `label?`, `must?`, `err?`, `hood?`, `topclass?`, `parentclass?`, `class?`, `id?`, plus native attrs.
 - `Modal` (`@/components/Modal.svelte`)
   - Props: `id` (required), `title?`, `size?` (default `md`), `children?` (snippet), `footer?` (snippet).
-  - Exposed methods: `open()`, `close()` (via component instance). Portals to `#modal-show` when present.
+  - Exposed methods: `open()`, `close()` (component instance). Portals to `#modal-show` when present.
 - `Pagebar` / `Refresh`
   - `Pagebar`: `title?`, `children?` (snippet). Portals into `#pagebar`.
   - `Refresh`: `children?` (snippet). Portals into `#refresh`.
 - `Toast` (`@/components/Toast.svelte`)
   - Exposed method: `toastme(msg, bg)`. Portals into `#toast-show`.
 - `Spinner` (`@/components/Spinner.svelte`)
-  - Props: `size?` (default `3rem`), `text?`, `textsize?`, plus native attrs.
+  - Props: `size?` (default `3rem`), `text?`, `textsize?`, `class?`, plus native attrs.
 - `Href` (`@/components/Href.svelte`)
-  - Props: `label?`, `icon?`, `to?`, `children?` (snippet), plus native anchor attrs.
+  - Props: `label?`, `icon?`, `to?`, `class?`, `children?` (snippet), plus native anchor attrs.
 
 ## DataTable
 ### DataTable (`@/components/datatable/index.svelte`)
-- Props: `data` (required), `search?`, `loop?: Row[] | false`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?: Record<string, unknown>`, `fetcher?: (params) => Promise<any> | any`, `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`, snippets: `thead?`, `tbody?(row,index)`, `customhead?`, `custombody?`, `extra?`, `extraTools?`, `empty?`, callback: `onRemove?(ids)`.
+- Props: `data` (required), `search?`, `loop?: Row[] | false`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?: Record<string, unknown>`, `fetcher?: (params) => Promise<any> | any`, `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`.
+- Snippets: `thead?`, `row?(row,index)`, `customhead?`, `custombody?`, `extra?`, `extraTools?`, `empty?`.
+- Callback: `onRemove?(ids)`.
 - Behavior: when `data` is missing, renders `DataTableSkeleton`. When loaded with no rows, renders an empty-state row (`empty` snippet or `emptyText`). `loop` overrides `data.data` rows when provided (array).
 - Navigation: built-in search/page-size/pagination preserve URL query and merge `filters` last. With `fetcher`, calls fetcher via `gum.getWith` and syncs URL (do not also watch route query in page). Without `fetcher`, updates URL via `gum.get(..., { skipFetch: true })` and the page watches the query.
 

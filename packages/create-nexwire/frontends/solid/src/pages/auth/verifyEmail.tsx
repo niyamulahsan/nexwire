@@ -1,4 +1,4 @@
-﻿import { useSearchParams } from "@solidjs/router";
+import { useSearchParams } from "@solidjs/router";
 import { createSignal } from "solid-js";
 import logo from "@/assets/images/logo.png";
 import { useGum } from "@/plugins/gum";

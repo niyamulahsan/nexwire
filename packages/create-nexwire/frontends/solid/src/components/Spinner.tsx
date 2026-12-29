@@ -1,4 +1,4 @@
-﻿import type { JSX } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 
 type Props = JSX.HTMLAttributes<HTMLDivElement> & { size?: string; text?: string; textsize?: string };

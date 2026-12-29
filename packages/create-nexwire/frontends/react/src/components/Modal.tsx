@@ -25,10 +25,14 @@ const Modal = forwardRef<ModalHandle, Props>(function Modal({ id, title = "", si
     };
   }, []);
 
-  useImperativeHandle(ref, () => ({
-    open: () => modalRef.current?.show(),
-    close: () => modalRef.current?.hide()
-  }), []);
+  useImperativeHandle(
+    ref,
+    () => ({
+      open: () => modalRef.current?.show(),
+      close: () => modalRef.current?.hide()
+    }),
+    []
+  );
 
   const target = typeof document !== "undefined" ? document.getElementById("modal-show") : null;
   const node = (

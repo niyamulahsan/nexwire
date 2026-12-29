@@ -77,9 +77,7 @@ export default function InputPasswordToggle({
               <i className={showPassword ? "bi bi-eye" : "bi bi-eye-slash"}></i>
             </button>
           </div>
-          <div className={`position-absolute bottom-0 end-0 max text-muted ${max != null ? "" : "d-none"}`.trim()}>
-            {maxCounter}
-          </div>
+          <div className={`position-absolute bottom-0 end-0 max text-muted ${max != null ? "" : "d-none"}`.trim()}>{maxCounter}</div>
         </div>
 
         <div id={`${inputId}Help`} className={`form-text text-danger ${err ? "" : "d-none"}`.trim()}>

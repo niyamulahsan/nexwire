@@ -35,30 +35,31 @@ Use these components as-is (do not replace with raw HTML/third-party widgets unl
   - Props: `label?`, `icon?`, `children?`, `type?` (`button|submit|reset`, default `button`), `class?`, plus native button attrs.
   - Renders `children` when provided; otherwise renders `label` + `icon`.
 - `Input` (`@/components/Input`)
-  - Props: `value?`, `onChange?`, `onValueChange?(value,e)?`, `label?`, `focus?`, `must?`, `err?` (string|boolean), `category?`, `hood?`, `readonly?`, `topclass?`, `id?`, `type?`, `maxLength?`, `autoComplete?`, plus native input attrs.
+  - Props: `value?`, `onChange?`, `onValueChange?(value,e)?`, `label?`, `focus?`, `must?`, `err?` (string|boolean), `category?`, `hood?`, `readonly?`, `topclass?`, `id?`, `type?`, `maxlength?`, `autocomplete?`, `class?`, plus native input attrs.
   - `category` formats input: `number`, `decimal`, `+decimal-`, `mobile`, `tax-period`, `bin`, `challan-number`, `echallan-number`.
 - `InputGroup` (`@/components/InputGroup`)
-  - Props: `value?`, `onChange?`, `onValueChange?`, `label?`, `focus?`, `must?`, `half?`, `err?`, `category?` (`number|decimal|mobile`), `calcdata?`, `hood?`, `placeholder1?`, `topclass?`, plus native input attrs.
+  - Props: `value?`, `onChange?`, `onValueChange?`, `label?`, `focus?`, `must?`, `half?`, `err?`, `category?` (`number|decimal|mobile`), `calcdata?`, `hood?`, `placeholder1?`, `topclass?`, `id?`, `maxlength?`, `class?`, plus native input attrs.
 - `InputPasswordToggle` (`@/components/InputPasswordToggle`)
   - Props: `value?`, `onChange?`, `onValueChange?(value)?`, `label?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxLength?`, plus native input attrs.
 - `Select` (`@/components/Select`)
   - Props: `options?` (`{id?,title?,label?,value?,...}[]`), `value?`, `onChange?(value, option)`, `placeholder?`, `label?`/`title?`, `must?`, `err?`, `parentclass?`, `disabled?`, `name?`, `id?`.
 - `Checkbox` / `Radio` / `Switch`
-  - Checkbox: `id?`, `label?`, `topclass?`, `onCheckedChange?(checked)?`, plus native attrs.
-  - Radio: `id?`, `label?`, `topclass?`, plus native radio attrs.
-  - Switch: `vertical?`, `checked?`, `text?`, `blank?`, `topclass?`, plus native checkbox attrs.
+  - Checkbox: `id?`, `label?`, `topclass?`, `class?`, `onCheckedChange?(checked)?`, `onChange?`, plus native attrs.
+  - Radio: `id?`, `label?`, `topclass?`, `class?`, plus native radio attrs.
+  - Switch: `id?`, `vertical?`, `checked?`, `text?`, `blank?`, `topclass?`, `class?`, plus native checkbox attrs (`onChange` via native attrs).
 - `TextArea` (`@/components/TextArea`)
-  - Props: `value?`, `onChange?`, `onValueChange?(value,e)?`, `label?`, `placeholder?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxLength?`, `rows?`, plus native textarea attrs.
+  - Props: `value?`, `onChange?`, `onValueChange?(value,e)?`, `label?`, `placeholder?`, `focus?`, `must?`, `err?`, `topclass?`, `id?`, `maxlength?`, `rows?`, `class?`, plus native textarea attrs.
 - `Datepicker` (`@/components/Datepicker`)
   - Props: `value?` (`string|number|Date|null`), `onChange?(date|null)`, `label?`, `placeholder?`, `topclass?`, `class?`, `must?`, `err?`, `hood?`, `mode?` (`date|datetime|month|year`), `disabled?`, `readOnly?`, `id?`.
 - `Modal` (`@/components/Modal`)
-  - Props: `id` (required), `title?`, `size?` (default `md`), `headerExtra?`, `children?` (body), `footer?`.
-  - Ref handle (`ModalHandle`): `open()`, `close()`. Portals to `#modal-show` when present.
+  - Props: `id` (required), `title?`, `size?` (default `md`), `headerExtra?`, `children?` (body), `footer?`, `ref?: (handle: ModalHandle) => void`.
+  - Handle (`ModalHandle`): `open()`, `close()`. Portals to `#modal-show` when present.
 - `Pagebar` / `Refresh`
   - `Pagebar` props: `title?`, `children?`. Portals into `#pagebar`.
   - `Refresh` props: `children?`. Portals into `#refresh`.
 - `Toast` (`@/components/Toast`)
-  - Ref handle (`ToastHandle`): `toastme(msg, bg)`. Portals into `#toast-show`.
+  - Props: `ref?: (handle: ToastHandle) => void`.
+  - Handle (`ToastHandle`): `toastme(msg, bg)`. Portals into `#toast-show`.
 - `Spinner` (`@/components/Spinner`)
   - Props: `size?` (default `3rem`), `text?`, `textsize?`, plus native div attrs.
 - `Href` (`@/components/Href`)

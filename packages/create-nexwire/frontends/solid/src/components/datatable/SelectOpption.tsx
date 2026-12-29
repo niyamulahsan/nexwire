@@ -1,4 +1,4 @@
-﻿import { For } from "solid-js";
+import { For } from "solid-js";
 
 type Props = {
   navigate: (overrides?: { page?: number; size?: string | number; search?: string }) => void;

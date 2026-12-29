@@ -1,4 +1,4 @@
-﻿import { useLocation } from "@solidjs/router";
+import { useLocation } from "@solidjs/router";
 import { onCleanup } from "solid-js";
 import logo from "@/assets/images/logo.png";
 import { cleanupSidebarCollapsePersistence, initSidebarCollapsePersistence } from "@/stores/admin-ui";
@@ -39,7 +39,7 @@ export default function Sidebar(_props: Props) {
               <li class="split-label">
                 <span class="text-uppercase">Home</span>
               </li>
-              <li class={`list-group-item ${isActive("/") ? "active" : ""}`}>
+              <li class={`list-group-item ${isActive('/') ? 'active' : ''}`}>
                 <a href="/">
                   <div class="menu-icon">
                     <i class="bi bi-house"></i>

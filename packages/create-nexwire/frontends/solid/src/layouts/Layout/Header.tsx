@@ -1,4 +1,4 @@
-﻿import { authUserSignal } from "@/stores/auth";
+import { authUserSignal } from "@/stores/auth";
 
 type Props = {
   themeMode: "light" | "dark";

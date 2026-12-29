@@ -1,4 +1,4 @@
-﻿import { createSignal } from "solid-js";
+import { createSignal } from "solid-js";
 import logo from "@/assets/images/logo.png";
 import Button from "@/components/Button";
 import Input from "@/components/Input";

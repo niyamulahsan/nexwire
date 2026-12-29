@@ -1,4 +1,4 @@
-﻿import { useLocation, useNavigate } from "@solidjs/router";
+import { useLocation, useNavigate } from "@solidjs/router";
 import { createMemo, createSignal } from "solid-js";
 import type { AxiosError, AxiosProgressEvent, AxiosResponse } from "@/plugins/axios";
 import {
@@ -108,7 +108,7 @@ export function useGum<T extends Record<string, unknown>>(defaults?: T) {
     recentlySuccessful: false
   });
 
-  const setMeta = (patch: any) => setFormMeta((p) => ({ ...p, ...patch }));
+  const setMeta = (patch: any) => setFormMeta((p: any) => ({ ...p, ...patch }));
   const clearErrors = (...fields: (keyof T | string)[]) => {
     if (!fields.length) {
       setFormErrors((() => ({}) as FormErrors<T>) as any);

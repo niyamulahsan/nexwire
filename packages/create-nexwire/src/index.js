@@ -32,7 +32,8 @@ const FRONTENDS = [
   { value: "vue", label: "Vue", hint: "Default Vue 3 UI" },
   { value: "react", label: "React", hint: "React UI" },
   { value: "preact", label: "Preact", hint: "Preact UI" },
-  { value: "solid", label: "Solid", hint: "SolidJS UI" }
+  { value: "solid", label: "Solid", hint: "Solid 2 UI" },
+  { value: "svelte", label: "Svelte", hint: "Svelte 5 UI" }
 ];
 
 const FRONTEND_NAMES = FRONTENDS.map((f) => f.value);
@@ -242,7 +243,7 @@ function applyFrontend(targetDir, frontend) {
   rmSync(resourcesDest, { recursive: true, force: true });
   mkdirSync(resourcesDest, { recursive: true });
 
-  for (const name of ["AGENTS.md", "index.html", "tsconfig.json", "vite.config.ts"]) {
+  for (const name of ["AGENTS.md", "index.html", "tsconfig.json", "vite.config.ts", "svelte.config.js"]) {
     const src = join(frontendDir, name);
     if (existsSync(src)) cpSync(src, join(resourcesDest, name));
   }
@@ -289,14 +290,14 @@ async function main() {
     console.log(`create-nexwire v${version}`);
     console.log();
     console.log("Usage:");
-    console.log("  npm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid>] [--yes]");
-    console.log("  pnpm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid>] [--yes]");
-    console.log("  bun create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid>] [--yes]");
-    console.log("  npx create-nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid>] [--yes]");
+    console.log("  npm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid|svelte>] [--yes]");
+    console.log("  pnpm create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid|svelte>] [--yes]");
+    console.log("  bun create nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid|svelte>] [--yes]");
+    console.log("  npx create-nexwire@latest <project-name|.> [--engine=<hono|express|fastify>] [--frontend=<vue|react|preact|solid|svelte>] [--yes]");
     console.log();
     console.log("Options:");
     console.log("  --engine=<hono|express|fastify>  Backend to scaffold. Asked interactively when omitted.");
-    console.log("  --frontend=<vue|react|preact|solid>    Frontend to scaffold. Asked interactively when omitted.");
+    console.log("  --frontend=<vue|react|preact|solid|svelte>    Frontend to scaffold. Asked interactively when omitted.");
     console.log("  -y, --yes                        Skip prompts and accept defaults (requires a project name).");
     console.log("  -h, --help                       Show this help.");
     console.log();
@@ -309,7 +310,8 @@ async function main() {
     console.log("  vue      (default) Vue 3 UI");
     console.log("  react    React UI");
     console.log("  preact   Preact UI");
-    console.log("  solid    SolidJS UI");
+    console.log("  solid    Solid 2 UI");
+    console.log("  svelte   Svelte 5 UI");
     console.log();
     console.log("Tip:");
     console.log("  Use '.' to scaffold into the current directory (must be empty).");
@@ -330,7 +332,7 @@ async function main() {
   }
 
   if (frontendArg === undefined && args.includes("--frontend")) {
-    console.error('Error: Missing value for --frontend. Use --frontend=vue, --frontend=react, --frontend=preact, or --frontend=solid.');
+    console.error(`Error: Missing value for --frontend. Use --frontend=${FRONTEND_NAMES.join(", ")}.`);
     process.exit(1);
   }
 

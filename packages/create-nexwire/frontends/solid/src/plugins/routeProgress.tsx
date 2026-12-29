@@ -1,4 +1,4 @@
-﻿import { useIsRouting } from "@solidjs/router";
+import { useIsRouting } from "@solidjs/router";
 import { createEffect, onCleanup } from "solid-js";
 
 const BAR_ID = "app-route-progress";

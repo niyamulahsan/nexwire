@@ -8,6 +8,7 @@ import Register from "@/pages/auth/register";
 import ResetPassword from "@/pages/auth/resetPassword";
 import VerifyEmail from "@/pages/auth/verifyEmail";
 import Dashboard from "@/pages/dashboard/index";
+import NotFound from "@/pages/NotFound";
 import { setupRouteProgress } from "@/plugins/routeProgress";
 import { useAuthStore } from "@/stores/auth";
 
@@ -69,7 +70,8 @@ export const router = createBrowserRouter([
         ]
       }
     ]
-  }
+  },
+  { path: "*", element: <NotFound /> }
 ]);
 
 setupRouteProgress(router);

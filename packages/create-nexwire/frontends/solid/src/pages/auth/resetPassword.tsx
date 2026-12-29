@@ -1,4 +1,4 @@
-﻿import { useNavigate, useSearchParams } from "@solidjs/router";
+import { useNavigate, useSearchParams } from "@solidjs/router";
 import { createSignal } from "solid-js";
 import logo from "@/assets/images/logo.png";
 import Button from "@/components/Button";

@@ -1,5 +1,5 @@
-﻿import type { JSX } from "@solidjs/web";
-import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createUniqueId, omit } from "solid-js";
 
 type Props = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "type" | "id"> & {
   id?: string | number;
@@ -10,8 +10,9 @@ type Props = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "type" | "id"> & {
 
 export default function Checkbox(all: Props) {
   const props = all;
+  const autoId = createUniqueId();
   const rest = omit(all, "id", "label", "topclass", "class", "onChange", "onCheckedChange");
-  const inputId = () => (props.id !== undefined ? String(props.id) : undefined);
+  const inputId = () => (props.id !== undefined ? String(props.id) : autoId);
   return (
     <div class={`form-check ${props.topclass || ""}`.trim()}>
       <input

@@ -53,6 +53,11 @@ export const routes = [
         name: "verify-email",
         component: () => import("@/pages/auth/verifyEmail.vue"),
         meta: { guestOnly: true }
+      },
+      {
+        path: "/:pathMatch(.*)*",
+        name: "not-found",
+        component: () => import("@/pages/NotFound.vue")
       }
     ]
   }

@@ -1,4 +1,4 @@
-﻿import { createEffect, createSignal } from "solid-js";
+import { createEffect, createSignal } from "solid-js";
 import Input from "@/components/Input";
 import { formatCompactNumber } from "@/helpers/nformatter";
 
@@ -7,7 +7,7 @@ type Props = { data: Page; navigate: (overrides?: { page?: number; size?: string
 
 export default function Pagination(props: Props) {
   const pageData = () => props.data || ({ current_page: 1, last_page: 1, per_page: 0, total: 0 } as Page);
-  const [pageInput, setPageInput] = createSignal<string | number>(pageData().current_page || 1);
+  const [pageInput, setPageInput] = createSignal<string | number>(1);
   const [from, setFrom] = createSignal(0);
   const [to, setTo] = createSignal(0);
   const [total, setTotal] = createSignal(0);

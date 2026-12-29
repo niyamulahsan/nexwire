@@ -38,9 +38,11 @@ function toDate(value: DateValue): Date | null {
   }
   return null;
 }
+
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
+
 function toInputValue(value: DateValue, mode: DateMode): string {
   const d = toDate(value);
   if (!d) return "";
@@ -50,6 +52,7 @@ function toInputValue(value: DateValue, mode: DateMode): string {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
+
 function fromInputValue(raw: string, mode: DateMode): Date | null {
   if (!raw) return null;
   if (mode === "year") return new Date(Number(raw), 0, 1);

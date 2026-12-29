@@ -1,7 +1,7 @@
-﻿import type { JSX } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
 import { Portal } from "@solidjs/web";
 import { Modal as BsModal } from "bootstrap";
-import { createEffect, onCleanup } from "solid-js";
+import { onCleanup } from "solid-js";
 
 export type ModalHandle = { open: () => void; close: () => void };
 
@@ -19,15 +19,19 @@ export default function Modal(props: Props) {
   let elRef: HTMLDivElement | undefined;
   let modal: BsModal | null = null;
 
-  createEffect(
-    () => {
-      if (elRef && !modal) {
-        modal = new BsModal(elRef);
-        props.ref?.({ open: () => modal?.show(), close: () => modal?.hide() });
-      }
-    },
-    () => {}
-  );
+  const getModal = () => {
+    if (!modal && elRef) modal = BsModal.getOrCreateInstance(elRef);
+    return modal;
+  };
+
+  const setRef = (el: HTMLDivElement) => {
+    elRef = el;
+    props.ref?.({
+      open: () => getModal()?.show(),
+      close: () => getModal()?.hide()
+    });
+  };
+
   onCleanup(() => {
     modal?.dispose();
     modal = null;
@@ -37,7 +41,7 @@ export default function Modal(props: Props) {
   const node = (
     <div
       id={props.id}
-      ref={elRef}
+      ref={setRef}
       class="modal fade"
       data-bs-backdrop="static"
       data-bs-keyboard="false"

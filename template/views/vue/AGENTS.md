@@ -96,10 +96,10 @@ Scope: `src/resources/` (Vue UI). Backend rules remain in the root project `AGEN
 
 ## DataTable
 ### DataTable (`@/components/datatable/index.vue`)
-- Props: `data` (required), `search?`, `loop?`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?`, `fetcher?: (params) => Promise<unknown>`, `loading?: boolean` (default `false`), `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`.
+- Props: `data` (required), `search?`, `loop?: Row[] | false`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?`, `fetcher?: (params) => Promise<unknown>`, `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`.
 - Emits: `remove(ids)`.
 - Slots: `thead`, `tbody` (slot prop `{ td }`), `customhead`, `custombody`, `extra`, `extra-tools`, `empty` (empty-state content when loaded and no rows).
-- Behavior: when `loading` is true or `data` is missing, renders `DataTableSkeleton` (`skeletonRows`/`skeletonCols`). When loaded with no rows, renders an empty-state row (`emptyText` / `#empty`).
+- Behavior: when `data` is missing, renders `DataTableSkeleton` (`skeletonRows`/`skeletonCols`). When loaded with no rows, renders an empty-state row (`emptyText` / `#empty`). `loop` overrides `data.data` rows when provided (array).
 - Navigation: see **DataTable rules (important)** in "Passing data and handlers down (detailed)".
 
 ### Pagination (`@/components/datatable/Pagination.vue`)

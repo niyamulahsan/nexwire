@@ -1,6 +1,6 @@
 # Frontend AGENTS (React / Nexwire UI)
 
-Scope: `src/resources/` (React UI). Backend rules remain in the root project `AGENTS.md`.
+Scope: `template/views/react/src/` (React UI). Backend rules remain in the root project `AGENTS.md`.
 
 ## Rules
 - Use `@/` imports for app code. Do not deep-import backend internals.
@@ -80,8 +80,8 @@ Use these components as-is (do not replace with raw HTML/third-party widgets unl
 
 ## DataTable
 ### DataTable (`@/components/datatable/index.tsx`)
-- Props: `data` (required), `search?`, `loop?: Row[] | false`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?: Record<string, unknown>`, `fetcher?: (params) => Promise<any> | any`, `loading?: boolean` (default `false`), `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`, `empty?` (ReactNode), `thead?`, `customhead?`, `tbody?(row,index)` / `renderRow?(row,index)`, `custombody?`, `extra?`, `extraTools?`, `onRemove?(ids)`.
-- Behavior: when `loading` is true or `data` is missing, renders `DataTableSkeleton`. When loaded with no rows, renders an empty-state row (`empty` or `emptyText`). `loop` overrides `data.data` rows when provided (array).
+- Props: `data` (required), `search?`, `loop?: Row[] | false`, `option?` (default `[]`), `removable/countable/searchable/optionable?` (default `true`), `disabled?`, `filters?: Record<string, unknown>`, `fetcher?: (params) => Promise<any> | any`, `skeletonRows?` (default `5`), `skeletonCols?` (default `4`), `emptyText?` (default `"No records found."`), `emptyColspan?`, `empty?` (ReactNode), `thead?`, `customhead?`, `tbody?(row,index)` / `renderRow?(row,index)`, `custombody?`, `extra?`, `extraTools?`, `onRemove?(ids)`.
+- Behavior: when `data` is missing, renders `DataTableSkeleton`. When loaded with no rows, renders an empty-state row (`empty` or `emptyText`). `loop` overrides `data.data` rows when provided (array).
 - Navigation: built-in search/page-size/pagination preserve URL query and merge `filters` last. With `fetcher`, calls fetcher via `gum.getWith` and syncs URL (do not also watch route query in page). Without `fetcher`, updates URL via `gum.get(..., { skipFetch: true })` and the page watches the query.
 
 ## Notes

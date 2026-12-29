@@ -253,6 +253,7 @@ const frontends = {
   vue: { src: join(ROOT, "template", "views", "vue"), dest: join(PKG, "frontends", "vue") },
   preact: { src: join(ROOT, "template", "views", "preact"), dest: join(PKG, "frontends", "preact") },
   solid: { src: join(ROOT, "template", "views", "solid"), dest: join(PKG, "frontends", "solid") },
+  svelte: { src: join(ROOT, "template", "views", "svelte"), dest: join(PKG, "frontends", "svelte") },
 };
 for (const [name, cfg] of Object.entries(frontends)) {
   syncFrontend(name, cfg.src, cfg.dest);

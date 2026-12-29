@@ -1,4 +1,4 @@
-﻿import { For, omit } from "solid-js";
+import { For, omit } from "solid-js";
 
 type Option = { id?: string | number; title?: string; label?: string; value?: any; [k: string]: any };
 type Props = {

@@ -120,7 +120,6 @@ interface DataTableProps {
   disabled?: boolean;
   filters?: Record<string, unknown>;
   fetcher?: (params: Record<string, unknown>) => Promise<unknown>;
-  loading?: boolean;
   skeletonRows?: number | string;
   skeletonCols?: number | string;
   emptyText?: string;
@@ -136,7 +135,6 @@ const props = withDefaults(defineProps<DataTableProps>(), {
   optionable: true,
   disabled: false,
   filters: () => ({}),
-  loading: false,
   skeletonRows: 5,
   skeletonCols: 4,
   emptyText: "No records found."

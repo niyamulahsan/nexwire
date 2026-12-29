@@ -1,4 +1,4 @@
-﻿import type { JSX } from "@solidjs/web";
+import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
 
 type Props = { col?: number | string; row?: number | string; extraOption?: JSX.Element };
