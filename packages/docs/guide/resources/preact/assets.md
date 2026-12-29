@@ -1,4 +1,4 @@
-﻿# Assets & Theme
+# Assets & Theme
 
 Assets live in `src/resources/src/assets/`.
 
@@ -24,36 +24,33 @@ assets/
 
 The default UI font is **Public Sans**, self-hosted in `assets/fonts/public-sans/` and wired via SCSS/Bootstrap variables.
 
-## Theme system
+## Theme System
 
-The Preact UI uses the same SCSS theme approach as Vue/React (Bootstrap theme variables + app variables).
+The UI uses a custom SCSS theme with light/dark modes.
 
-- Light/dark theme is applied via Bootstrap theme attributes (`data-bs-theme="light" | "dark"`)
-- Theme toggle is handled by the admin UI store/layout controls
+- Theme is applied via `data-bs-theme` on `<html>` (`light` / `dark`)
+- Theme is managed by the `admin-ui` signal store (`initTheme()` / `toggleTheme()`)
 
-## Print styles
+### Customization
 
-Print rules are centralized in `assets/scss/_print.scss` and included by `custom.scss`.
+Edit `assets/scss/custom.scss` to override Bootstrap variables and add project-specific styles:
 
-- Print background is always forced to light (even in dark mode)
-- Non-print layout chrome is hidden (sidebar/header/footer areas as configured)
+```scss
+// Override Bootstrap primary color
+$primary: #4f46e5;
+```
 
-## Useful CSS variables
+## CSS variables
 
-| Variable | Purpose |
-| --- | --- |
-| `--app-bg` | Page background |
-| `--app-text` | Default text color |
-| `--app-primary` | Brand primary color |
-| `--app-skeleton` | Skeleton loader base color |
+The theme exposes app/Bootstrap CSS variables used by components.
+
+| Variable            | Purpose                         |
+| ------------------- | ------------------------------- |
+| `--app-bg`          | Page background                 |
+| `--app-text`        | Default text color              |
+| `--app-primary`     | Brand primary color             |
+| `--app-backdrop`    | Overlay/dialog backdrop         |
+| `--app-skeleton`    | Skeleton loader base color      |
 | `--app-skeleton-hi` | Skeleton loader highlight color |
 
-Both skeleton variables are used by DataTable skeleton loading and adapt to theme.
-
-## Vue vs Preact
-
-| Topic | Vue | Preact |
-| --- | --- | --- |
-| SCSS structure | `assets/scss/*` | Same |
-| Theme mechanism | Bootstrap/data-theme + store toggle | Same |
-| Print rules | `_print.scss` included by `custom.scss` | Same |
+Both `--app-skeleton` and `--app-skeleton-hi` are used by the `DataTableSkeleton` loading state and adapt to light/dark mode.

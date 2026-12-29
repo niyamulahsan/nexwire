@@ -1,57 +1,67 @@
-﻿# Hooks / Composables
+﻿# Composables
 
-Vue calls these "composables"; in Preact the equivalent is custom hooks.
+Vue calls these "composables"; in Preact the equivalent is hooks/helpers.
 
-In the current Preact template, auth helpers are exported from `src/resources/src/stores/auth.ts` (there is no separate `src/resources/src/composables/` folder by default).
+In the current Preact template there is no `src/resources/src/composables/` folder by default. Auth helpers are exported from `src/resources/src/stores/auth.ts`.
 
-## `useAuth`
+## Auth helpers (`@/stores/auth`)
 
 ```ts
-import { useAuth } from "@/stores/auth";
+import { useAuthStore, authUser, hasRole } from "@/stores/auth";
 ```
 
-Typical return values:
+### Available helpers
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `user` | `User \| null` | Current authenticated user |
-| `isAuthenticated` | `boolean` | `true` when a user is logged in |
+| Export | Description |
+| --- | --- |
+| `useAuthStore()` | Store helper for auth state/actions (signal-based) |
+| `authUser()` | Returns current user (or `{}` fallback) |
+| `hasRole(...roles)` | Role check (`name`/`title`/`slug`, case-insensitive) |
+| `bootstrapAuth()/login()/logout()/...` | Direct action exports |
 
 ### Usage
 
 ```tsx
-import { useAuth } from "@/stores/auth";
+import { useAuthStore } from "@/stores/auth";
 
 export default function Profile() {
-  const { user, isAuthenticated } = useAuth();
-  if (!isAuthenticated) return null;
-  return <div>Welcome, {user?.name}</div>;
+  const auth = useAuthStore();
+  if (!auth.isAuthenticated) return <div>Please log in.</div>;
+  return <div>Welcome, {auth.user?.name}</div>;
 }
 ```
 
-## `hasRole` / `authUser`
-
-The Preact auth store also exports `hasRole(...)` and `authUser()` helpers (same intent as Vue).
+## `hasRole`
 
 ```ts
-import { hasRole, authUser } from "@/stores/auth";
+import { hasRole } from "@/stores/auth";
 
 if (hasRole("admin")) {
   // show admin panel
 }
 
+if (hasRole("admin", "editor")) {
+  // user is admin OR editor
+}
+```
+
+## `authUser`
+
+```ts
+import { authUser } from "@/stores/auth";
+
 const user = authUser();
 ```
 
-## Vue vs Preact
+Returns the current user (or `{}` fallback) as a plain helper.
 
-| Topic | Vue | Preact |
-| --- | --- | --- |
-| Name | Composable (`useAuth`) | Hook/helper (`useAuth`) |
-| Location | `src/resources/src/composables/useAuth.ts` | `src/resources/src/stores/auth.ts` (current template) |
-| Reactivity | Vue refs/computed | Preact Signals / store state |
-| Usage | SFC `<script setup>` | function component/hook |
+## Direct plugin imports
 
-::: tip
-For new Preact code, prefer direct signal/store usage (or the `useAuthStore()` compat shim) when simple. Use `useAuth()` when you want a small convenience API.
-:::
+As in Vue, use plugin modules directly (no composable wrapper needed):
+
+| Need | Import |
+| --- | --- |
+| Gum | `import { useGum } from "@/plugins/gum"` |
+| Pulse | `import { pulse } from "@/plugins/pulse"` |
+| Dialog | `import { dialog } from "@/plugins/dialog"` |
+| Browser detect | `import { browserDetect } from "@/plugins/browserDetect"` |

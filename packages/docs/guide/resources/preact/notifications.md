@@ -11,8 +11,8 @@ The CLI only generates backend code. The Preact components below are copy-paste 
 Create `src/resources/src/components/NotificationBell.tsx`:
 
 ```tsx
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "preact/hooks";
+import { Link } from "preact-iso";
 import { axios } from "@/plugins/axios";
 import { pulse } from "@/plugins/pulse";
 import { useAuthStore } from "@/stores/auth";

@@ -11,11 +11,25 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.min.css";
 import "./assets/scss/custom.scss";
 
-import { render } from "solid";
+import { render } from "@solidjs/web";
 import App from "./App";
 
-render(<App />, document.getElementById("app")!);
+render(() => <App />, document.getElementById("app")!);
 ```
+
+### Registration order
+
+| Import / setup                      | Source            | Purpose                                                                    |
+| ----------------------------------- | ----------------- | -------------------------------------------------------------------------- |
+| `axios` plugin (side-effect import) | `@/plugins/axios` | Configures app `axios` defaults/401 interceptor; exports `{ axios, http }` |
+| Bootstrap JS (side-effect import)   | `bootstrap`       | Bootstrap behavior (collapse, modal, dropdown, toast)                      |
+| `render(() => <App />, ...)`        | `@solidjs/web`    | Mounts the Solid app into `#app`                                           |
+
+### CSS imports (in order)
+
+1. `bootstrap/dist/css/bootstrap.min.css` — Bootstrap grid, utilities, components
+2. `bootstrap-icons/font/bootstrap-icons.min.css` — Icon font
+3. `@/assets/scss/custom.scss` — Project-specific overrides, theme variables
 
 ## `App.tsx`
 
@@ -31,29 +45,24 @@ export default function App() {
 
 ## `index.html`
 
-`src/resources/index.html` is the HTML shell (same role as Vue/React). The Solid app mounts into `#app` and overlays/modals use portal targets (e.g. `#modal-show`, toast target) when present.
+`src/resources/index.html` is the HTML shell:
 
-## Bootstrap order
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./src/assets/images/favicon/favicon.ico">
+  </head>
 
-| Import / setup | Purpose |
-| --- | --- |
-| `@/plugins/axios` (side-effect) | Configures app axios defaults + 401 interceptor; exports `{ axios, http }` |
-| Bootstrap CSS/JS + icons | UI framework styles and JS behavior (dropdown/modal/collapse) |
-| `custom.scss` | Project theme/layout/component styles |
-| `render(<App />, #app)` | Mounts the Solid app |
-| `AppRouter` | @solidjs/router routing (`LocationProvider` + `Router`) |
+  <body>
+    <div id="modal-show"></div>
+    <div id="toast-show"></div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
 
-## Vue/React vs Solid (entry)
-
-| Topic | Vue | Solid | Solid |
-| --- | --- | --- | --- |
-| Entry file | `main.ts` | `main.tsx` | `main.tsx` |
-| Root mount | `createApp(App).mount('#app')` | `createRoot(...).render(...)` | `render(<App />, document.getElementById('app')!)` |
-| Root component | `App.vue` with `<router-view />` | `App.tsx` with `<RouterProvider />` | `App.tsx` with `<AppRouter />` |
-| Router | Vue Router | React Router | @solidjs/router |
-| Head | `@unhead/vue/client` | `@unhead/react/client` | (project-specific; not included by default in base template) |
-
-## Notes
-
-- Use `import { axios, http } from "@/plugins/axios"` in app code (do not import `"axios"` package directly).
-- Gum/Pulse/Dialog are used as modules/hooks/components in Solid (not Vue global plugin registration).
+The `#modal-show` and `#toast-show` elements are portal targets used by the `Modal` and `Toast` components.

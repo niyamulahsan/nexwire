@@ -1,4 +1,4 @@
-# Vite Configuration
+﻿# Vite Configuration
 
 `src/resources/vite.config.ts` configures the Vite dev server and build for the React UI SPA.
 
@@ -106,17 +106,39 @@ npm uninstall sass-embedded
 npm install -D sass
 ```
 
+## Swapping the UI framework
+
+Only the plugin line changes. Everything else (proxy, build output, defines, aliases) stays the same:
+
+```ts
+// Vue (default)
+import vue from "@vitejs/plugin-vue";
+plugins: [vue()],
+
+// React
+import react from "@vitejs/plugin-react";
+plugins: [react()],
+
+// Solid
+import solid from "vite-plugin-solid";
+plugins: [solid()],
+
+// Svelte
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+plugins: [svelte()],
+```
+
 ## Key settings
 
 | Setting               | Value                                                     | Notes                                                                                   |
 | --------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `root`                | Config file's directory (`new URL(".", import.meta.url)`) | Vite serves from the config directory regardless of process CWD                         |
 | `@` alias             | `./src`                                                   | Maps to the UI `src/` directory (`src/resources/src/` in engine)                        |
-| `outDir`              | `../../public`                                            | Build output goes to the Nexwire public directory                                       |
+| `outDir`              | `../../public` (in Nexwire) / `dist` (standalone)         | Build output goes to Nexwire `public/` when used as `src/resources`                     |
 | `server.port`         | `5173`                                                    | Dev server port                                                                         |
 | `VITE_SOCKET_ENABLED` | `JSON.stringify(env.SOCKET === "true")`                   | Boolean inlined into Pulse by both dev and build; must be stringified for Vite `define` |
 | `__SOCKET_ENABLED__`  | `JSON.stringify(env.SOCKET === "true")`                   | Legacy global kept for compatibility; Pulse reads `VITE_SOCKET_ENABLED`                 |
-| `__API_URL__`         | `JSON.stringify(env.APP_URL \|\| "http://localhost:3000")`| Compile-time API base URL fallback                                                      |
+| `__API_URL__`         | `JSON.stringify(apiUrl)`                                  | Compile-time API base URL                                                               |
 | `cacheDir`            | `%LOCALAPPDATA%/nexwire/vite-cache/resources`             | Offloads cache from project directory                                                   |
 
 ## Proxy
@@ -133,23 +155,3 @@ All backend requests are proxied to `env.APP_URL` to avoid CORS issues during de
 The `/socket.io` entry is only added when `SOCKET` is exactly `"true"`; with realtime disabled there is nothing to proxy, and Vite does not hold a websocket upgrade path open to a server that is not listening on it. This matches the backend default: an unset `SOCKET` means off.
 
 The UI never reads `SOCKET` at runtime. `VITE_SOCKET_ENABLED` is inlined into the client by Vite in both dev and build, so `SOCKET=false` produces a no-op Pulse client even after a dev-server restart or a cached `/@vite/env` module. `__SOCKET_ENABLED__` is still emitted for compatibility, but new code should not rely on it.
-
-## Env behavior
-
-- `APP_URL` = backend target (e.g. `http://localhost:3000`)
-- `SOCKET=true` enables socket proxy + socket flag
-- `SOCKET` unset/false means realtime disabled by default
-
-## Vue vs React
-
-Only the framework plugin changes. Everything else (proxy, build output, defines, aliases, SCSS options) stays the same:
-
-```ts
-// Vue
-import vue from "@vitejs/plugin-vue";
-plugins: [vue()],
-
-// React
-import react from "@vitejs/plugin-react";
-plugins: [react()];
-```

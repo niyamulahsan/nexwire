@@ -6,7 +6,7 @@ Frontend integration for the [Notifications](/guide/notification) backend module
 The CLI only generates backend code. The React components below are copy-paste references. Adapt them to your layout, styling, or component library.
 :::
 
-## Step 1: Create the NotificationBell component
+### Step 1: Create the NotificationBell component
 
 Create `src/resources/src/components/NotificationBell.tsx`:
 
@@ -193,7 +193,7 @@ Create `src/resources/src/assets/scss/_notification-bell.scss`:
 }
 ```
 
-## Step 2: Add NotificationBell to the header
+### Step 2: Add NotificationBell to the header
 
 In `src/resources/src/layouts/Layout/Header.tsx`:
 
@@ -208,7 +208,7 @@ import NotificationBell from "@/components/NotificationBell";
 </div>
 ```
 
-## Step 3: Create the notifications page
+### Step 3: Create the notifications page
 
 Create `src/resources/src/pages/notifications/index.tsx`:
 
@@ -330,7 +330,7 @@ export default function NotificationsPage() {
 @media (max-width: 768px) { .notifications-page { padding: 0; } }
 ```
 
-## Step 4: Add the route
+### Step 4: Add the route
 
 ```tsx
 {
@@ -340,7 +340,7 @@ export default function NotificationsPage() {
 }
 ```
 
-## Real-time updates
+### Real-time updates
 
 ```ts
 const channel = pulse.channel(`user:${user.id}`);

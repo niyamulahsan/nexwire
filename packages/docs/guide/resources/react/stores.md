@@ -1,91 +1,72 @@
-# Stores
+﻿# Stores
 
-The React UI uses **Zustand** for state management. Stores live in `src/resources/src/stores/`.
+The React UI uses Zustand for state management. Stores live in `src/resources/src/stores/`.
 
 ## Auth Store
+
+`src/resources/src/stores/auth.ts`
 
 ```ts
 import { create } from "zustand";
 import { axios } from "@/plugins/axios";
 
-type User = { id: number | string; name?: string; email?: string; [k: string]: any };
-
-type AuthState = {
-  user: User | null;
-  loading: boolean;
-  initialized: boolean;
-  isAuthenticated: boolean;
-  bootstrap: () => Promise<void>;
-  login: (payload: { email: string; password: string }) => Promise<any>;
-  register: (payload: any) => Promise<any>;
-  logout: () => Promise<void>;
-  // other auth actions (forgot/reset/verify) follow the same pattern
-};
-
 export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
-  loading: false,
+  isAuthenticated: false,
+  processing: false,
   initialized: false,
-  get isAuthenticated() { return !!get().user; } as any, // actual store uses explicit state
-  bootstrap: async () => { /* restore/verify session */ },
-  login: async (payload) => { /* POST /api/auth/login, set user */ },
+
+  syncUser: (value) => set({ user: value, isAuthenticated: !!value }),
+  bootstrap: async () => { /* restore/verify session via /api/auth/me */ },
+  login: async (payload) => { /* POST /api/auth/login */ },
   register: async (payload) => { /* POST /api/auth/register */ },
-  logout: async () => { /* POST /api/auth/logout, clear user */ },
+  verifyEmail: async (payload) => { /* POST /api/auth/verify-email */ },
+  forgotPassword: async (payload) => { /* POST /api/auth/forgot-password */ },
+  resetPassword: async (payload) => { /* POST /api/auth/reset-password */ },
+  logout: async () => { /* POST /api/auth/logout and clear user */ },
 }));
 ```
 
-Common actions (same intent as Vue):
+| Action                    | Description                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `bootstrap()`             | Restores/verifies the session (called by route guards; deduped while in flight) |
+| `login(payload)`          | Authenticates and sets `user`                                                   |
+| `register(payload)`       | Creates a new account                                                           |
+| `logout()`                | Clears session and user state                                                   |
+| `forgotPassword(payload)` | Sends password reset link                                                       |
+| `resetPassword(payload)`  | Resets password with token                                                      |
+| `verifyEmail(payload)`    | Verifies email address                                                          |
 
-| Action | Description |
-| --- | --- |
-| `bootstrap()` | Called by route guards to restore/verify session |
-| `login(credentials)` | Authenticates and sets `user` |
-| `register(data)` | Creates account |
-| `logout()` | Clears session and redirects/clears state |
-| `forgotPassword(email)` | Sends password reset link |
-| `resetPassword(data)` | Resets password with token |
-| `verifyEmail(data)` | Verifies email address |
+## UI Store
 
-## UI Store (`admin-ui`)
+`src/resources/src/stores/admin-ui.ts`
 
 ```ts
 import { create } from "zustand";
 
-export const useAdminUiStore = create((set) => ({
+export const useAdminUiStore = create((set, get) => ({
+  themeMode: "dark",
   sidebarCollapsed: false,
-  themeMode: "light" as "light" | "dark" | "auto",
-  toggleSidebar: () => set((s: any) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
-  toggleTheme: () => { /* cycles light/dark/auto */ },
+
+  initTheme: () => { /* read/apply saved theme */ },
+  toggleTheme: () => { /* light <-> dark */ },
+  toggleSidebar: () => { /* desktop collapse / mobile offcanvas */ },
+  closeSidebar: () => { /* close mobile offcanvas or collapse desktop */ },
 }));
 ```
 
-| Action | Description |
-| --- | --- |
-| `toggleSidebar()` | Collapses/expands dashboard sidebar |
-| `toggleTheme()` | Cycles light -> dark -> auto (applies theme mode) |
+| Action            | Description                                           |
+| ----------------- | ----------------------------------------------------- |
+| `initTheme()`     | Applies saved theme (`localStorage`) to the document  |
+| `toggleTheme()`   | Toggles light/dark theme                              |
+| `toggleSidebar()` | Toggles sidebar (desktop collapse / mobile offcanvas) |
+| `closeSidebar()`  | Closes/collapses the sidebar                          |
 
-## Usage
+Usage:
 
 ```tsx
 import { useAuthStore } from "@/stores/auth";
 
-export default function HeaderUser() {
-  const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
-  return <button onClick={() => void logout()}>{user?.name}</button>;
-}
+const user = useAuthStore((s) => s.user);
+const logout = useAuthStore((s) => s.logout);
 ```
-
-## Vue vs React (stores)
-
-| Topic | Vue | React |
-| --- | --- | --- |
-| Library | Pinia (`defineStore`) | Zustand (`create`) |
-| State access | `store.user` / `storeToRefs()` | `useStore((s) => s.user)` selector |
-| Computed/getters | Pinia `getters` | derived values/selectors (or state fields) |
-| Actions | Pinia `actions` | functions in store object |
-| Outside components | store is callable directly | `useStore.getState()` / `useStore.setState()` |
-
-::: tip
-Keep API logic in stores/actions, not in generic components. Components should receive props/callbacks.
-:::

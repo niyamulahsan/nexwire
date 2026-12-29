@@ -1,195 +1,395 @@
 ﻿# Components
 
-Reusable UI components live in `src/resources/src/components/`.
+All reusable UI components live in `src/resources/src/components/`.
 
-## Form Inputs
+## Component list
 
-| Component | File | Purpose |
+| Component | File | Description |
 | --- | --- | --- |
-| `Input` | `Input.tsx` | Text/number/date-like input with label, validation, formatting categories |
-| `InputGroup` | `InputGroup.tsx` | Input with readonly/calculated right side |
+| `Button` | `Button.tsx` | Styled button with label and optional icon |
+| `Input` | `Input.tsx` | Text/number input with label, focus, formatting, validation |
 | `InputPasswordToggle` | `InputPasswordToggle.tsx` | Password input with show/hide toggle |
-| `Select` | `Select.tsx` | Select dropdown (array/object options) |
+| `InputGroup` | `InputGroup.tsx` | Two-part input (prefix + value) |
 | `Checkbox` | `Checkbox.tsx` | Checkbox input |
 | `Radio` | `Radio.tsx` | Radio input |
-| `Switch` | `Switch.tsx` | Toggle switch |
-| `TextArea` | `TextArea.tsx` | Multiline text input |
-| `Datepicker` | `Datepicker.tsx` | Date/month/year/datetime picker (`react-datepicker`) |
-
-## Action / Layout / Data / Feedback
-
-| Component | File | Purpose |
-| --- | --- | --- |
-| `Button` | `Button.tsx` | Styled button (label/icon/children) |
-| `Href` | `Href.tsx` | Styled anchor/link-like action |
-| `Pagebar` | `Pagebar.tsx` | Portal title/actions into header page bar target |
-| `Refresh` | `Refresh.tsx` | Portal refresh/action area into header target |
-| `Modal` | `Modal.tsx` | Bootstrap modal with ref API (`open/close`) |
-| `DataTable` | `datatable/index.tsx` | Table with search/pagination/select/remove/loading/empty states |
-| `DataTableSkeleton` | `datatable/DataTableSkeleton.tsx` | Table loading skeleton |
-| `Toast` | `Toast.tsx` | Toast notifications (ref API) |
+| `Switch` | `Switch.tsx` | Toggle switch with status indicator |
+| `Select` | `Select.tsx` | Select dropdown |
+| `Datepicker` | `Datepicker.tsx` | Date picker (mode-based) |
+| `TextArea` | `TextArea.tsx` | Textarea with label and max-length counter |
+| `Modal` | `Modal.tsx` | Bootstrap modal (callback ref handle with `open()` / `close()`) |
+| `Toast` | `Toast.tsx` | Bootstrap toast (callback ref handle with `toastme()`) |
 | `Spinner` | `Spinner.tsx` | Loading spinner |
+| `Pagebar` | `Pagebar.tsx` | Header title bar (portal target `#pagebar`) |
+| `Refresh` | `Refresh.tsx` | Header refresh slot (portal target `#refresh`) |
+| `Href` | `Href.tsx` | Styled anchor/link |
+| `DataTable` | `datatable/index.tsx` | Paginated table with search/sort/selection |
 
-## Common prop conventions
+## Solid 2 conventions
 
-- `err`: validation error string/boolean (shown under field)
-- `must`: required marker
-- `label`: field label
-- `topclass` / `parentclass`: wrapper class (component-specific)
-- controlled values use `value` + `onChange` / `onValueChange` (Solid pattern)
+- Components are plain Solid functions (`.tsx`).
+- Use `class` (not `className`).
+- Many components forward extra attributes via rest props.
+- Inputs commonly use `value` + `onValueChange(...)` (and may also accept native `onChange`).
+- `Modal`/`Toast` expose imperative handles via callback ref: `ref={(h) => (modal = h)}`.
+
+## Button
+
+```tsx
+import Button from "@/components/Button";
+
+<Button type="submit" class="btn btn-primary" label="Save" icon="bi bi-check" />
+<Button class="btn btn-outline-secondary" onClick={onCancel}>Cancel</Button>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `""` | Button text |
+| `icon` | `string` | `""` | Bootstrap icon class |
+| `type` | `string` | `"button"` | Native button type |
+| `class` | `string` | `""` | CSS classes |
+| `children` | `JSX.Element` | - | Custom content (overrides label/icon) |
+| ...rest | native button attrs | - | forwarded to `<button>` |
 
 ## Input
 
 ```tsx
+import Input from "@/components/Input";
+
 <Input
+  id="email"
   label="Email"
-  type="email"
   value={form.data.email}
-  onChange={(e) => form.set("email", e.target.value)}
+  onValueChange={(v) => form.set("email", v)}
   err={form.errors.email}
-  must
+  must={true}
 />
 ```
 
-Key props: `value`, `onChange`, `onValueChange(value,e)`, `label`, `focus`, `must`, `err`, `category`, `hood`, `readonly`, `topclass`, native input attrs.
+### Props
 
-`category` formatting: `number`, `decimal`, `+decimal-`, `mobile`, `tax-period`, `bin`, `challan-number`, `echallan-number`.
-
-## InputGroup
-
-```tsx
-<InputGroup label="Code" value={code} onChange={(e) => setCode(e.target.value)} calcdata={code.toUpperCase()} />
-```
-
-Key props: `value`, `onChange/onValueChange`, `calcdata`, `placeholder1`, `half`, `category`, `label`, `err`, `must`.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | `""` | Current value |
+| `onValueChange` | `(value: string, e) => void` | - | Formatted value callback (preferred for Gum/forms) |
+| `onChange` | `(e) => void` | - | Native input handler |
+| `label` | `string` | `""` | Label text |
+| `focus` | `boolean` | `false` | Auto-focus on mount |
+| `must` | `boolean` | `false` | Required indicator |
+| `err` | `string \| boolean` | `false` | Error message/state |
+| `category` | `string` | `""` | Formatter (`number`, `decimal`, `+decimal-`, `mobile`, `tax-period`, `bin`, `challan-number`, `echallan-number`) |
+| `hood` | `string \| boolean \| number` | `""` | Right-side hint |
+| `readonly` | `boolean` | `false` | Read-only |
+| `topclass` | `string` | `""` | Wrapper class |
+| `maxlength` | `number` | - | Max length (also shows counter) |
+| `autocomplete` | `string` | auto | Autocomplete (`off` for numeric categories by default) |
+| `class` | `string` | `""` | Input class |
+| ...rest | native input attrs | - | forwarded to `<input>` |
 
 ## InputPasswordToggle
 
 ```tsx
+import InputPasswordToggle from "@/components/InputPasswordToggle";
+
 <InputPasswordToggle
   id="password"
   label="Password"
-  topclass="mb-3"
   value={form.data.password}
-  onChange={(e) => form.set("password", e.target.value)}
-  err={form.errors?.password}
-  must
-  focus
+  onValueChange={(v) => form.set("password", v)}
+  err={form.errors.password}
 />
 ```
 
-Key props: `id`, `label`, `topclass`, `value` (`string|number`), `onChange`, `onValueChange(value)`, `must`, `err`, `maxLength`, `focus`, plus normal input attributes (`placeholder`, `autoComplete`, etc.).
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `""` | Value |
+| `onValueChange` | `(value: string) => void` | - | Value callback |
+| `onChange` | `(e) => void` | - | Native input handler |
+| `label` | `string` | `""` | Label text |
+| `focus` | `boolean` | `false` | Auto-focus |
+| `must` | `boolean` | `false` | Required indicator |
+| `err` | `string \| boolean` | `false` | Error message/state |
+| `topclass` | `string` | `""` | Wrapper class |
+| `maxLength` | `number \| string` | - | Max length |
+| `id` | `string` | auto | Input id |
+| `class` | `string` | `""` | Input class |
+| ...rest | native input attrs | - | forwarded to `<input>` |
+
+## InputGroup
+
+Two-part input (editable left value + readonly/calculated right side).
+
+### Props (common)
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string \| number` | `""` | Left input value |
+| `onValueChange` | `(value: string, e?) => void` | - | Value callback |
+| `calcdata` | `string \| number` | `""` | Right-side readonly value |
+| `label` | `string` | `""` | Label |
+| `category` | `string` | `""` | Formatter |
+| `half` | `boolean` | `false` | 50/50 split |
+| `must` | `boolean` | `false` | Required indicator |
+| `err` | `string \| boolean` | `false` | Error state/message |
+| `hood` | `string \| number \| boolean` | - | Right-side label hint |
+| `topclass` | `string` | `""` | Wrapper class |
+
+## Checkbox
+
+```tsx
+import Checkbox from "@/components/Checkbox";
+
+<Checkbox
+  id="remember"
+  label="Remember me"
+  checked={!!form.data.remember}
+  onChange={(e: any) => form.set("remember", e.currentTarget.checked)}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | `false` | Checked state |
+| `label` | `string` | `""` | Label text |
+| `id` | `string` | auto | Input id |
+| `topclass` | `string` | `""` | Wrapper class |
+| `class` | `string` | `""` | Input class |
+| `onChange` | `(e) => void` | - | Native change handler |
+| ...rest | native input attrs | - | forwarded to `<input>` |
+
+## Radio
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | `""` | Radio group name |
+| `label` | `string` | `""` | Label text |
+| `checked` | `boolean` | `false` | Checked state |
+| `id` | `string \| number` | auto | Input id |
+| `onChange` | `(e) => void` | - | Native change handler |
+| ...rest | native input attrs | - | forwarded to `<input>` |
+
+## Switch
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | `false` | Checked state |
+| `vertical` | `boolean` | `false` | Vertical layout |
+| `text` | `string` | `""` | Text when checked |
+| `blank` | `string` | `""` | Text when unchecked |
+| `topclass` | `string` | `""` | Wrapper class |
+| `class` | `string` | `""` | Input class |
+| ...rest | native input attrs | - | forwarded to `<input>` |
 
 ## Select
 
 ```tsx
+import Select from "@/components/Select";
+
 <Select
-  label="Role"
-  options={[{ id: "admin", title: "Admin" }, { id: "user", title: "User" }]}
-  value={role}
-  onChange={(value) => setRole(value)}
-  err={errors.role}
+  label="Status"
+  value={form.data.status}
+  options={[{ id: "active", title: "Active" }, { id: "inactive", title: "Inactive" }]}
+  onValueChange={(v) => form.set("status", v)}
 />
 ```
 
-Key props: `options`, `value`, `onChange(value, option)`, `placeholder`, `label/title`, `must`, `err`, `parentclass`, `disabled`.
+### Props
 
-## Checkbox / Radio / Switch
-
-```tsx
-<Checkbox id="agree" label="I agree" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-<Radio id="male" name="gender" label="Male" checked={gender === "male"} onChange={() => setGender("male")} />
-<Switch checked={enabled} onChange={(e) => setEnabled(e.target.checked)} text="Active" blank="Inactive" />
-```
-
-Switch supports `id`/`htmlFor` label toggling and `vertical` layout.
-
-## TextArea
-
-```tsx
-<TextArea label="Note" value={note} onChange={(e) => setNote(e.target.value)} maxLength={120} />
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `any` | `""` | Selected value |
+| `options` | `any[]` | `[]` | Option list (`id/value/title/name/label`) |
+| `label` | `string` | `""` | Label |
+| `placeholder` | `string` | `"Select..."` | Placeholder option |
+| `onChange` | `(value, e) => void` | - | Change callback |
+| `onValueChange` | `(value, e) => void` | - | Value callback |
+| `topclass` / `class` | `string` | `""` | Wrapper/input class |
+| ...rest | native select attrs | - | forwarded to `<select>` |
 
 ## Datepicker
 
 ```tsx
-<Datepicker label="Date" value={date} onChange={setDate} />
-<Datepicker label="Month" mode="month" value={month} onChange={setMonth} />
-<Datepicker label="Year" mode="year" value={year} onChange={setYear} />
-<Datepicker label="Date & Time" mode="datetime" value={dateTime} onChange={setDateTime} />
+import Datepicker from "@/components/Datepicker";
+
+<Datepicker label="Date" value={form.data.date} onChange={(date) => form.set("date", date)} mode="date" />
 ```
 
-Key props: `value` (`string|number|Date|null`), `onChange(date|null)`, `mode` (`date|datetime|month|year`), `label`, `placeholder`, `must`, `err`, `hood`, `topclass`.
+### Props
 
-## Button / Href
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `Date \| string \| null` | `null` | Selected value |
+| `onChange` | `(value, e?) => void` | - | Change callback |
+| `mode` | `"date" \| "datetime" \| "month" \| "year"` | `"date"` | Picker mode |
+| `label` | `string` | `""` | Label |
+| `must` | `boolean` | `false` | Required indicator |
+| `err` | `string \| boolean` | `false` | Error state/message |
+| `hood` | `string \| boolean` | - | Right-side hint |
+| `topclass` / `parentclass` / `class` | `string` | `""` | Classes |
+| ...rest | native attrs | - | forwarded to input |
+
+## TextArea
 
 ```tsx
-<Button className="btn btn-primary" label="Save" icon="bi bi-check2" type="submit" />
-<Href className="btn btn-outline-primary" to="/users" label="Users" icon="bi bi-link-45deg" />
+<TextArea label="Notes" value={form.data.notes} onValueChange={(v) => form.set("notes", v)} rows={4} />
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `""` | Value |
+| `onValueChange` | `(value, e) => void` | - | Value callback |
+| `label` | `string` | `""` | Label |
+| `placeholder` | `string` | `""` | Placeholder |
+| `must` | `boolean` | `false` | Required indicator |
+| `err` | `string \| boolean` | `false` | Error state/message |
+| `maxlength` | `number` | - | Max length |
+| `rows` | `number` | `3` | Rows |
+| `topclass` / `class` | `string` | `""` | Classes |
+| ...rest | native textarea attrs | - | forwarded to `<textarea>` |
 
 ## Modal
 
+`Modal.tsx` exposes `open()` and `close()` via callback ref.
+
 ```tsx
-const modal = useRef<ModalHandle>(null);
-<Modal ref={modal} id="demo" title="Demo" size="md" footer={<Button label="Close" onClick={() => modal.current?.close()} />}>
-  Content
+import Modal, { type ModalHandle } from "@/components/Modal";
+
+let modal: ModalHandle | undefined;
+
+<button class="btn btn-primary" onClick={() => modal?.open()}>Open</button>
+<Modal ref={(h) => (modal = h)} id="example" title="Example">
+  <div>Body</div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" onClick={() => modal?.close()}>Close</button>
+  </div>
 </Modal>
 ```
 
-Ref API: `open()`, `close()`.
+### Props / API
 
-## Pagebar / Refresh
-
-```tsx
-<Pagebar title="Dashboard" />
-<Refresh><Button className="btn btn-sm btn-outline-secondary" icon="bi bi-arrow-clockwise" /></Refresh>
-```
-
-Both portal into layout targets (`#pagebar`, `#refresh`).
+| Prop / API | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Required modal id |
+| `title` | `string` | Header title |
+| `size` | `string` | Bootstrap modal size (`md` default) |
+| `children` | `JSX.Element` | Modal body/content |
+| `ref` | `(handle: ModalHandle) => void` | Receives `{ open, close }` |
+| `open()` | function | Opens modal |
+| `close()` | function | Closes modal |
 
 ## Toast
 
+`Toast.tsx` exposes `toastme(msg, bg)` via callback ref.
+
 ```tsx
-const toast = useRef<ToastHandle>(null);
-toast.current?.toastme("Saved", "success");
-<Toast ref={toast} />
+import Toast, { type ToastHandle } from "@/components/Toast";
+
+let toast: ToastHandle | undefined;
+<button onClick={() => toast?.toastme("Saved", "success")}>Toast</button>
+<Toast ref={(h) => (toast = h)} />
+```
+
+## Spinner
+
+```tsx
+import Spinner from "@/components/Spinner";
+
+<Spinner size="3rem" text="Loading..." />
+```
+
+## Pagebar
+
+```tsx
+import Pagebar from "@/components/Pagebar";
+
+<Pagebar title="Dashboard" />
+```
+
+Portals content into the header `#pagebar` target.
+
+## Refresh
+
+Portals content into the header `#refresh` target.
+
+```tsx
+import Refresh from "@/components/Refresh";
+
+<Refresh>
+  <button class="btn btn-sm btn-outline-secondary" onClick={reload}>Refresh</button>
+</Refresh>
+```
+
+## Href
+
+```tsx
+import Href from "@/components/Href";
+
+<Href href="/users" label="Users" icon="bi bi-people" />
 ```
 
 ## DataTable
 
+Solid DataTable uses function props for rows/headers.
+
 ```tsx
+import DataTable from "@/components/datatable";
+
 <DataTable
   data={users}
-  search={params.search}
   option={[10, 25, 50]}
-  filters={{ status: "active" }}
-  loading={loading}
-  fetcher={userStore.index}
-  onRemove={(ids) => remove(ids)}
+  fetcher={(q) => store.fetchUsers(q)}
   thead={<><th>Name</th><th>Email</th></>}
-  renderRow={(row) => (<><td>{row.name}</td><td>{row.email}</td></>)}
+  tbody={(td, i) => <><td>{td.name}</td><td>{td.email}</td></>}
 />
 ```
 
-Key props: `data`, `search`, `loop`, `option` (default `[]`), `removable/countable/searchable/optionable`, `disabled`, `filters`, `fetcher`, `skeletonRows`, `skeletonCols`, `emptyText`, `emptyColspan`, `empty`, `thead`, `customhead`, `tbody(row,index)` / `renderRow(row,index)`, `custombody`, `extra`, `extraTools`, `onRemove(ids)`.
+### Props
 
-Behavior:
-- missing `data` (initial load) => skeleton table
-- loaded but empty rows => empty-state row (`empty` or `emptyText`)
-- `loop` overrides `data.data` rows when provided
-- built-in search/page-size/pagination preserve URL query and merge `filters` last
-- with `fetcher`, DataTable calls the fetcher via `gum.getWith` and syncs the URL (don't also `watch` the route query in the page)
-- without `fetcher`, DataTable updates the URL via `gum.get(..., { skipFetch: true })` and the page watches the query
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | paginator-like object | - | Table data |
+| `search` | `string` | `""` | Initial search text |
+| `loop` | `Row[] \| false` | `false` | Override rows (`data.data`) |
+| `option` | `Array<string\|number>` | `[]` | Page-size options |
+| `removable` | `boolean` | `true` | Show row selection/remove UI |
+| `countable` | `boolean` | `true` | Show row index column |
+| `searchable` | `boolean` | `true` | Show search box |
+| `optionable` | `boolean` | `true` | Show page-size select |
+| `disabled` | `boolean` | `false` | Disable selection controls |
+| `filters` | `Record<string, unknown>` | `{}` | Extra query filters (merged last) |
+| `fetcher` | `(params) => Promise<any> \| any` | - | Fetch mode (`gum.getWith(...)`) |
+| `skeletonRows` / `skeletonCols` | `number \| string` | `5` / `4` | Skeleton shape |
+| `emptyText` | `string` | `"No records found."` | Empty-state text |
+| `emptyColspan` | `number \| string` | auto | Empty row colspan |
+| `onRemove` | `(ids) => void` | - | Remove selected ids |
 
-**Fetcher rule:** when using DataTable, `fetcher(params)` should do the actual data request (e.g. `axios.get(...)` / store method) and return the data. Do **not** call `gum.get/getWith` inside the fetcher — DataTable already handles gum navigation/query sync.
+### Slots/props for content
 
-## Vue vs Solid
+| Prop | Purpose |
+| --- | --- |
+| `thead` | Header cells |
+| `tbody` / `renderRow` | Row renderer (`(row, index) => JSX`) |
+| `customhead` | Full custom `<thead>` |
+| `custombody` | Full custom `<tbody>` |
+| `empty` | Custom empty content |
+| `extra` | Extra content above table |
+| `extraTools` | Extra toolbar content |
 
-| Topic | Vue | Solid |
-| --- | --- | --- |
-| Value binding | `v-model` | `value` + `onChange` / `onValueChange` |
-| Slots | named/scoped slots (`#thead`, `#tbody`) | props/children (`thead`, `tbody`/`renderRow`, `children`) |
-| Modal/Toast control | template refs / exposed methods | `useRef<ModalHandle/ToastHandle>()` |
-| Datepicker lib | `@vuepic/vue-datepicker` | `react-datepicker` (same mode/prop intent) |
-| DataTable row render | slot (`#tbody="{ td }"`) | `renderRow(row, index)` / `tbody(row, index)` function |
+### Behavior
+
+- Shows skeleton when `data` is missing.
+- Shows empty-state row when loaded with no rows.
+- `loop` overrides `data.data` when provided as an array.
+- `fetcher` mode uses `gum.getWith(...)` and syncs URL query.
+- Without `fetcher`, it updates URL via `gum.get(..., { skipFetch: true })`.

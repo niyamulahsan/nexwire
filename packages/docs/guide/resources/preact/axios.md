@@ -1,8 +1,6 @@
 # Axios
 
-The Preact UI uses the same axios plugin contract as Vue: `src/resources/src/plugins/axios.ts`.
-
-It is imported as a side-effect in `main.tsx` so defaults/interceptor are configured on app boot:
+The UI HTTP clients live in `src/resources/src/plugins/axios.ts` and are imported as a side-effect in `main.tsx` (so defaults/interceptor are configured on app boot):
 
 ```ts
 import "@/plugins/axios";
@@ -16,10 +14,10 @@ import "@/plugins/axios";
 import { axios, http } from "@/plugins/axios";
 ```
 
-| Export | Use for | Behavior |
-| --- | --- | --- |
-| `axios` | App/backend API calls | Configured client (base URL, credentials, JSON headers, 401 redirect interceptor) |
-| `http` | External/third-party APIs | Clean/plain `axios.create()` instance (no app baseURL, no app credentials/headers, no 401 redirect interceptor) |
+| Export  | Use for                   | Behavior                                                                                                        |
+| ------- | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `axios` | App/backend API calls     | Configured client (base URL, credentials, JSON headers, 401 redirect interceptor)                               |
+| `http`  | External/third-party APIs | Clean/plain `axios.create()` instance (no app baseURL, no app credentials/headers, no 401 redirect interceptor) |
 
 ::: warning Import rule
 Do not import from the `"axios"` package directly in UI code. Import from `@/plugins/axios`.
@@ -28,22 +26,27 @@ The template enforces this with Biome `noRestrictedImports` for `src/resources/s
 
 ## `axios` defaults (app client)
 
-| Setting | Value |
-| --- | --- |
-| `baseURL` | `VITE_API_URL` env var (empty by default — proxied by Vite to `APP_URL`) |
-| `withCredentials` | `true` (sends cookies cross-origin) |
-| `Accept` | `application/json` |
-| `X-Requested-With` | `XMLHttpRequest` |
+| Setting            | Value                                                                    |
+| ------------------ | ------------------------------------------------------------------------ |
+| `baseURL`          | `VITE_API_URL` env var (empty by default — proxied by Vite to `APP_URL`) |
+| `withCredentials`  | `true` (sends cookies cross-origin)                                      |
+| `Accept`           | `application/json`                                                       |
+| `X-Requested-With` | `XMLHttpRequest`                                                         |
 
 ## 401 interceptor (app client)
 
-When a response returns `401` and the current page is not an auth page, `axios` redirects to `/login` with a `redirect` query param so the user returns after login.
+When a response returns `401` and the current page is not an auth page, `axios` redirects to `/login` with a `redirect` query param so the user returns to the original page after login:
 
-Auth pages (`/login`, `/register`, `/forget-password`, `/reset-password`, `/verify-email`) are excluded from redirect.
+```ts
+// Current page: /dashboard
+// 401 response -> redirects to /login?redirect=%2Fdashboard
+```
+
+Auth pages (`/login`, `/register`, `/forget-password`, `/reset-password`, `/verify-email`) are excluded from the redirect.
 
 ## Usage
 
-Use `axios` for app API (stores/actions):
+Use `axios` for your app API (store actions / API calls):
 
 ```ts
 import { axios } from "@/plugins/axios";
@@ -63,14 +66,5 @@ Use Gum for SPA-style visits/forms when appropriate:
 
 ```ts
 const gum = useGum();
-await gum.get("/api/users", { params: { page: 1 } });
+await gum.get("/api/users", { query: { page: 1 } });
 ```
-
-## Vue vs Preact
-
-| Topic | Vue | Preact |
-| --- | --- | --- |
-| Import | `import { axios, http } from "@/plugins/axios"` | Same |
-| Boot wiring | side-effect import in `main.ts` | side-effect import in `main.tsx` |
-| Typical usage | stores/composables/pages | stores/hooks/pages |
-| Rule | no `"axios"` package import | same |

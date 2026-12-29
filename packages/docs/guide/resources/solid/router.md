@@ -1,50 +1,63 @@
-# Router
+﻿# Router
 
-The Solid frontend uses `@solidjs/router` (v2) with `createRouter`.
-
-## Setup
+Routes are defined in `src/resources/src/router/index.tsx` using `@solidjs/router`.
 
 ```tsx
-// src/router/index.tsx
-import { Show, createEffect } from "solid-js";
 import { createRouter, useNavigate } from "@solidjs/router";
-
-const Protected = (props: any) => (
-  <RequireAuth>
-    <DashboardLayout>{props.children}</DashboardLayout>
-  </RequireAuth>
-);
-
-const Guest = (props: any) => (
-  <GuestOnly>
-    <AuthLayout>{props.children}</AuthLayout>
-  </GuestOnly>
-);
+import { createEffect, Show } from "solid-js";
+import DashboardLayout from "@/layouts/Layout";
+import Dashboard from "@/pages/dashboard/index";
+import NotFound from "@/pages/NotFound";
+import { RouteProgress } from "@/plugins/routeProgress";
+import { authInitialized, bootstrapAuth, isAuthenticated } from "@/stores/auth";
 
 export const Router = createRouter({
   routes: [
     { path: "/", component: Protected, children: [{ path: "/", component: Dashboard }] },
-    {
-      component: Guest,
-      children: [
-        { path: "/login", component: Login },
-        { path: "/register", component: Register },
-        { path: "/forget-password", component: ForgetPassword },
-        { path: "/reset-password", component: ResetPassword },
-        { path: "/verify-email", component: VerifyEmail },
-      ],
-    },
-    { path: "*404", component: () => <Guest><Login /></Guest> },
-  ],
+    { component: Guest, children: [/* /login, /register, ... */] },
+    { path: "*404", component: NotFound }
+  ]
 });
 
 export function AppRouter() {
-  return <Router>{(props) => <><RouteProgress />{props.children}</>}</Router>;
+  return <Router>{(props: any) => <><RouteProgress />{props.children}</>}</Router>;
 }
 ```
 
-## Notes (Solid 2)
+### Scroll behavior
 
-- This template uses **Solid 2** (`solid-js ^2`) + `@solidjs/router ^2` + `@solidjs/web ^2`.
-- Uses native Solid 2 APIs: `createEffect(compute, effect)`, signals, `omit` (replaces Solid 1 `splitProps`), router v2 `createRouter`.
-- Use plain `<a href="/path">` for links and `useNavigate()` for programmatic navigation.
+The Solid template uses `@solidjs/router` `createRouter`. Scroll behavior is not custom-configured in `src/resources/src/router/index.tsx` (default behavior applies unless you add your own handling).
+
+## Route structure
+
+- **Protected route** (`/`) — wrapped by `RequireAuth` + `DashboardLayout`
+- **Guest routes** (`/login`, `/register`, `/forget-password`, `/reset-password`, `/verify-email`) — wrapped by `GuestOnly` + `AuthLayout`
+- **Fallback route** (`*404`) — `NotFound`
+
+## Route meta flags
+
+Vue uses `meta.requiresAuth` / `meta.guestOnly`. Solid router in this template does **not** use route meta flags for auth; it uses wrapper components (`RequireAuth`, `GuestOnly`).
+
+## Auth guard
+
+Solid uses wrapper components (`RequireAuth` / `GuestOnly`) with Solid 2 `createEffect(compute, effect)` for redirects.
+
+- `RequireAuth`: bootstraps auth, redirects unauthenticated users to `/login`.
+- `GuestOnly`: bootstraps auth, redirects authenticated users to `/`.
+
+Both guards render children only when auth state is ready and matches the guard condition (`<Show when={...}>`).
+
+## Adding a new page
+
+1. Create the page under `src/resources/src/pages/<feature>/index.tsx`.
+2. Add a route object in `createRouter({ routes: [...] })`.
+3. Put it under the `Protected` route for authenticated pages.
+4. Add a sidebar/nav link if needed.
+
+## Lazy loading
+
+You can lazy-load pages with Solid lazy patterns when needed (the default template currently imports pages directly).
+
+## Route progress bar
+
+`<RouteProgress />` is rendered by `AppRouter()` and shows a top progress bar during route navigation.

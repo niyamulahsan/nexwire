@@ -1,21 +1,25 @@
-# Hooks / Composables
+﻿# Composables
 
-Vue calls these "composables"; in React the equivalent is custom hooks.
+Vue calls these "composables"; in React the equivalent is hooks/helpers.
 
-In the current React template, auth helpers are exported from `src/resources/src/stores/auth.ts` (there is no separate `src/resources/src/composables/` folder by default).
+In the current React template there is no `src/resources/src/composables/` folder by default. Auth helpers are exported from `src/resources/src/stores/auth.ts`.
 
 ## `useAuth`
 
 ```ts
 import { useAuth } from "@/stores/auth";
+
+const { user, isAuthenticated } = useAuth();
 ```
 
-Typical return values:
+### Return values
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `user` | `User \| null` | Current authenticated user |
+| `user` | `AuthUser \| null` | The current authenticated user |
 | `isAuthenticated` | `boolean` | `true` when a user is logged in |
+
+For actions (`login`, `logout`, `bootstrap`, etc.), use `useAuthStore()`.
 
 ### Usage
 
@@ -24,34 +28,62 @@ import { useAuth } from "@/stores/auth";
 
 export default function Profile() {
   const { user, isAuthenticated } = useAuth();
-  if (!isAuthenticated) return null;
+  if (!isAuthenticated) return <div>Please log in.</div>;
   return <div>Welcome, {user?.name}</div>;
 }
 ```
 
-## `hasRole` / `authUser`
-
-The React auth store also exports `hasRole(...)` and `authUser()` helpers (same intent as Vue).
+## `hasRole`
 
 ```ts
-import { hasRole, authUser } from "@/stores/auth";
+import { hasRole } from "@/stores/auth";
 
 if (hasRole("admin")) {
   // show admin panel
 }
 
+if (hasRole("admin", "editor")) {
+  // user is admin OR editor
+}
+```
+
+## `authUser`
+
+```ts
+import { authUser } from "@/stores/auth";
+
 const user = authUser();
 ```
 
-## Vue vs React
+Returns the current user (or `{}` fallback) as a plain helper.
 
-| Topic | Vue | React |
-| --- | --- | --- |
-| Name | Composable (`useAuth`) | Hook/helper (`useAuth`) |
-| Location | `src/resources/src/composables/useAuth.ts` | `src/resources/src/stores/auth.ts` (current template) |
-| Reactivity | Vue refs/computed | Zustand selectors / store state |
-| Usage | SFC `<script setup>` | function component/hook |
+## Auth store helpers (`@/stores/auth`)
 
-::: tip
-For new React code, prefer direct Zustand selectors (`useAuthStore((s) => s.user)`) when simple. Use `useAuth()` when you want a small convenience API.
-:::
+`useAuthStore()` exposes state + actions (Zustand):
+
+```ts
+import { useAuthStore } from "@/stores/auth";
+
+const user = useAuthStore((s) => s.user);
+const login = useAuthStore((s) => s.login);
+```
+
+### Available helpers
+
+| Export | Description |
+| --- | --- |
+| `useAuth()` | Minimal auth state hook (`user`, `isAuthenticated`) |
+| `useAuthStore(selector)` | Zustand hook (full store/actions) |
+| `authUser()` | Current user object or `{}` |
+| `hasRole(...roles)` | Role check (`name`/`title`/`slug`, case-insensitive) |
+
+## Direct plugin imports
+
+As in Vue, use plugin modules directly (no composable wrapper needed):
+
+| Need | Import |
+| --- | --- |
+| Gum | `import { useGum } from "@/plugins/gum"` |
+| Pulse | `import { pulse } from "@/plugins/pulse"` |
+| Dialog | `import { dialog } from "@/plugins/dialog"` |
+| Browser detect | `import { browserDetect } from "@/plugins/browserDetect"` |

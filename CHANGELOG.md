@@ -8,11 +8,14 @@
 - **Template/Frontend (Svelte 5 baseline)**: added native Svelte 5 frontend template (`template/views/svelte`, runes + `sv-router`) with gum/route-progress bindings and core UI components.
 - **Template/UI (NotFound pages)**: added NotFound pages and catch-all routes for Vue/React/Preact/Solid/Svelte template frontends.
 - **Docs (Preact UI)**: added Preact UI docs (`packages/docs/guide/resources/preact/*`), added Preact to docs navigation, and updated quick-start/home docs to list Vue/React/Preact frontend choices.
+- **Scaffolder/Frontend (Svelte option)**: added `svelte` as a selectable frontend in `create-nexwire` (`--frontend=svelte`), added Svelte frontend sync/manifest (`template/views/svelte/package.frontend.json`, `scripts/sync-template.mjs`), bundled `packages/create-nexwire/frontends/svelte`, and updated `applyFrontend()` to copy `svelte.config.js`.
 
 ### Changed
 - **Template/UI (React/Preact DataTable parity)**: aligned React/Preact DataTable behavior with Vue (`loop` data support, `tbody(row, index)` alias alongside `renderRow`, empty-state row rendering, lodash-es debounced search, and size changes without forcing `page=1`); synced template and scaffolder frontend copies.
 - **Template/Preact cleanup**: removed Preact test artifacts (audit-log page/route/sidebar entry and dashboard backup) and restored the base Preact dashboard page to match the React template.
 - **Docs/AGENTS**: updated React/Preact DataTable docs and frontend AGENTS notes to match the current component contract.
+- **Template/Frontend AGENTS (Vue/React/Preact/Solid/Svelte)**: did a one-by-one contract audit against real components and corrected AGENTS.md contracts (Solid 2/Svelte 5-native rules, prop/event/snippet/ref naming, DataTable behavior/props). Fixed Svelte AGENTS (was incorrectly Solid-copied) and synced scaffolder frontend AGENTS copies where present.
+- **Docs (Frontend UI guides)**: aligned React/Preact/Solid/Svelte resource docs to the Vue docs structure as the standard, checked against actual frontend code patterns (router/store/gum/pulse/component differences), added missing Svelte docs section/nav, and rebuilt Pulse/Gum pages to keep Vue-style section coverage with framework-specific examples.
 
 ### Fixed
 - **Template/UI (React/Preact DataTable typing)**: fixed `loop` prop handling/type narrowing for `false | Row[]`.
@@ -21,6 +24,7 @@
 - **Template/UI (React/Preact Modal loop)**: fixed audit-log modal ref/state loop by using stable `useRef` modal handles and stable `useImperativeHandle` deps.
 - **Template/UI (Solid Pagebar/Refresh)**: fixed portal target lookup to mount-time signal (`createEffect`/Solid 2) so pagebar/refresh render correctly after hard reload.
 - **Template/UI (Preact className)**: normalized touched Preact components to React-style `className` prop handling.
+- **Template/UI (Vue DataTable prop cleanup)**: removed unused `loading` prop from Vue DataTable (template + scaffolder) and aligned DataTable AGENTS/docs contract to actual behavior (skeleton when `data` is missing).
 
 ## [4.5.6] - 2026-12-22
 

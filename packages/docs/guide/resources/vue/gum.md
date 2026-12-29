@@ -11,7 +11,7 @@ Gum does not replace Pinia. The store still owns API data; Gum owns *navigation*
 ## Imports
 
 ```ts
-import { GumPlugin, clearRememberForPath, normalizeValidationErrors, useGum, useGumRemember } from "@/plugins/gum";
+import { useGum, useGumRemember } from "@/plugins/gum";
 ```
 
 ## Mental Model
@@ -101,23 +101,23 @@ All `*With` methods **require `fetcher`** at the type level.
 
 Every visit method accepts the same options object:
 
-| Option           | Type                                              | Default            | Meaning                                                        |
-| ---------------- | ------------------------------------------------- | ------------------ | -------------------------------------------------------------- |
-| `method`         | `"get" \| "post" \| "put" \| "patch" \| "delete"` | `"get"`            | HTTP verb (used directly by `visit()`)                         |
-| `data`           | `object \| FormData`                              | —                  | Request body (ignored for GET)                                 |
-| `query`          | `object`                                          | `route.query`      | Query-string params, always merged into the request params     |
-| `routePath`      | `string`                                          | `route.path`       | Destination path when navigating                               |
-| `replace`        | `boolean`                                         | `false`            | Use `router.replace` instead of `router.push`                  |
-| `preserveState`  | `boolean`                                         | `method !== "get"` | When `false`, clears `useGumRemember` keys for the destination |
+| Option           | Type                                              | Default            | Meaning                                                                        |
+| ---------------- | ------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------ |
+| `method`         | `"get" \| "post" \| "put" \| "patch" \| "delete"` | `"get"`            | HTTP verb (used directly by `visit()`)                                         |
+| `data`           | `object \| FormData`                              | —                  | Request body (ignored for GET)                                                 |
+| `query`          | `object`                                          | `route.query`      | Query-string params, always merged into the request params                     |
+| `routePath`      | `string`                                          | `route.path`       | Destination path when navigating                                               |
+| `replace`        | `boolean`                                         | `false`            | Use `router.replace` instead of `router.push`                                  |
+| `preserveState`  | `boolean`                                         | `method !== "get"` | When `false`, clears `useGumRemember` keys for the destination                 |
 | `preserveScroll` | `boolean`                                         | `false`            | Restore `window.scrollY` after the call, re-applying it until the page settles |
-| `skipFetch`      | `boolean`                                         | `false`            | Skip the network call — navigate only                          |
-| `fetcher`        | `(payload) => Promise<unknown>`                   | —                  | Delegate the network call (e.g. a store method)                |
-| `onBefore`       | `() => boolean \| Promise<boolean>`               | —                  | Return `false` to cancel                                       |
-| `onStart`        | `() => void \| Promise<void>`                     | —                  | Before the network call                                        |
-| `onProgress`     | `(event: AxiosProgressEvent) => void`             | —                  | Raw upload-progress event                                      |
-| `onSuccess`      | `(response: AxiosResponse) => void`               | —                  | After a successful response                                    |
-| `onError`        | `(errors, error) => void`                         | —                  | If provided, the error is swallowed                            |
-| `onFinish`       | `() => void \| Promise<void>`                     | —                  | Always runs, after processing stops                            |
+| `skipFetch`      | `boolean`                                         | `false`            | Skip the network call — navigate only                                          |
+| `fetcher`        | `(payload) => Promise<unknown>`                   | —                  | Delegate the network call (e.g. a store method)                                |
+| `onBefore`       | `() => boolean \| Promise<boolean>`               | —                  | Return `false` to cancel                                                       |
+| `onStart`        | `() => void \| Promise<void>`                     | —                  | Before the network call                                                        |
+| `onProgress`     | `(event: AxiosProgressEvent) => void`             | —                  | Raw upload-progress event                                                      |
+| `onSuccess`      | `(response: AxiosResponse) => void`               | —                  | After a successful response                                                    |
+| `onError`        | `(errors, error) => void`                         | —                  | If provided, the error is swallowed                                            |
+| `onFinish`       | `() => void \| Promise<void>`                     | —                  | Always runs, after processing stops                                            |
 
 ## Form Options
 
@@ -846,14 +846,14 @@ Either way the controls preserve the rest of `route.query` and merge an optional
 
 Both modes pass `preserveScroll: true`, so a page click keeps the reader where they are. Because a listing often swaps its table for a shorter loading skeleton, `restoreScroll` re-applies the saved `window.scrollY` until the document settles (or the user scrolls), and the router's `scrollBehavior` skips its scroll-to-top on a same-path query change — the two together stop a page click from dropping the reader at the top.
 
-| Concern                       | URL-based                                     | Store-owned (`*With`)                                   |
-| ----------------------------- | --------------------------------------------- | ------------------------------------------------------- |
-| Who knows the URL             | Component                                     | Store                                                   |
-| GET/listing                   | `gum.get(url, { skipFetch: true })` + watcher | `gum.getWith({ fetcher })` + no watcher                 |
-| Submit                        | `gum.form.post(url, ...)`                     | `gum.form.postWith({ fetcher })`                        |
-| Delete                        | `gum.delete(url, ...)`                        | `gum.deleteWith({ fetcher })`                           |
-| Refresh after mutation        | Required in `onSuccess`                       | Optional — only if the store does not update itself     |
-| Works with built-in DataTable | Yes                                           | Yes — pass `:fetcher`, drop the watcher                 |
+| Concern                       | URL-based                                     | Store-owned (`*With`)                               |
+| ----------------------------- | --------------------------------------------- | --------------------------------------------------- |
+| Who knows the URL             | Component                                     | Store                                               |
+| GET/listing                   | `gum.get(url, { skipFetch: true })` + watcher | `gum.getWith({ fetcher })` + no watcher             |
+| Submit                        | `gum.form.post(url, ...)`                     | `gum.form.postWith({ fetcher })`                    |
+| Delete                        | `gum.delete(url, ...)`                        | `gum.deleteWith({ fetcher })`                       |
+| Refresh after mutation        | Required in `onSuccess`                       | Optional — only if the store does not update itself |
+| Works with built-in DataTable | Yes                                           | Yes — pass `:fetcher`, drop the watcher             |
 
 Never mix both styles for the same call on one page — one path through the store and one bypassing it will leave the store state out of sync with the URL.
 

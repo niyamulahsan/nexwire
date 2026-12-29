@@ -3,101 +3,85 @@
 `src/resources/vite.config.ts` configures the Vite dev server and build for the Solid UI SPA.
 
 ```ts
-import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, URL } from "node:url";
-import solid from "vite-plugin-solid";
+import { fileURLToPath } from "node:url";
+import solidPlugin from "@solidjs/vite-plugin";
 import { defineConfig, loadEnv } from "vite";
 
-const configDir = path.dirname(fileURLToPath(import.meta.url));
-// When used inside nexwire engine resources (src/resources), ../../ is the engine root (.env lives there).
-// When used standalone (template/views/react), local .env is used.
-const projectRoot = path.resolve(configDir, "../..");
-const localRoot = configDir;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-function isNexwireResources(): boolean {
-  // src/resources/vite.config.ts -> ../../package.json is the engine root
-  try {
-    const pkgPath = path.join(projectRoot, "package.json");
-    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
-    return !!(pkg?.scripts?.maker || pkg?.bin?.maker || String(pkg?.name || "").includes("nexwire"));
-  } catch {
-    return false;
-  }
+function normalizeBasePath(value: string | undefined): string {
+  const raw = (value ?? "").trim();
+  if (!raw) return "/";
+
+  const withLeadingSlash = raw.startsWith("/") ? raw : `/${raw}`;
+  return withLeadingSlash.endsWith("/") ? withLeadingSlash : `${withLeadingSlash}/`;
 }
 
 export default defineConfig(({ mode }) => {
-  // Load .env like nexwire backend does. Prefer local .env, then engine project root (when inside resources).
-  const env = {
-    ...(isNexwireResources() ? loadEnv(mode, projectRoot, "") : {}),
-    ...loadEnv(mode, localRoot, ""),
-  };
+  // Load .env from project root (two levels up from src/resources/)
+  const env = loadEnv(mode, path.resolve(__dirname, "../.."), "");
 
-  const cacheBase = process.env.LOCALAPPDATA || process.env.TEMP || ".";
-  const apiUrl = env.APP_URL || "http://localhost:3000";
-
-  // Match nexwire default: Socket.IO is off unless SOCKET=true
-  const socketEnabled = env.SOCKET === "true";
-
-  const proxy: Record<string, any> = {
-    "/api": { target: apiUrl, changeOrigin: true },
-    "/health": { target: apiUrl, changeOrigin: true },
-    "/storage": { target: apiUrl, changeOrigin: true },
-  };
-
-  if (socketEnabled) {
-    proxy["/socket.io"] = { target: apiUrl, changeOrigin: true, ws: true, timeout: 10000 };
-  }
-
-  const inNexwire = isNexwireResources();
+  const isHttps = (env.APP_URL ?? "").startsWith("https");
+  const base = normalizeBasePath(env.UI_BASE_PATH);
+  const backendTarget = (env.APP_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  const socketEnabled = (env.SOCKET ?? "true") === "true";
 
   return {
-    define: {
-      // Always stringify values when using Vite define.
-      "import.meta.env.VITE_SOCKET_ENABLED": JSON.stringify(socketEnabled),
-      __SOCKET_ENABLED__: JSON.stringify(socketEnabled),
-      __API_URL__: JSON.stringify(apiUrl),
+    plugins: [solidPlugin()],
+
+    // Public base path for built asset URLs.
+    base,
+
+    // Dev server
+    server: {
+      host: true,
+      https: isHttps
+        ? {
+            key: path.resolve(__dirname, "../../storage/private/localhost-key.pem"),
+            cert: path.resolve(__dirname, "../../storage/private/localhost.pem")
+          }
+        : undefined,
+      proxy: {
+        "/api": backendTarget,
+        "/health": backendTarget,
+        "/storage": backendTarget,
+        ...(socketEnabled ? { "/socket.io": { target: backendTarget, ws: true } } : {})
+      }
     },
-    root: fileURLToPath(new URL(".", import.meta.url)),
-    cacheDir: path.join(cacheBase, "nexwire", "vite-cache", "resources"),
-    plugins: [solid()],
+
+    // SCSS (Bootstrap)
     css: {
       preprocessorOptions: {
         scss: {
-          quietDeps: true,
-          silenceDeprecations: ["import", "if-function", "global-builtin", "color-functions", "slash-div"],
-        },
-      },
+          silenceDeprecations: ["import", "if-function", "global-builtin", "color-functions"]
+        }
+      }
     },
+
+    // Path alias
     resolve: {
       alias: {
-        "@": fileURLToPath(new URL("./src", import.meta.url)),
-      },
+        "@": path.resolve(__dirname, "./src")
+      }
     },
+
+    // Production build output goes to public/ so the backend can serve it
     build: {
-      // Nexwire expects ../../public when this is used as src/resources.
-      outDir: inNexwire ? "../../public" : "dist",
-      emptyOutDir: true,
-    },
-    server: {
-      port: 5173,
-      proxy,
-    },
+      outDir: "../../public",
+      emptyOutDir: false,
+      manifest: true,
+      rollupOptions: {
+        input: path.resolve(__dirname, "index.html")
+      }
+    }
   };
 });
 ```
 
 ## Sass
 
-The project depends on **`sass`** (pure JavaScript) and deliberately does **not** depend on `sass-embedded`.
-
-Vite resolves its Sass compiler in this order: `sass-embedded` first, then `sass`. `sass-embedded` downloads a native `dart-sass` executable into `node_modules`, and that binary is blocked on machines with Windows Application Control / AppLocker or a strict antivirus policy â€” the UI then fails on the first `npm run dev` with:
-
-```text
-[vite] Internal server error: [sass] spawn UNKNOWN
-```
-
-Because `sass-embedded` is an *optional peer dependency* of Vite, simply not depending on it is enough: Vite falls back to the pure-JS `sass` package, which needs no executable and works everywhere. The trade-off is slightly slower compilation for larger stylesheets.
+The project depends on **`sass`** (pure JavaScript). Bootstrap SCSS deprecation noise is silenced for the current dependency set.
 
 If you hit `spawn UNKNOWN` on an older project, the fix is to drop the native package:
 
@@ -106,51 +90,51 @@ npm uninstall sass-embedded
 npm install -D sass
 ```
 
-## Key settings
+## Swapping the UI framework
 
-| Setting               | Value                                                     | Notes                                                                                   |
-| --------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `root`                | Config file's directory (`new URL(".", import.meta.url)`) | Vite serves from the config directory regardless of process CWD                         |
-| `@` alias             | `./src`                                                   | Maps to the UI `src/` directory (`src/resources/src/` in engine)                        |
-| `outDir`              | `../../public`                                            | Build output goes to the Nexwire public directory                                       |
-| `server.port`         | `5173`                                                    | Dev server port                                                                         |
-| `VITE_SOCKET_ENABLED` | `JSON.stringify(env.SOCKET === "true")`                   | Boolean inlined into Pulse by both dev and build; must be stringified for Vite `define` |
-| `__SOCKET_ENABLED__`  | `JSON.stringify(env.SOCKET === "true")`                   | Legacy global kept for compatibility; Pulse reads `VITE_SOCKET_ENABLED`                 |
-| `__API_URL__`         | `JSON.stringify(env.APP_URL \|\| "http://localhost:3000")`| Compile-time API base URL fallback                                                      |
-| `cacheDir`            | `%LOCALAPPDATA%/nexwire/vite-cache/resources`             | Offloads cache from project directory                                                   |
-
-## Proxy
-
-All backend requests are proxied to `env.APP_URL` to avoid CORS issues during development:
-
-| Path         | Target        | WebSocket       |
-| ------------ | ------------- | --------------- |
-| `/api/*`     | `env.APP_URL` | â€”               |
-| `/health`    | `env.APP_URL` | â€”               |
-| `/storage/*` | `env.APP_URL` | â€”               |
-| `/socket.io` | `env.APP_URL` | Yes (for Pulse) |
-
-The `/socket.io` entry is only added when `SOCKET` is exactly `"true"`; with realtime disabled there is nothing to proxy, and Vite does not hold a websocket upgrade path open to a server that is not listening on it. This matches the backend default: an unset `SOCKET` means off.
-
-The UI never reads `SOCKET` at runtime. `VITE_SOCKET_ENABLED` is inlined into the client by Vite in both dev and build, so `SOCKET=false` produces a no-op Pulse client even after a dev-server restart or a cached `/@vite/env` module. `__SOCKET_ENABLED__` is still emitted for compatibility, but new code should not rely on it.
-
-## Env behavior
-
-- `APP_URL` = backend target (e.g. `http://localhost:3000`)
-- `SOCKET=true` enables socket proxy + socket flag
-- `SOCKET` unset/false means realtime disabled by default
-
-## Vue vs Solid
-
-Only the framework plugin changes. Everything else (proxy, build output, defines, aliases, SCSS options) stays the same:
+This template is already configured for **Solid** (`@solidjs/vite-plugin`). Only the plugin line (and framework dependencies/entry) changes for other frontends. The proxy, aliases, build output, and env-loading pattern stay the same.
 
 ```ts
+// Solid (this template)
+import solidPlugin from "@solidjs/vite-plugin";
+plugins: [solidPlugin()],
+
 // Vue
 import vue from "@vitejs/plugin-vue";
 plugins: [vue()],
 
-// Solid
-import solid from "vite-plugin-solid";
-plugins: [solid()];
+// React
+import react from "@vitejs/plugin-react";
+plugins: [react()],
+
+// Svelte
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+plugins: [svelte()],
 ```
 
+Then use the matching framework entry point (`main.tsx` / `main.ts`) and router/stores for that frontend.
+
+## Key settings
+
+| Setting | Value | Notes |
+| --- | --- | --- |
+| `plugins` | `solidPlugin()` | Solid 2 Vite plugin |
+| `base` | `UI_BASE_PATH` (normalized) | Public base path for built asset URLs |
+| `@` alias | `./src` | Maps to the UI `src/` directory |
+| `outDir` | `../../public` | Build output goes to the framework's public directory |
+| `manifest` | `true` | Emits Vite manifest |
+| `server.host` | `true` | Exposes dev server on network |
+| `server.https` | enabled when `APP_URL` is `https` | Uses local cert/key from `storage/private/` |
+
+## Proxy
+
+Backend requests are proxied to `APP_URL` (default `http://localhost:3000`) to avoid CORS issues during development:
+
+| Path | Target | WebSocket |
+| --- | --- | --- |
+| `/api/*` | `APP_URL` | — |
+| `/health` | `APP_URL` | — |
+| `/storage/*` | `APP_URL` | — |
+| `/socket.io` | `APP_URL` | Yes (for Pulse) |
+
+The `/socket.io` entry is only added when `SOCKET` is not `"false"` (default enabled).

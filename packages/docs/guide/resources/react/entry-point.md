@@ -1,4 +1,4 @@
-# Entry Point
+﻿# Entry Point
 
 ## `main.tsx`
 
@@ -27,6 +27,21 @@ createRoot(document.getElementById("app")!).render(
 );
 ```
 
+### Registration order
+
+| Import / setup                      | Source                 | Purpose                                                                    |
+| ----------------------------------- | ---------------------- | -------------------------------------------------------------------------- |
+| `axios` plugin (side-effect import) | `@/plugins/axios`      | Configures app `axios` defaults/401 interceptor; exports `{ axios, http }` |
+| Bootstrap JS (side-effect import)   | `bootstrap`            | Bootstrap behavior (collapse, modal, dropdown, toast)                      |
+| `createHead()` + `UnheadProvider`   | `@unhead/react/client` | Head/title/meta management                                                 |
+| `RouterProvider` (in `App.tsx`)     | `react-router-dom`     | React Router app routing                                                   |
+
+### CSS imports (in order)
+
+1. `bootstrap/dist/css/bootstrap.min.css` — Bootstrap grid, utilities, components
+2. `bootstrap-icons/font/bootstrap-icons.min.css` — Icon font
+3. `@/assets/scss/custom.scss` — Project-specific overrides, theme variables
+
 ## `App.tsx`
 
 The root component mounts the router:
@@ -42,29 +57,23 @@ export default function App() {
 
 ## `index.html`
 
-`src/resources/index.html` is the HTML shell (same role as Vue). The React app mounts into `#app` and overlays/modals use portal targets (e.g. `#modal-show`, toast target) when present.
+`src/resources/index.html` is the HTML shell:
 
-## Bootstrap order
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./src/assets/images/favicon/favicon.ico">
+  </head>
+  <body>
+    <div id="modal-show"></div>
+    <div id="toast-show"></div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
 
-| Import / setup | Purpose |
-| --- | --- |
-| `@/plugins/axios` (side-effect) | Configures app axios defaults + 401 interceptor; exports `{ axios, http }` |
-| Bootstrap CSS/JS + icons | UI framework styles and JS behavior (dropdown/modal/collapse) |
-| `custom.scss` | Project theme/layout/component styles |
-| `createHead()` + `UnheadProvider` | Head/title/meta management (`@unhead/react`) |
-| `RouterProvider` | React Router app routing |
-
-## Vue vs React (entry)
-
-| Topic | Vue | React |
-| --- | --- | --- |
-| Entry file | `main.ts` | `main.tsx` |
-| Root mount | `createApp(App).mount('#app')` | `createRoot(...).render(...)` |
-| Root component | `App.vue` with `<router-view />` | `App.tsx` with `<RouterProvider router={router} />` |
-| Plugin registration | `app.use(pinia/router/head/Dialog/Gum/Pulse)` | No Vue plugin install; modules/hooks are imported directly |
-| Head | `@unhead/vue/client` | `@unhead/react/client` + `UnheadProvider` |
-
-## Notes
-
-- Use `import { axios, http } from "@/plugins/axios"` in app code (do not import `"axios"` package directly).
-- Gum/Pulse/Dialog are used as modules/hooks/components in React (not Vue global plugin registration).
+The `#modal-show` and `#toast-show` elements are portal targets used by the `Modal` and `Toast` components.

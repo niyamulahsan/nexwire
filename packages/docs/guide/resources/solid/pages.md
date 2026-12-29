@@ -1,34 +1,31 @@
 ﻿# Pages
 
-Pages are Solid components under `src/resources/src/pages/`. Each feature usually gets its own folder with an `index.tsx` entry.
+Pages are Solid components under `src/resources/src/pages/`. Each page is mapped by the router.
 
 ## Dashboard page example
 
 ```tsx
-import { useEffect } from "react";
-import { useAuthStore } from "@/stores/auth";
-import { pulse } from "@/plugins/pulse";
+import Pagebar from "@/components/Pagebar";
+import "./index.scss";
 
 export default function Dashboard() {
-  const user = useAuthStore((s) => s.user);
-
-  useEffect(() => {
-    if (!user?.id) return;
-    const channel = pulse.channel(`user:${user.id}`);
-    channel.listen("notification.created", (payload: any) => {
-      // handle real-time notification
-    });
-    return () => {
-      channel.stopListening("notification.created");
-    };
-  }, [user?.id]);
+  document.title = "Dashboard | nexwire";
 
   return (
-    <div className="row">
-      <div className="col-12">
-        <h1>Welcome, {user?.name}</h1>
+    <>
+      <Pagebar title="Dashboard" />
+
+      <div class="container-fluid p-0">
+        <div class="row g-2 mb-2">
+          <div class="col-12 col-md-4">
+            <div class="placeholder-card shadow-sm"></div>
+          </div>
+          <div class="col-12">
+            <div class="placeholder-panel shadow-sm"></div>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 ```
@@ -36,36 +33,46 @@ export default function Dashboard() {
 ## Auth page example
 
 ```tsx
-import { useState } from "react";
-import { useLocation } from "@solidjs/router";
-import { useAuthStore } from "@/stores/auth";
-import { useGum } from "@/plugins/gum";
+import { useNavigate } from "@solidjs/router";
+import { createSignal } from "solid-js";
 import Button from "@/components/Button";
+import Checkbox from "@/components/Checkbox";
 import Input from "@/components/Input";
 import InputPasswordToggle from "@/components/InputPasswordToggle";
+import { useGum } from "@/plugins/gum";
+import { type LoginPayload, useAuthStore } from "@/stores/auth";
 
 export default function Login() {
-  const { route } = useLocation();
-  const login = useAuthStore((s) => s.login);
-  const form = useGum({ email: "", password: "" }).form;
-  const [err, setErr] = useState("");
+  const navigate = useNavigate();
+  const auth = useAuthStore();
+  const [errorMessage, setErrorMessage] = createSignal("");
 
-  const onSubmit = (e: Event) => {
+  const gum = useGum({ email: "", password: "", remember: false });
+  const form = (gum as any).form;
+
+  const onSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
-    form.postWith({
-      fetcher: login,
-      onSuccess: () => navigate("/"),
-      onError: (error: any) => setErr(error?.response?.data?.message || "Login failed"),
+    setErrorMessage("");
+    await form.postWith({
+      fetcher: (body: any) => auth.login(body as LoginPayload),
+      transform: (data: any) => ({ email: String(data.email || "").trim(), password: data.password, remember: !!data.remember }),
+      onSuccess: async () => {
+        form.reset("password");
+        navigate("/");
+      },
+      onError: (_errors: any, error: any) => {
+        setErrorMessage(error instanceof Error ? error.message : "Unable to login right now");
+        form.reset("password");
+      }
     });
   };
 
   return (
     <form onSubmit={onSubmit}>
-      <Input label="Email" type="email" value={form.data.email}
-        onChange={(e) => form.set("email", e.target.value)} err={form.errors.email} />
-      <InputPasswordToggle label="Password" value={form.data.password}
-        onChange={(e) => form.set("password", e.target.value)} err={form.errors.password} />
-      <Button label={form.processing ? "Signing in..." : "Sign In"} type="submit" disabled={form.processing} />
+      <Input value={form.data.email} onValueChange={(v: string) => form.set("email", v)} />
+      <InputPasswordToggle value={form.data.password} onValueChange={(v: string) => form.set("password", v)} />
+      <Checkbox checked={!!form.data.remember} onChange={(e: any) => form.set("remember", e.currentTarget.checked)} />
+      <Button type="submit" label="Login" disabled={form.processing} />
     </form>
   );
 }
@@ -87,97 +94,87 @@ src/resources/src/pages/
 ```
 
 Each feature area gets its own subdirectory under `pages/` with an `index.tsx` as the main entry.
-
 ## Complete example: Posts page with realtime
 
-This example combines a signal/store, Gum (`useGumRemember` + `get`), Pulse realtime updates, Pagebar, and DataTable:
-
 ```tsx
-import { useEffect } from "react";
-import { useAuthStore } from "@/stores/auth";
-import { usePostsStore } from "@/stores/posts";
-import { pulse } from "@/plugins/pulse";
-import { useGum, useGumRemember } from "@/plugins/gum";
+import { useLocation } from "@solidjs/router";
+import { createEffect, onCleanup } from "solid-js";
 import Pagebar from "@/components/Pagebar";
 import DataTable from "@/components/datatable";
+import { useGum } from "@/plugins/gum";
+import { pulse } from "@/plugins/pulse";
+import { useAuthStore } from "@/stores/auth";
+import { usePostsStore } from "@/stores/posts";
 
-type Row = { id: number; title: string; status: string; created_at: string };
-
-export default function PostsPage() {
-  const user = useAuthStore((s) => s.user);
-  const posts = usePostsStore((s) => s.posts);
-  const fetchPosts = usePostsStore((s) => s.fetchPosts);
+export default function PostsIndex() {
+  const location = useLocation();
+  const auth = useAuthStore();
+  const store = usePostsStore();
   const gum = useGum();
 
-  const [params, setParams] = useGumRemember("posts-index", {
-    page: 1, size: 10, search: "",
+  const queryParams = () => ({
+    page: Number((location.query as any)?.page || 1),
+    size: Number((location.query as any)?.size || 10),
+    search: String((location.query as any)?.search || "")
   });
 
-  const load = (overrides: Partial<typeof params> = {}) => {
-    const q = { ...params, ...overrides };
-    return gum.get("/posts", {
-      params: q,
-      preserveState: "page",
-      preserveScroll: true,
-      only: ["posts"],
-      onSuccess: (page: any) => {
-        if (page?.posts) usePostsStore.setState({ posts: page.posts });
-        setParams(q);
-      },
-    });
-  };
+  let channel: any;
 
-  useEffect(() => { void load(); }, []);
+  createEffect(() => {
+    // refetch when URL query changes
+    void store.fetchPosts(queryParams());
+  });
 
-  useEffect(() => {
+  createEffect(() => {
+    const user = auth.user;
     if (!user?.id) return;
-    const channel = pulse.channel(`user:${user.id}`);
-    channel.listen("post.created", () => { void load(); });
-    return () => { channel.stopListening("post.created"); };
-  }, [user?.id]);
+    channel = pulse.channel(`user:${user.id}`);
+    channel.listen("post.created", async () => {
+      await store.fetchPosts(queryParams());
+    });
+  });
 
   async function remove(ids: Array<string | number>) {
     await gum.delete(`/api/posts/${ids[0]}`, {
       preserveScroll: true,
       preserveState: true,
-      onSuccess: async () => { await load(); },
+      onSuccess: async () => {
+        await store.fetchPosts(queryParams());
+      }
     });
   }
 
+  onCleanup(() => {
+    const user = auth.user;
+    if (channel && user?.id) {
+      channel.stopListening("post.created");
+      pulse.leave(`user:${user.id}`);
+    }
+  });
+
   return (
-    <div className="container-fluid p-0">
-      <Pagebar title="Posts" />
-      <div className="card">
-        <div className="card-body">
+    <>
+      <Pagebar>Posts</Pagebar>
+
+      <div class="card">
+        <div class="card-body">
           <DataTable
-            data={posts}
-            search={params.search}
+            data={store.posts}
+            search={String((location.query as any)?.search || "")}
             option={[10, 25, 50]}
             onRemove={remove}
-            fetcher={(q) => load({ page: Number(q.page || 1), size: Number(q.size || 10), search: String(q.search || "") })}
             thead={<><th>Title</th><th>Status</th><th>Created</th></>}
-            renderRow={(td: Row) => (<><td>{td.title}</td><td>{td.status}</td><td>{td.created_at}</td></>)}
+            tbody={(td: any) => (
+              <>
+                <td>{td.title}</td>
+                <td>{td.status}</td>
+                <td>{td.created_at}</td>
+              </>
+            )}
           />
         </div>
       </div>
-    </div>
+    </>
   );
 }
 ```
-
-## Vue vs Solid (pages)
-
-| Topic | Vue | Solid |
-|---|---|---|
-| File type | `.vue` SFC (`<script setup>` + `<template>`) | `.tsx` function component |
-| State/store | Pinia (`storeToRefs`) | Solid Signals (`solid-js (signals/stores)`) / store helpers |
-| Route/query | `useRoute()` / `useRouter()`, watch `route.query` | `useLocation()` from `@solidjs/router` (`path`, `query`, `route`) |
-| Realtime | `onMounted/onUnmounted` + `pulse.channel().listen()` | `useEffect` + `pulse.channel().listen()` + cleanup return |
-| Forms | `v-model` + `useGum(defaults).form` (reactive) | `value` + `form.set(...)` + `useGum(defaults).form` (hook state) |
-| DataTable slots/props | `#thead` / `#tbody="{ td }"` slots | `thead` / `tbody(row,i)` or `renderRow(row,i)` props (also `customhead`/`custombody`) |
-| Page title | `useHead({ title })` / router title patterns | `document.title = ...` |
-
-::: tip
-Keep pages focused on route/query/UI composition. Put API calls and business state in stores/actions, and keep reusable components dumb (props/callbacks).
-:::
-

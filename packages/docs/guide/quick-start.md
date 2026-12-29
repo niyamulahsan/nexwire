@@ -1,4 +1,4 @@
-﻿# Getting Started
+# Getting Started
 
 ## Prerequisites
 
@@ -73,13 +73,15 @@ See [Routing](/guide/routing) for how the engines differ, and [Fastify Engine](/
 
 ### Choosing a frontend
 
-When `--frontend` is not passed, `create-nexwire` asks which frontend to scaffold -- **Vue** (default), **React**, **Preact**, or **Solid**:
+When `--frontend` is not passed, `create-nexwire` asks which frontend to scaffold -- **Vue** (default), **React**, **Preact**, **Solid**, or **Svelte**:
 
 ```
 Choose a frontend:
   > Vue     Default Vue 3 UI
     React   React UI
-    Preact  Preact UI\n    Solid   SolidJS UI
+    Preact  Preact UI
+    Solid   Solid 2 UI
+    Svelte  Svelte 5 UI
 ```
 
 To skip the question and pick one directly, pass `--frontend`:
@@ -295,7 +297,7 @@ This starts:
 | Component                     | Command             | Auto-enabled         |
 | ----------------------------- | ------------------- | -------------------- |
 | API server                    | `maker serve --src` | Always               |
-| Frontend UI (HMR, Vue/React)  | `maker ui:dev`      | Unless `UI=false`    |
+| Frontend UI (HMR, Vue/React/Preact/Solid/Svelte)  | `maker ui:dev`      | Unless `UI=false`    |
 | Queue worker (default + mail) | `maker queue:work`  | Unless `REDIS=false` |
 
 All URLs are printed in the console when the dev server starts:
@@ -303,7 +305,7 @@ All URLs are printed in the console when the dev server starts:
 - `http://localhost:3000` â€” API server
 - `http://localhost:3000/api-docs` â€” API documentation (Scalar)
 - `http://localhost:3000/queues` â€” BullMQ queue dashboard (auto-enabled when Redis is on)
-- `http://localhost:5173` â€” Frontend UI (hot reload, Vue or React)
+- `http://localhost:5173` â€” Frontend UI (hot reload, Vue/React/Preact/Solid/Svelte)
 
 ### Sidecar Tools
 
