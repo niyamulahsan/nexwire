@@ -42,19 +42,30 @@ function socketAllowedOrigins() {
 async function attachRedisAdapter() {
   if (!redisConfig.enabled) return;
 
+  let subClient: ReturnType<typeof redisClientIfReady> | null = null;
   try {
     await socketAdapterBreaker.exec(async () => {
       const pubClient = redisClientIfReady();
       if (!pubClient) throw new Error("Redis client not ready");
 
       // Socket.IO requires a duplicate connection for subscriptions
-      adapterSubClient = pubClient.duplicate();
-      await adapterSubClient.connect();
+      subClient = pubClient.duplicate();
+      await subClient.connect();
 
-      io?.adapter(createAdapter(pubClient, adapterSubClient));
+      io?.adapter(createAdapter(pubClient, subClient));
+      adapterSubClient = subClient;
       logger.debug("Socket.IO Redis adapter attached successfully");
     });
   } catch (error) {
+    if (subClient && subClient !== adapterSubClient) {
+      try {
+        await subClient.quit();
+      } catch {
+        try {
+          subClient.disconnect();
+        } catch {}
+      }
+    }
     if (isCircuitBreakerError(error)) {
       logger.warn("Socket.IO Redis adapter skipped due to circuit breaker");
     } else {

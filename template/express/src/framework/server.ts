@@ -85,19 +85,33 @@ export async function startServer(): Promise<ServerHandle> {
 
   if (redisConfig.enabled && realtime) {
     const redis = redisClientIfReady();
-    if (redis) {
-      broadcastSubClient = redis.duplicate();
-      await broadcastSubClient.connect();
-      const channel = `${redisConfig.prefix}:broadcast`;
-      await broadcastSubClient.subscribe(channel);
-      broadcastSubClient.on("message", (_channel: string, message: string) => {
+    if (!redis) {
+      logger.warn("Realtime broadcast relay disabled: Redis is enabled but not ready at boot");
+    } else {
+      const subClient = redis.duplicate();
+      try {
+        await subClient.connect();
+        const channel = `${redisConfig.prefix}:broadcast`;
+        await subClient.subscribe(channel);
+        subClient.on("message", (_channel: string, message: string) => {
+          try {
+            const { event, payload, options } = JSON.parse(message);
+            if (event) void broadcast(event, payload, options);
+          } catch (error) {
+            logger.error("Broadcast relay error", { error });
+          }
+        });
+        broadcastSubClient = subClient;
+      } catch (error) {
+        logger.warn("Realtime broadcast relay unavailable; worker-originated broadcasts may not reach sockets", { error });
         try {
-          const { event, payload, options } = JSON.parse(message);
-          if (event) broadcast(event, payload, options);
-        } catch (error) {
-          logger.error("Broadcast relay error", { error });
+          await subClient.quit();
+        } catch {
+          try {
+            subClient.disconnect();
+          } catch {}
         }
-      });
+      }
     }
   }
 
