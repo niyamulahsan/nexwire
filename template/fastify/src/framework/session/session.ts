@@ -41,20 +41,18 @@ function sessionKey(id: string) {
  */
 export async function sessionMiddleware(request: FastifyRequest, reply: FastifyReply) {
   let sessionId = request.cookies?.[sessionConfig.cookieName];
+  if (!sessionId) sessionId = randomUUID();
 
-  if (!sessionId) {
-    sessionId = randomUUID();
-    const crossSiteCookie = needsCrossSiteCookie();
-    const secureCookie = crossSiteCookie || appConfig.environment === "production";
-    reply.setCookie(sessionConfig.cookieName, sessionId, {
-      httpOnly: true,
-      sameSite: crossSiteCookie ? "none" : "lax",
-      secure: secureCookie,
-      path: "/",
-      // @fastify/cookie expects maxAge in seconds.
-      maxAge: sessionConfig.ttlSeconds
-    });
-  }
+  const crossSiteCookie = needsCrossSiteCookie();
+  const secureCookie = crossSiteCookie || appConfig.environment === "production";
+  reply.setCookie(sessionConfig.cookieName, sessionId, {
+    httpOnly: true,
+    sameSite: crossSiteCookie ? "none" : "lax",
+    secure: secureCookie,
+    path: "/",
+    // @fastify/cookie expects maxAge in seconds.
+    maxAge: sessionConfig.ttlSeconds
+  });
 
   request.sessionId = sessionId;
 

@@ -37,19 +37,17 @@ function sessionKey(id: string) {
  */
 export async function sessionMiddleware(req: Request, res: Response, next: NextFunction) {
   let sessionId = req.cookies?.[sessionConfig.cookieName];
+  if (!sessionId) sessionId = randomUUID();
 
-  if (!sessionId) {
-    sessionId = randomUUID();
-    const crossSiteCookie = needsCrossSiteCookie();
-    const secureCookie = crossSiteCookie || appConfig.environment === "production";
-    res.cookie(sessionConfig.cookieName, sessionId, {
-      httpOnly: true,
-      sameSite: crossSiteCookie ? "none" : "lax",
-      secure: secureCookie,
-      path: "/",
-      maxAge: sessionConfig.ttlSeconds * 1000
-    });
-  }
+  const crossSiteCookie = needsCrossSiteCookie();
+  const secureCookie = crossSiteCookie || appConfig.environment === "production";
+  res.cookie(sessionConfig.cookieName, sessionId, {
+    httpOnly: true,
+    sameSite: crossSiteCookie ? "none" : "lax",
+    secure: secureCookie,
+    path: "/",
+    maxAge: sessionConfig.ttlSeconds * 1000
+  });
 
   res.locals.sessionId = sessionId;
 

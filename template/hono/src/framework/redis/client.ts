@@ -53,7 +53,13 @@ export async function initRedis() {
 
       client.on("error", (error) => {
         lastError = error.message;
-        if (ready) logger.warn("Redis connection error", { redisUrl: safeRedisUrl(), error: error.message });
+        ready = false;
+        logger.warn("Redis connection error", { redisUrl: safeRedisUrl(), error: error.message });
+      });
+
+      client.on("end", () => {
+        ready = false;
+        client = null;
       });
 
       await client.connect();

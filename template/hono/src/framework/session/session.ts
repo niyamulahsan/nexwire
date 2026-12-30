@@ -45,19 +45,17 @@ function sessionKey(id: string) {
  */
 export async function sessionMiddleware(c: Context, next: Next) {
   let sessionId = getCookie(c, sessionConfig.cookieName);
+  if (!sessionId) sessionId = randomUUID();
 
-  if (!sessionId) {
-    sessionId = randomUUID();
-    const crossSiteCookie = needsCrossSiteCookie();
-    const secureCookie = crossSiteCookie || appConfig.environment === "production";
-    setCookie(c, sessionConfig.cookieName, sessionId, {
-      httpOnly: true,
-      sameSite: crossSiteCookie ? "None" : "Lax",
-      secure: secureCookie,
-      path: "/",
-      maxAge: sessionConfig.ttlSeconds
-    });
-  }
+  const crossSiteCookie = needsCrossSiteCookie();
+  const secureCookie = crossSiteCookie || appConfig.environment === "production";
+  setCookie(c, sessionConfig.cookieName, sessionId, {
+    httpOnly: true,
+    sameSite: crossSiteCookie ? "None" : "Lax",
+    secure: secureCookie,
+    path: "/",
+    maxAge: sessionConfig.ttlSeconds
+  });
 
   c.set("sessionId", sessionId);
   await session.refresh(sessionId);
