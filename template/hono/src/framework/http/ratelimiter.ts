@@ -2,8 +2,20 @@
 
 import type { Context, MiddlewareHandler, Next } from "hono";
 import { MemoryStore, RedisStore, rateLimiter } from "hono-rate-limiter";
-import { rateLimitConfig } from "@/config/index.js";
+import { openApiConfig, rateLimitConfig } from "@/config/index.js";
 import { redisClientIfReady } from "@/framework/redis/client.js";
+
+const skipPaths = new Set(["/health", "/ready", "/live", "/metrics", openApiConfig.scalar.specUrl, openApiConfig.scalar.docsPath]);
+
+function isInfrastructurePath(pathname: string) {
+  return (
+    skipPaths.has(pathname) ||
+    pathname.startsWith(`${openApiConfig.scalar.docsPath}/`) ||
+    pathname.startsWith("/queues") ||
+    pathname.startsWith("/storage") ||
+    pathname.startsWith("/socket.io")
+  );
+}
 
 /**
  * Why: Protects API from burst abuse and accidental flooding.
@@ -137,6 +149,9 @@ function createFailingOverStore() {
 let middleware: MiddlewareHandler | null = null;
 
 export const rateLimiterMiddleware = async (c: Context, next: Next) => {
+  const pathname = new URL(c.req.url).pathname;
+  if (isInfrastructurePath(pathname)) return next();
+
   if (!middleware) {
     middleware = rateLimiter({
       windowMs: rateLimitConfig.windowMs,
@@ -144,7 +159,7 @@ export const rateLimiterMiddleware = async (c: Context, next: Next) => {
       keyGenerator: (c: any) => {
         const sessionId = c.get("sessionId");
         if (sessionId) return `session:${sessionId}`;
-        return c.req.header("x-forwarded-for") ?? "unknown";
+        return c.req.header("x-forwarded-for")?.split(",")[0]?.trim() || c.req.header("x-real-ip") || "unknown";
       },
       store: createFailingOverStore(),
       standardHeaders: "draft-6"
