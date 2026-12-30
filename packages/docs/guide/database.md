@@ -166,28 +166,24 @@ Use this when:
 - The migration journal is out of sync with table state
 - You want to reset the database to a clean state during development
 
-### `db:reset` / `db:wipe` — Wipe Only
+### `db:reset` - Wipe Only
 
 ::: code-group
 
 ```bash [npm]
 npm run maker db:reset
-npm run maker db:wipe
 ```
 
 ```bash [pnpm]
 pnpm maker db:reset
-pnpm maker db:wipe
 ```
 
 ```bash [yarn]
 yarn maker db:reset
-yarn maker db:wipe
 ```
 
 ```bash [bun]
 bun maker db:reset
-bun maker db:wipe
 ```
 
 :::

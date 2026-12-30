@@ -32,7 +32,7 @@ Checklist (review + tests + small safe refactors only):
 - [ ] Realtime/socket
 - [ ] Security middleware (rate limit, headers, CORS)
 - [ ] Logging/error handling
-- [ ] CLI/maker (core commands used by runtime)
+- [x] CLI/maker (core commands used by runtime) - audited commands/stubs/runtime/db flows (maker-cli tests 139 passed + temp smoke generation + isolated DB smoke). Cleaned DB CLI to canonical commands only (`db:fresh`,`db:status`,`db:reset`); removed duplicate/unused unsupported command surface and aligned help/docs.
 - [ ] Deploy/runtime scripts (basic sanity)
 
 For each item record:

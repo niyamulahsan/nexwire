@@ -133,8 +133,6 @@ bun maker db:migrate:run
 
 Drop all tables, regenerate schema, generate migrations, and run them. Useful during early development when the schema changes frequently.
 
-**Aliases:** `db:migrate:fresh`
-
 **Dialect behavior:**
 
 | Dialect    | Reset method                                               |
@@ -170,8 +168,6 @@ bun maker db:fresh --seed
 ### `db:reset`
 
 Drop and recreate the database without running any migrations. Use `db:fresh` if you want migrations afterward.
-
-**Aliases:** `db:migrate:reset`, `db:wipe`
 
 ::: code-group
 
@@ -368,16 +364,9 @@ npm run maker db fresh -- --seed
 npm run maker db seed
 ```
 
-## Unsupported Commands
+## Rollback / Refresh
 
-Drizzle Kit does not support rollback or refresh operations:
-
-| Attempted             | Why it fails              | Use instead                                 |
-| --------------------- | ------------------------- | ------------------------------------------- |
-| `db:rollback`         | No down-migration concept | `db:fresh --seed` (local dev) or manual SQL |
-| `db:refresh`          | No drop-and-re-run        | `db:fresh --seed`                           |
-| `db:migrate:rollback` | Same as `db:rollback`     | `db:fresh --seed`                           |
-| `db:migrate:refresh`  | Same as `db:refresh`      | `db:fresh --seed`                           |
+Drizzle Kit does not support automatic rollback or refresh (down migrations). For local development, use `db:fresh --seed`. For production, apply manual SQL/backup restore procedures.
 
 ## Lifecycle
 

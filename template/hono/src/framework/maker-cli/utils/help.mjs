@@ -137,8 +137,7 @@ const COMMAND_GROUPS = [
       "db:push",
       "db:check",
       "db:studio",
-      "db:reset",
-      "db:wipe"
+      "db:reset"
     ]
   },
   {

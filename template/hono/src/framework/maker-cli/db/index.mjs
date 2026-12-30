@@ -42,12 +42,6 @@ function assertName(value, label) {
   }
 }
 
-function unsupported() {
-  console.error(
-    'Drizzle Kit does not support rollback/refresh migrations. Use "npm run maker db:fresh -- --seed" (or "bun maker db:fresh --seed") for a SQLite development reset, or manage rollback SQL manually for production databases.'
-  );
-  process.exit(1);
-}
 
 async function handleFresh() {
   await ensureDatabaseExists();
@@ -114,14 +108,10 @@ const handlers = {
   },
 
   fresh: handleFresh,
-  "migrate:fresh": handleFresh,
 
   reset: handleReset,
-  wipe: handleReset,
-  "migrate:reset": handleReset,
 
   status: handleStatus,
-  "migrate:status": handleStatus,
 
   push: async () => {
     await generateSchema();
@@ -156,12 +146,7 @@ const handlers = {
   "module:seed": async () => {
     const moduleName = assertName(secondArg || firstArg, "Module name");
     await runSeed(moduleName);
-  },
-
-  rollback: unsupported,
-  "migrate:rollback": unsupported,
-  refresh: unsupported,
-  "migrate:refresh": unsupported
+  }
 };
 
 /** Register db:* subcommands on the CLI program. */
@@ -205,6 +190,4 @@ export function registerDbCommands(program, rawArgs) {
   cmd("studio", "Open Drizzle Studio after schema discovery", [{ flag: "--quiet", description: "Suppress output" }]);
   cmd("module:seed", "Run seeders for a specific module");
   cmd("reset", "Drop all tables (wipe database)");
-  cmd("wipe", "Drop all tables (wipe database)");
-  cmd("migrate:reset", "Drop all tables (wipe database)");
 }
