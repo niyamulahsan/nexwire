@@ -17,8 +17,8 @@ Scope: `template/views/react/src/` (React UI). Backend rules remain in the root 
 - `@/plugins/dialog`  --  `dialog.alert/confirm/prompt`.
 
 ## React usage notes
-- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `onChange={(e) => form.set("email", e.target.value)}`.
-- For checkbox/switch/radio, set boolean/value via `form.set(...)`.
+- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `onChange={(e) => form.set("email", e.target.value)}` (or `onValueChange={(v) => form.set("email", v)}` where supported).
+- For checkbox/switch/radio, set boolean/value via `form.set(...)` (e.g. `onChange={(e) => form.set("remember", e.target.checked)}`).
 - Page submits should use `form.postWith({ fetcher: (body) => store.action(body), transform, onSuccess, onError })` (same pattern as Vue).
 - Use Zustand stores for state/actions (`useXStore()` / `useXStore.getState()` when needed outside React render flow).
 

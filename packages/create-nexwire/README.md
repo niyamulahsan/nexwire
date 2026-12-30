@@ -63,22 +63,28 @@ npm create nexwire@latest my-app -- --yes
 
 ### Choose a frontend
 
-When `--frontend` is not passed, `create-nexwire` asks which frontend to scaffold — **Vue** (default) or **React**:
+When `--frontend` is not passed, the CLI asks which frontend to scaffold:
 
 ```
 Choose a frontend:
-❯ Vue    Default Vue 3 UI
-  React  React UI
+> Vue     Default Vue 3 UI
+  React   React UI
+  Preact  Preact UI
+  Solid   Solid 2 UI
+  Svelte  Svelte 5 UI
 ```
 
-To skip the question and pick one directly, pass `--frontend`:
+Skip prompts with `--engine=...`, `--frontend=...`, or `-y` for defaults.
 
 ```bash
 # React
 npm create nexwire@latest my-app -- --frontend=react
 
-# Fastify + React
-npm create nexwire@latest my-app -- --engine=fastify --frontend=react
+# Svelte
+npm create nexwire@latest my-app -- --frontend=svelte
+
+# Fastify + Solid
+npm create nexwire@latest my-app -- --engine=fastify --frontend=solid
 ```
 
 Your API is live at `http://localhost:3000`, Scalar docs at `/api-docs`, and the frontend dev server at `http://localhost:5173`.
@@ -150,7 +156,7 @@ Real recordings from a freshly scaffolded project — no mockups, no staging dat
 | **Scheduler**       | Cron-based task scheduling with distributed Redis lock                                                                                        |
 | **Storage**         | Local disk or S3-compatible (AWS S3, R2, MinIO, DigitalOcean Spaces)                                                                          |
 | **Notifications**   | Database-persisted notifications with broadcast + mail delivery                                                                               |
-| **Frontend**        | Vue 3 (default) or React SPA — Vite, Bootstrap 5, realtime Pulse plugin; Vue uses Pinia/Vue Router, React uses Zustand/React Router           |
+| **Frontend**        | Vue 3 (default), React, Preact, Solid 2, or Svelte 5 SPA - Vite, Bootstrap 5, realtime Pulse plugin; framework-native router/state per frontend |
 | **Security**        | CSP, HSTS, X-Frame headers — configured in one place, toggled per environment                                                                 |
 | **Reliability**     | Circuit breakers for Redis, mail, and S3 with auto-fallback; startup config validation                                                        |
 | **CLI**             | `maker` command for code generation, migrations, runtime, and deploy                                                                          |
@@ -165,7 +171,7 @@ src/
 ├── framework/          # Reusable engine (HTTP, auth, queue, cache, etc.)
 ├── modules/            # Application modules (auto-discovered)
 ├── middlewares/        # Auth & role guards
-├── resources/          # Frontend SPA (Vue default, React optional)
+├── resources/          # Frontend SPA (Vue default; React/Preact/Solid/Svelte optional)
 └── storage/            # Uploaded files & logs
 ```
 

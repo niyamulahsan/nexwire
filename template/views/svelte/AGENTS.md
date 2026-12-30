@@ -24,10 +24,10 @@ Scope: `template/views/svelte/src/` (Svelte 5 UI). Backend rules remain in the r
 - `@/plugins/routeProgress` — route progress bar hooks used by router.
 
 ## Svelte usage notes
-- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `oninput={(e) => form.set("email", e.currentTarget.value)}` (or `onValueChange` where component supports it).
+- Gum form binding is explicit (no `v-model`). For custom inputs prefer `onValueChange={(v) => form.set("email", v)}` (or `oninput={(e) => form.set("email", e.currentTarget.value)}` for native inputs).
 - Form is `$state`-backed: `form.data`, `form.set(field, value)`, `form.errors`, `form.processing`, `form.reset(...)`, `form.postWith/putWith/patchWith/deleteWith`.
 - Use `sv-router` navigation: `navigate(path, { search, replace })` (do not append query strings manually to path).
-- For checkbox/switch/radio, update via callbacks/events and `form.set(...)` as needed.
+- For checkbox/switch/radio, update via callbacks/events and `form.set(...)` (e.g. `onchange={(e) => form.set("remember", e.currentTarget.checked)}`).
 - Page submits should use `form.postWith({ fetcher: (body) => store.action(body), transform, onSuccess, onError })` (same pattern as Vue).
 
 ## Component Contracts (exact)

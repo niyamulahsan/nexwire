@@ -22,9 +22,9 @@ Scope: `template/views/preact/src/` (Preact UI). Backend rules remain in the roo
 - `@/plugins/dialog` — `dialog.alert/confirm/prompt`.
 
 ## Preact usage notes
-- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `onChange={(e) => form.set("email", (e.currentTarget as HTMLInputElement).value)}` (or `onValueChange` where component supports it).
+- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `onChange={(e) => form.set("email", (e.currentTarget as HTMLInputElement).value)}` (or `onValueChange={(v) => form.set("email", v)}` where supported).
 - Form API: `form.data`, `form.set(field, value)`, `form.errors`, `form.processing`, `form.reset(...)`, `form.postWith/putWith/patchWith/deleteWith`.
-- For checkbox/switch/radio, set boolean/value via `form.set(...)`.
+- For checkbox/switch/radio, set boolean/value via `form.set(...)` (e.g. `onChange={(e) => form.set("remember", (e.currentTarget as HTMLInputElement).checked)}`).
 - Page submits should use `form.postWith({ fetcher: (body) => store.action(body), transform, onSuccess, onError })` (same pattern as Vue).
 - Use Preact signals/stores from `@/stores/*` directly (`signal` values are read/written as `.value`).
 

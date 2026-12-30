@@ -22,7 +22,7 @@
 
 ---
 
-nexwire is a batteries-included TypeScript framework that combines modular backends (Hono, Express, Fastify) with Drizzle ORM, BullMQ, Socket.IO, Redis, and a Vue/React frontend — all scaffolded with a single command and deployed with Docker Compose.
+nexwire is a batteries-included TypeScript framework that combines modular backends (Hono, Express, Fastify) with Drizzle ORM, BullMQ, Socket.IO, Redis, and a Vue/React/Preact/Solid/Svelte frontend — all scaffolded with a single command and deployed with Docker Compose.
 
 ## Quick Start
 
@@ -56,7 +56,7 @@ npm run maker db:migrate --seed
 npm run maker dev
 ```
 
-Pick frontend during scaffold with `--frontend=vue` (default) or `--frontend=react` (example: `npm create nexwire@latest my-app -- --engine=fastify --frontend=react`).
+Pick frontend during scaffold with `--frontend=vue` (default), `react`, `preact`, `solid`, or `svelte`.
 
 Your API is live at `http://localhost:3000`, Scalar docs at `/api-docs`, and the frontend dev server at `http://localhost:5173`.
 
@@ -102,22 +102,22 @@ The Fastify template is **Node-only** and does not include Bun support.
 
 ## Features
 
-| Category            | What you get                                                                                   |
-| ------------------- | ---------------------------------------------------------------------------------------------- |
-| **API**             | Hono/Express/Fastify HTTP server with Zod validation, OpenAPI/Scalar docs, CORS, rate limiting |
-| **Database**        | Drizzle ORM — SQLite, MySQL, or PostgreSQL. Auto-detected from `DATABASE_URL`.                 |
-| **Auth**            | JWT access + refresh token rotation, signed httpOnly cookies, role middleware                  |
-| **Queue**           | BullMQ background jobs with `shouldQueue` decorator and Bull Board dashboard                   |
-| **Realtime**        | Socket.IO with auto room joining (user, role, auth) and broadcast events                       |
-| **Cache & Session** | Redis-backed with graceful fallback when Redis is disabled                                     |
-| **Scheduler**       | Cron-based task scheduling with distributed Redis lock                                         |
-| **Storage**         | Local disk or S3-compatible (AWS S3, R2, MinIO, DigitalOcean Spaces)                           |
-| **Notifications**   | Database-persisted notifications with broadcast + mail delivery                                |
-| **Frontend**        | Vue 3 SPA — Vite, Pinia, Vue Router, Bootstrap 5, real-time Pulse plugin                       |
-| **Security**        | CSP, HSTS, X-Frame headers — configured in one place, toggled per environment                  |
-| **Reliability**     | Circuit breakers for Redis, mail, and S3 with auto-fallback; startup config validation         |
-| **CLI**             | `maker` command for code generation, migrations, runtime, and deploy                           |
-| **Deploy**          | Two-layer Docker Compose — nginx-proxy, auto SSL, supervisor                                   |
+| Category            | What you get                                                                                                                                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **API**             | Hono/Express/Fastify HTTP server with Zod validation, OpenAPI/Scalar docs, CORS, rate limiting                                                  |
+| **Database**        | Drizzle ORM — SQLite, MySQL, or PostgreSQL. Auto-detected from `DATABASE_URL`.                                                                  |
+| **Auth**            | JWT access + refresh token rotation, signed httpOnly cookies, role middleware                                                                   |
+| **Queue**           | BullMQ background jobs with `shouldQueue` decorator and Bull Board dashboard                                                                    |
+| **Realtime**        | Socket.IO with auto room joining (user, role, auth) and broadcast events                                                                        |
+| **Cache & Session** | Redis-backed with graceful fallback when Redis is disabled                                                                                      |
+| **Scheduler**       | Cron-based task scheduling with distributed Redis lock                                                                                          |
+| **Storage**         | Local disk or S3-compatible (AWS S3, R2, MinIO, DigitalOcean Spaces)                                                                            |
+| **Notifications**   | Database-persisted notifications with broadcast + mail delivery                                                                                 |
+| **Frontend**        | Vue 3 (default), React, Preact, Solid 2, or Svelte 5 SPA - Vite, Bootstrap 5, realtime Pulse plugin; framework-native router/state per frontend |
+| **Security**        | CSP, HSTS, X-Frame headers — configured in one place, toggled per environment                                                                   |
+| **Reliability**     | Circuit breakers for Redis, mail, and S3 with auto-fallback; startup config validation                                                          |
+| **CLI**             | `maker` command for code generation, migrations, runtime, and deploy                                                                            |
+| **Deploy**          | Two-layer Docker Compose — nginx-proxy, auto SSL, supervisor                                                                                    |
 
 ## Architecture
 
@@ -128,7 +128,7 @@ src/
 ├── framework/          # Reusable engine (HTTP, auth, queue, cache, etc.)
 ├── modules/            # Application modules (auto-discovered)
 ├── middlewares/        # Auth & role guards
-├── resources/          # Frontend SPA (Vue default, React optional)
+├── resources/          # Frontend SPA (Vue default; React/Preact/Solid/Svelte optional)
 └── storage/            # Uploaded files & logs
 ```
 

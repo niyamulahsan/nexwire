@@ -22,10 +22,10 @@ Scope: `template/views/solid/src/` (Solid 2 UI). Backend rules remain in the roo
 - `@/plugins/dialog` — `dialog.alert/confirm/prompt`.
 
 ## Solid usage notes
-- Gum form binding is explicit (no `v-model`): `value={form.data.email}` + `onInput={(e) => form.set("email", e.currentTarget.value)}` (or `onChange` where appropriate).
+- Gum form binding is explicit (no `v-model`). For custom inputs prefer `onValueChange={(v) => form.set("email", v)}` (or `onChange={(e) => form.set("email", e.currentTarget.value)}` when using the component event). For native `<input>` elements use `onInput={(e) => form.set("email", e.currentTarget.value)}`.
 - Form is signal-based: `form.data`, `form.set(field, value)`, `form.errors`, `form.processing`, `form.reset(...)`, `form.postWith/putWith/patchWith/deleteWith`.
 - Router uses `@solidjs/router@2`. Use plain `<a href>` for links and `useNavigate()` / `useLocation()` for programmatic navigation/query.
-- For checkbox/switch/radio, set boolean/value via `form.set(...)`.
+- For checkbox/switch/radio, set boolean/value via `form.set(...)` (e.g. `onChange={(e) => form.set("remember", e.currentTarget.checked)}`).
 - Page submits should use `form.postWith({ fetcher: (body) => store.action(body), transform, onSuccess, onError })` (same pattern as Vue).
 
 ## Component Contracts (exact)
