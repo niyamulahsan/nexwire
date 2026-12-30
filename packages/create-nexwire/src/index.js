@@ -240,6 +240,13 @@ function applyFrontend(targetDir, frontend) {
   }
 
   const resourcesDest = join(targetDir, "src", "resources");
+  const publicDest = join(resourcesDest, "public");
+  const publicBackup = join(targetDir, ".nexwire-public-backup");
+  if (existsSync(publicDest)) {
+    rmSync(publicBackup, { recursive: true, force: true });
+    cpSync(publicDest, publicBackup, { recursive: true });
+  }
+
   rmSync(resourcesDest, { recursive: true, force: true });
   mkdirSync(resourcesDest, { recursive: true });
 
@@ -247,9 +254,12 @@ function applyFrontend(targetDir, frontend) {
     const src = join(frontendDir, name);
     if (existsSync(src)) cpSync(src, join(resourcesDest, name));
   }
-  for (const dir of ["src", "public"]) {
-    const src = join(frontendDir, dir);
-    if (existsSync(src)) cpSync(src, join(resourcesDest, dir), { recursive: true });
+  const srcDir = join(frontendDir, "src");
+  if (existsSync(srcDir)) cpSync(srcDir, join(resourcesDest, "src"), { recursive: true });
+
+  if (existsSync(publicBackup)) {
+    cpSync(publicBackup, publicDest, { recursive: true });
+    rmSync(publicBackup, { recursive: true, force: true });
   }
 
   mergeFrontendPackage(join(targetDir, "package.json"), join(frontendDir, "package.frontend.json"));

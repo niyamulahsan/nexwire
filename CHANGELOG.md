@@ -17,6 +17,7 @@
 - **Template/Frontend AGENTS (Vue/React/Preact/Solid/Svelte)**: did a one-by-one contract audit against real components and corrected AGENTS.md contracts (Solid 2/Svelte 5-native rules, prop/event/snippet/ref naming, DataTable behavior/props). Fixed Svelte AGENTS (was incorrectly Solid-copied) and synced scaffolder frontend AGENTS copies where present.
 - **Docs (Frontend UI guides)**: aligned React/Preact/Solid/Svelte resource docs to the Vue docs structure as the standard, checked against actual frontend code patterns (router/store/gum/pulse/component differences), added missing Svelte docs section/nav, and rebuilt Pulse/Gum pages to keep Vue-style section coverage with framework-specific examples.
 - **READMEs/AGENTS (frontend options)**: updated root/create-nexwire/template READMEs to list Vue/React/Preact/Solid/Svelte frontend selection; corrected small form-binding examples in frontend AGENTS (template + scaffolder synced).
+- **Scaffolder (frontend apply)**: `applyFrontend()` no longer copies frontend `public/` into engine `src/resources/`; preserves the engine's existing `src/resources/public/` when applying a non-Vue frontend.
 
 ### Fixed
 - **Template/UI (React/Preact DataTable typing)**: fixed `loop` prop handling/type narrowing for `false | Row[]`.
