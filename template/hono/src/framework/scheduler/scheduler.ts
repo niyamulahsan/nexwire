@@ -25,6 +25,7 @@ type Schedule = {
 
 const schedules: Schedule[] = [];
 const tasks: Cron[] = [];
+let schedulesBooted = false;
 
 const PAD = 60;
 
@@ -73,9 +74,11 @@ export function defineSchedule(schedule: Schedule) {
  * How: Discovers schedules/console files and imports them.
  */
 export async function bootSchedules() {
+  if (schedulesBooted) return schedules.length;
   const files = await discoverModuleFiles("**/{schedules,console}/*.{ts,js}");
   for (const file of files) await importFile(file);
-  return files.length;
+  schedulesBooted = true;
+  return schedules.length;
 }
 
 function handlerRun(schedule: Schedule) {
@@ -127,6 +130,7 @@ function queueDispatchRun(schedule: Schedule) {
  */
 export async function startScheduler() {
   await bootSchedules();
+  if (tasks.length) await stopScheduler();
 
   for (const schedule of schedules) {
     if (!schedule.enabled) continue;

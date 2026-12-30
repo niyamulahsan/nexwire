@@ -87,34 +87,58 @@ async function releaseDbLock(name: string, owner: string, tableName?: string) {
   });
 }
 
+async function releaseRedisLock(client: any, key: string, owner: string) {
+  if (typeof client?.eval === "function") {
+    await client.eval(
+      "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
+      1,
+      key,
+      owner
+    );
+    return;
+  }
+  await client.del(key);
+}
+
 export async function runWithLock<T>(name: string, handler: () => Promise<T>, options: LockOptions = {}) {
   const owner = randomUUID();
   const ttlMs = options.ttlMs || 60_000;
   const client = redis();
 
   if (redisReady() && client) {
+    let acquiredKey: string | null | "error" = "error";
     try {
-      return await lockBreaker.exec(async () => {
+      acquiredKey = await lockBreaker.exec(async () => {
         const key = `${redisConfig.prefix}:lock:${name}`;
         const ok = await client.set(key, owner, "PX", ttlMs, "NX");
-        if (!ok) return { ran: false, backend: "redis" as const };
-
-        try {
-          const result = await handler();
-          return { ran: true, backend: "redis" as const, result };
-        } finally {
-          await client.del(key);
-        }
+        return ok === "OK" ? key : null;
       });
     } catch (error) {
-      // If the circuit breaker is open, we log it and fall back to DB lock
       if (isCircuitBreakerError(error)) {
         logger.warn(`Redis lock skipped due to circuit breaker for ${name}; falling back to DB`);
       } else {
         logger.error(`Redis lock error for ${name}; falling back to DB`, { error });
       }
-      // Fall through to DB lock
+      acquiredKey = "error";
     }
+
+    if (typeof acquiredKey === "string") {
+      try {
+        const result = await handler();
+        return { ran: true, backend: "redis" as const, result };
+      } finally {
+        try {
+          await releaseRedisLock(client, acquiredKey, owner);
+        } catch (releaseError) {
+          logger.warn(`Redis lock release failed for ${name}`, { error: releaseError });
+        }
+      }
+    }
+
+    if (acquiredKey === null) {
+      return { ran: false, backend: "redis" as const };
+    }
+    // Redis acquisition failed before lock was obtained; fall back to DB.
   }
 
   // DB Lock Fallback
