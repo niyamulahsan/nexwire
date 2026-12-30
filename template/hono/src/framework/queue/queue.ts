@@ -35,11 +35,11 @@ let durableStateStore: RedisStateStore | null = null;
  *      flood the log from a request hot path.
  * When: A call to queueJob finds no Redis.
  * Where: Queue facade module scope.
- * How: Keyed by queue + job name, because that pair is what identifies a queued
- *      job - two queues running the same job name are two separate failures and
- *      must each be reported once.
+ * How: Keyed by queue + job name with a TTL so the same outage doesn't flood
+ *      logs, but future outages/process-long incidents are reported again.
  */
-const droppedJobs = new Set<string>();
+const droppedJobs = new Map<string, number>();
+const DROPPED_JOB_WARN_TTL_MS = 60_000;
 
 function queuePrefix() {
   return queueConfig.prefix;
@@ -166,13 +166,15 @@ export function getAllQueues() {
  */
 function warnDroppedJob(queueName: string, job: string, delay?: number) {
   const id = key(queueName, job);
-  if (droppedJobs.has(id)) return;
-  droppedJobs.add(id);
+  const now = Date.now();
+  const lastWarnedAt = droppedJobs.get(id);
+  if (lastWarnedAt && now - lastWarnedAt < DROPPED_JOB_WARN_TTL_MS) return;
+  droppedJobs.set(id, now);
 
   const schedule = delay ? ` It was due in ${delay}s, so it was never even scheduled.` : "";
   console.warn(
     `[queue] Dropped job "${job}" on queue "${queueName}". Redis is not available, so this job was never queued and never ran.${schedule} ` +
-      `Enable REDIS in .env and run a queue worker, or call dispatchCommand("${job}", payload) without { async: true } to run it in-process now.`
+      `Enable REDIS in .env and run a queue worker, or call dispatchCommand("${job}", payload, { async: true }) after Redis is available.`
   );
 }
 
@@ -278,6 +280,13 @@ export async function pruneStaleQueues(protectedQueues: string[] = []) {
         if (live !== 0) continue;
 
         await queue.obliterate({ force: true });
+        await Promise.allSettled([queue.close()]);
+        queues.delete(name);
+        const queueEvents = events.get(name);
+        if (queueEvents) {
+          await Promise.allSettled([queueEvents.close()]);
+          events.delete(name);
+        }
         logger.info(`Pruned stale queue "${name}"`);
       } catch (error: any) {
         logger.warn(`Could not prune stale queue "${name}": ${error?.message || error}`);
@@ -326,7 +335,7 @@ export async function startQueueWorker(queueNames = ["default"]) {
         connection: connectionOptions(),
         prefix: queuePrefix(),
         stateStore: store,
-        concurrency: 10
+        concurrency: queueConfig.concurrency
       });
 
       worker.on("completed", (job) => logger.info(`Processed: ${job.name} (${queueName})`));
@@ -344,7 +353,7 @@ export async function startQueueWorker(queueNames = ["default"]) {
         if (!handler) throw new Error(`No handler registered for ${queueName}:${job.name}`);
         return await handler(job);
       },
-      { connection: connectionOptions(), prefix: queuePrefix(), concurrency: 10 }
+      { connection: connectionOptions(), prefix: queuePrefix(), concurrency: queueConfig.concurrency }
     );
 
     worker.on("completed", (job) => logger.info(`Processed: ${job.name} (${queueName})`));

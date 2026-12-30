@@ -62,20 +62,36 @@ describe("queueJob when Redis is unavailable", () => {
     expect(message).toContain(".env"); // where to turn it on
   });
 
-  it("tells the caller there is a Redis-free way to run the work now", async () => {
+  it("tells the caller what to do next", async () => {
     await queueJob("reports.nightly-rollup", {}, { queue: "reports" });
-    // A developer reading only the warning should learn the fallback, not just
-    // the failure. dispatchCommand without { async: true } runs in-process.
+    // A developer reading only the warning should learn the next action.
     expect(warnings[0]).toContain("dispatchCommand");
+    expect(warnings[0]).toContain("async: true");
   });
 
-  it("warns once per job so a hot path cannot flood the log", async () => {
+  it("warns once per job within the TTL window so a hot path cannot flood the log", async () => {
     // A handler on a request path can call this hundreds of times a minute.
     // One line per call would bury every other warning in the log.
     for (let i = 0; i < 25; i++) {
       await queueJob("cart.recalculate", { i }, { queue: "default" });
     }
     expect(warnings).toHaveLength(1);
+  });
+
+  it("warns again after the TTL window (future outage visibility)", async () => {
+    vi.useFakeTimers();
+    try {
+      await queueJob("cart.rebuild", { i: 1 }, { queue: "default" });
+      await queueJob("cart.rebuild", { i: 2 }, { queue: "default" });
+      expect(warnings).toHaveLength(1);
+
+      vi.advanceTimersByTime(61_000);
+
+      await queueJob("cart.rebuild", { i: 3 }, { queue: "default" });
+      expect(warnings).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("still reports a different job on the same queue", async () => {

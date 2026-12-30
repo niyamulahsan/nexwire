@@ -29,11 +29,11 @@ It is not silent, though. A `null` return means the job was **never queued and n
 ```text
 [queue] Dropped job "orders.exported" on queue "reports". Redis is not available,
 so this job was never queued and never ran. Enable REDIS in .env and run a queue
-worker, or call dispatchCommand("orders.exported", payload) without
-{ async: true } to run it in-process now.
+worker, or call dispatchCommand("orders.exported", payload, { async: true })
+after Redis is available.
 ```
 
-The warning repeats for a different job, and for the same job name on a different queue, but not on every call — a job queued from a request hot path will not flood your log. If you would rather run that work immediately instead of dropping it, use [`dispatchCommand`](../api/dispatchCommand) without `{ async: true }`, which never touches the queue.
+The warning repeats for a different job, and for the same job name on a different queue. It is deduped for a short TTL window (to avoid hot-path log floods), but it will warn again on later outages. If the work must run immediately in-process (no Redis/queue), register an in-process command with `command()` and call `dispatchCommand(name, payload)` (default sync).
 
 ## Environment Variables
 
@@ -181,7 +181,7 @@ await queueJob(
 
 ## Commands (Synchronous)
 
-Use `command()` + `dispatchCommand()` for in-process synchronous handlers — no Redis needed:
+Use `command()` + `dispatchCommand()` for in-process synchronous handlers (no Redis needed):
 
 ```ts
 import { command, dispatchCommand } from "@/framework/facade.js";
@@ -191,12 +191,17 @@ command("calculate-tax", async (payload) => {
   return { total: payload.subtotal * 1.1 };
 });
 
-// Dispatch (sync by default)
+// Dispatch sync (runs registered in-process handler)
 const result = await dispatchCommand("calculate-tax", { subtotal: 100 });
 
 // Or force async via queue
 await dispatchCommand("calculate-tax", { subtotal: 100 }, { async: true });
 ```
+
+**Contract (no guessing):**
+- `async: true` -> queue the command/job.
+- default / `async: false` -> run the registered in-process `command()` handler.
+- if no in-process handler is registered and `async` is not `true`, `dispatchCommand()` throws a clear error (it does not silently fall back to queue).
 
 ## Queue Handlers (Jobs)
 
@@ -322,7 +327,7 @@ When `REDIS=false` or Redis is unreachable:
 
 This lets you develop with SQLite and no Redis, then add Redis later for production.
 
-Note what this does *not* give you. A job that was dropped is gone: it is not retried, not persisted, and not visible to BullBoard. If your work must survive a restart — or must not run on the request thread — the only fix is Redis. For work that does not need to survive anything, use [`dispatchCommand`](../api/dispatchCommand) without `{ async: true }`.
+Note what this does *not* give you. A job that was dropped is gone: it is not retried, not persisted, and not visible to BullBoard. If your work must survive a restart - or must not run on the request thread - the only fix is Redis. For work that should run immediately in-process (no queue), use `command()` + `dispatchCommand(name, payload)` (default sync). For queue execution, use `dispatchCommand(name, payload, { async: true })` or `queueJob()`.
 
 ## Queue Commands
 

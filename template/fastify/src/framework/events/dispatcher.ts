@@ -22,15 +22,20 @@ export function command(name: string, handler: CommandHandler) {
  * Why: Executes command immediately or queues it for async processing.
  * When: Application logic needs command pattern behavior.
  * Where: Controllers, jobs, and service layers.
- * How: Runs local handler unless async requested; otherwise enqueues.
+ * How: `async: true` queues. Otherwise runs a registered in-process handler.
+ *      Missing in-process handler throws (no silent fallback/guessing).
  */
 export async function dispatchCommand(name: string, payload: any, options: { async?: boolean; queue?: string } = {}) {
-  if (!options.async) {
-    const handler = commandHandlers.get(name);
-    if (handler) return await handler(payload);
+  if (options.async) {
+    return await queueJob(name, payload, { queue: options.queue || "default" });
   }
 
-  return await queueJob(name, payload, { queue: options.queue || "default" });
+  const handler = commandHandlers.get(name);
+  if (handler) return await handler(payload);
+
+  throw new Error(
+    `No in-process command handler registered for "${name}". Register command("${name}", handler) for sync execution, or call dispatchCommand("${name}", payload, { async: true }) to queue it.`
+  );
 }
 
 /**
