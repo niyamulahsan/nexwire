@@ -45,13 +45,15 @@ try {
 
   const files = await discoverModuleFiles(pattern);
   const seeders: SeederEntry[] = [];
+  let loadFailed = 0;
 
   for (const file of files) {
     try {
       const source = await readFile(file, "utf8");
       const isUnfilledStub = !/^\s*export\s/m.test(source);
       const mod = await importFile(file).catch((err: any) => {
-        console.warn(`[seed:skip] ${file}: ${err?.message || err}`);
+        console.error(`[seed:fail] ${file}: ${err?.message || err}`);
+        loadFailed++;
         return null as any;
       });
       if (!mod) continue;
@@ -60,7 +62,8 @@ try {
           console.log(`Skipped unfilled seeder ${file} (no exports yet)`);
           continue;
         }
-        console.warn(`[seed:skip] ${file}: has no default export function`);
+        console.error(`[seed:fail] ${file}: has no default export function`);
+        loadFailed++;
         continue;
       }
       const table: any = mod.table;
@@ -140,15 +143,24 @@ try {
     process.exit(1);
   }
 
+  let execFailed = 0;
   for (const s of sorted) {
     try {
       await s.execute();
     } catch (err: any) {
-      console.warn(`[seed:skip] ${s.name} failed: ${err?.message || err}`);
+      execFailed++;
+      console.error(`[seed:fail] ${s.name}: ${err?.message || err}`);
     }
   }
 
-  console.log(`Executed ${sorted.length} seeder file(s)${moduleName ? ` for module ${moduleName}` : ""}`);
+  const failed = loadFailed + execFailed;
+  const total = sorted.length + loadFailed;
+  const succeeded = sorted.length - execFailed;
+  console.log(`Seeded ${succeeded}/${total} seeder file(s)${moduleName ? ` for module ${moduleName}` : ""}${failed ? `, ${failed} failed` : ""}`);
+
+  if (failed > 0) {
+    process.exit(1);
+  }
 } finally {
   await closeDatabase();
 }

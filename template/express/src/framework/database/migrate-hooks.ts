@@ -49,8 +49,15 @@ async function executeStatement(statement: string, dialect: "postgresql" | "mysq
     } else {
       await drizzle.execute(sql.raw(statement));
     }
-  } catch {
-    await executeWithPoolFallback(statement, dialect);
+  } catch (error) {
+    try {
+      await executeWithPoolFallback(statement, dialect);
+      console.warn(`[migrate-hooks] Drizzle execute failed; pool fallback succeeded for ${dialect}.`);
+    } catch (fallbackError) {
+      const original = error instanceof Error ? error.message : String(error);
+      const fallback = fallbackError instanceof Error ? fallbackError.message : String(fallbackError);
+      throw new Error(`Migration hook SQL failed. Original: ${original}. Fallback: ${fallback}`);
+    }
   }
 }
 

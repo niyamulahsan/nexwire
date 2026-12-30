@@ -21,10 +21,10 @@ Improve Nexwire as a framework (not app-specific/frontend-specific) while keepin
 Audit existing core modules before adding new features.
 
 Checklist (review + tests + small safe refactors only):
-- [ ] Config/env (`env.ts`, defaults, validation)
-- [ ] HTTP app/bootstrap (express/hono/fastify parity)
-- [ ] Auth (JWT/cookies/refresh/role middleware)
-- [ ] DB/Drizzle (connection, migrations, transactions)
+- [x] Config/env (`env.ts`, defaults, validation) — hardened `env.ts` (trim `APP_NAME`, `APP_PORT` int 1-65535, reject whitespace/empty secrets, require `REDIS_PREFIX`); typechecked.
+- [x] HTTP app/bootstrap (express/hono/fastify parity) — hardened session cookie `secure` in prod/cross-site, aligned Express CORS CSV allowlist+credentials, aligned Hono HSTS HTTPS detection; `/live` parity confirmed; typechecked + runtime smoke.
+- [x] Auth (JWT/cookies/refresh/role middleware) — hardened auth cookie secure/clear options, fixed silent-refresh remember/role normalization, removed duplicate logout cookie-clear (Express/Fastify), refresh accepts body token or cookie fallback; typechecked + Hono/Fastify/Express runtime smoke.
+- [x] DB/Drizzle (connection, migrations, transactions) — strict `DATABASE_URL` dialect detection (no silent sqlite fallback), seeder real-failure exit/summary (stub skip preserved), migrate-hooks fallback error visibility; runtime cases tested (dialect/seed/import/exec/circular/migrate fallback) + typechecked.
 - [ ] Cache/Redis/session fallback
 - [ ] Queue/jobs/events (`shouldQueue`, dispatch, worker flow)
 - [ ] Scheduler/cron

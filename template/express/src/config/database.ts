@@ -41,10 +41,21 @@ export const databaseConfig = {
 export type DatabaseConfig = typeof databaseConfig;
 
 export function detectDialectFrom(url: string): "sqlite" | "mysql" | "postgresql" {
-  const value = url.toLowerCase();
-  if (value.startsWith("mysql")) return "mysql";
-  if (value.startsWith("postgres")) return "postgresql";
-  return "sqlite";
+  const value = url.trim().toLowerCase();
+  if (value.startsWith("mysql://") || value.startsWith("mysql2://")) return "mysql";
+  if (value.startsWith("postgres://") || value.startsWith("postgresql://")) return "postgresql";
+  if (
+    value.startsWith("sqlite:") ||
+    value.startsWith("file:") ||
+    value.startsWith("libsql:") ||
+    value.startsWith("http://") ||
+    value.startsWith("https://") ||
+    value === ":memory:" ||
+    value.startsWith(":memory:")
+  ) {
+    return "sqlite";
+  }
+  throw new Error(`Unsupported DATABASE_URL scheme. Use sqlite:, file:, libsql:, mysql://, or postgres://`);
 }
 
 export const databaseDialect = detectDialectFrom(rawUrl);
