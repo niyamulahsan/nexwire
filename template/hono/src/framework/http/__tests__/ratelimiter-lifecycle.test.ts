@@ -29,6 +29,11 @@ vi.mock("@/config/index.js", () => ({
       maxRequests: 5,
       keyPrefix: "nexwire:ratelimit:"
     };
+  },
+  get openApiConfig() {
+    return {
+      scalar: { specUrl: "/openapi.json", docsPath: "/api-docs" }
+    };
   }
 }));
 

@@ -149,7 +149,12 @@ function createFailingOverStore() {
 let middleware: MiddlewareHandler | null = null;
 
 export const rateLimiterMiddleware = async (c: Context, next: Next) => {
-  const pathname = new URL(c.req.url).pathname;
+  let pathname = "/";
+  try {
+    pathname = new URL(c.req.url, "http://localhost").pathname;
+  } catch {
+    pathname = c.req.path || "/";
+  }
   if (isInfrastructurePath(pathname)) return next();
 
   if (!middleware) {
