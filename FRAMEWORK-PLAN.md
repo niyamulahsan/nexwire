@@ -28,7 +28,7 @@ Checklist (review + tests + small safe refactors only):
 - [x] Cache/Redis/session fallback — Redis client clears stale ready state on runtime error/end (reconnect-safe with retries disabled); session cookie maxAge refreshed each request to match Redis TTL; existing redis/session tests pass + runtime disconnect case tested.
 - [x] Queue/jobs/events (`shouldQueue`, dispatch, worker flow) — worker uses `queueConfig.concurrency` (normal+durable); dropped-job warning uses TTL dedupe (60s) to avoid flood but re-warn on later outages; stale pruned queues closed/removed from memory maps; `dispatchCommand()` made explicit (no silent sync->queue fallback when no in-process handler) with clear error; docs updated.
 - [x] Scheduler/cron — fixed `runWithLock` double-run bug (handler/release error after Redis lock acquired no longer falls back to DB and reruns handler); owner-safe Redis lock release; scheduler boot/start guarded against duplicate task registration.
-- [ ] Mail/storage/notifications
+- [x] Mail/storage/notifications — storage: segment-safe key normalization (blocks traversal/NUL/Windows drive segments, no false-positive on `file..txt`), validates disk/default disk+driver, paginates S3 list/delete operations; notification: validates target id; mail channel keeps redis-aware queue/direct path (fixed accidental unused-import removal). Tests/typecheck pass.
 - [ ] Realtime/socket
 - [ ] Security middleware (rate limit, headers, CORS)
 - [ ] Logging/error handling

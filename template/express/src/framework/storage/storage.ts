@@ -31,8 +31,16 @@ const disks: Record<Disk, string> = {
   tmp: path.join(root, "tmp")
 };
 
-const driver: StorageDriver = storageConfig.driver as StorageDriver;
-const defaultDisk: Disk = storageConfig.defaultDisk as Disk;
+function assertDisk(disk: string): asserts disk is Disk {
+  if (!(disk in disks)) {
+    throw new Error(`Invalid storage disk: ${String(disk)}`);
+  }
+}
+
+const driver: StorageDriver = storageConfig.driver === "s3" ? "s3" : "local";
+const defaultDisk: Disk = (Object.keys(disks) as Disk[]).includes(storageConfig.defaultDisk as Disk)
+  ? (storageConfig.defaultDisk as Disk)
+  : "public";
 
 const s3 =
   driver === "s3"
@@ -64,9 +72,21 @@ async function safeS3Send<T>(command: any): Promise<T> {
  * How: Converts separators, trims leading slashes, and blocks traversal.
  */
 function clean(input: string) {
-  const value = input.replace(/\\/g, "/").replace(/^\/+/, "");
-  if (!value || value.includes("..")) throw new Error("Invalid storage path");
-  return value;
+  const value = String(input ?? "").replace(/\\/g, "/").replace(/^\/+/, "").trim();
+  if (!value) throw new Error("Invalid storage path");
+
+  const parts = value.split("/");
+  const safe: string[] = [];
+  for (const part of parts) {
+    if (!part || part === ".") continue;
+    if (part === "..") throw new Error("Invalid storage path");
+    if (/^[a-zA-Z]:$/.test(part) || part.includes("\0")) throw new Error("Invalid storage path");
+    safe.push(part);
+  }
+
+  const normalized = safe.join("/");
+  if (!normalized) throw new Error("Invalid storage path");
+  return normalized;
 }
 
 /**
@@ -76,6 +96,7 @@ function clean(input: string) {
  * How: Returns the disk name as current prefix strategy.
  */
 function diskPrefix(disk: Disk) {
+  assertDisk(disk);
   return disk;
 }
 
@@ -87,6 +108,13 @@ function diskPrefix(disk: Disk) {
  */
 function objectKey(disk: Disk, file: string) {
   return `${diskPrefix(disk)}/${clean(file)}`;
+}
+
+function encodeObjectKey(key: string) {
+  return key
+    .split("/")
+    .map((part) => encodeURIComponent(part))
+    .join("/");
 }
 
 /**
@@ -124,6 +152,7 @@ async function toBody(data: FileData) {
  * How: Joins disk root with sanitized relative file path.
  */
 function abs(disk: Disk, file: string) {
+  assertDisk(disk);
   return path.join(disks[disk], clean(file));
 }
 
@@ -228,7 +257,7 @@ async function copyFile(disk: Disk, from: string, to: string) {
     await safeS3Send(
       new CopyObjectCommand({
         Bucket: storageConfig.bucket,
-        CopySource: `${storageConfig.bucket}/${objectKey(disk, from)}`,
+        CopySource: `${storageConfig.bucket}/${encodeObjectKey(objectKey(disk, from))}`,
         Key: objectKey(disk, to)
       })
     );
@@ -310,17 +339,26 @@ async function temporaryUrl(disk: Disk, file: string, ttl = storageConfig.signed
 async function listFiles(disk: Disk, directory = "") {
   const dir = clean(directory || "root").replace(/^root$/, "");
   if (driver === "s3") {
-    const out = await safeS3Send<{ Contents?: { Key?: string }[] }>(
-      new ListObjectsV2Command({
-        Bucket: storageConfig.bucket,
-        Prefix: `${diskPrefix(disk)}/${dir}`.replace(/\/$/, "")
-      })
-    );
-
-    return (out?.Contents || [])
-      .map((item) => String(item.Key || ""))
-      .filter(Boolean)
-      .map((key) => key.replace(`${diskPrefix(disk)}/`, ""));
+    const prefix = `${diskPrefix(disk)}/${dir}`.replace(/\/$/, "");
+    const keys: string[] = [];
+    let continuationToken: string | undefined;
+    do {
+      const out = await safeS3Send<{ Contents?: { Key?: string }[]; IsTruncated?: boolean; NextContinuationToken?: string }>(
+        new ListObjectsV2Command({
+          Bucket: storageConfig.bucket,
+          Prefix: prefix,
+          ContinuationToken: continuationToken
+        })
+      );
+      keys.push(
+        ...(out?.Contents || [])
+          .map((item) => String(item.Key || ""))
+          .filter(Boolean)
+          .map((key) => key.replace(`${diskPrefix(disk)}/`, ""))
+      );
+      continuationToken = out?.IsTruncated ? out?.NextContinuationToken : undefined;
+    } while (continuationToken);
+    return keys;
   }
 
   const base = abs(disk, dir || ".");
@@ -369,7 +407,7 @@ async function setVisibility(disk: Disk, file: string, visibility: Visibility) {
   await safeS3Send(
     new CopyObjectCommand({
       Bucket: storageConfig.bucket,
-      CopySource: `${storageConfig.bucket}/${objectKey(disk, file)}`,
+      CopySource: `${storageConfig.bucket}/${encodeObjectKey(objectKey(disk, file))}`,
       Key: objectKey(disk, file),
       ACL: visibility === "public" ? "public-read" : "private",
       MetadataDirective: "COPY"
@@ -424,18 +462,24 @@ async function deleteDirectory(disk: Disk, directory: string) {
   const dir = clean(directory);
   if (driver === "s3") {
     const prefix = `${diskPrefix(disk)}/${dir}/`;
-    const listed = await safeS3Send<{ Contents?: { Key?: string }[] }>(
-      new ListObjectsV2Command({ Bucket: storageConfig.bucket, Prefix: prefix })
-    );
+    let continuationToken: string | undefined;
 
-    const objects = (listed?.Contents || [])
-      .map((item) => item.Key)
-      .filter((key): key is string => Boolean(key))
-      .map((Key) => ({ Key }));
+    do {
+      const listed = await safeS3Send<{ Contents?: { Key?: string }[]; IsTruncated?: boolean; NextContinuationToken?: string }>(
+        new ListObjectsV2Command({ Bucket: storageConfig.bucket, Prefix: prefix, ContinuationToken: continuationToken })
+      );
 
-    if (objects.length > 0) {
-      await safeS3Send(new DeleteObjectsCommand({ Bucket: storageConfig.bucket, Delete: { Objects: objects } }));
-    }
+      const objects = (listed?.Contents || [])
+        .map((item) => item.Key)
+        .filter((key): key is string => Boolean(key))
+        .map((Key) => ({ Key }));
+
+      if (objects.length > 0) {
+        await safeS3Send(new DeleteObjectsCommand({ Bucket: storageConfig.bucket, Delete: { Objects: objects } }));
+      }
+
+      continuationToken = listed?.IsTruncated ? listed?.NextContinuationToken : undefined;
+    } while (continuationToken);
 
     return;
   }
@@ -453,14 +497,21 @@ async function listDirectories(disk: Disk, directory = "") {
   const dir = directory.trim() ? clean(directory) : "";
   if (driver === "s3") {
     const prefix = `${diskPrefix(disk)}/${dir}`.replace(/\/$/, "") + (dir ? "/" : "");
-    const out = await safeS3Send<{ CommonPrefixes?: { Prefix?: string }[] }>(
-      new ListObjectsV2Command({ Bucket: storageConfig.bucket, Prefix: prefix, Delimiter: "/" })
-    );
-
-    return (out?.CommonPrefixes || [])
-      .map((item) => String(item.Prefix || ""))
-      .filter(Boolean)
-      .map((value) => value.replace(`${diskPrefix(disk)}/`, "").replace(/\/$/, ""));
+    const dirs: string[] = [];
+    let continuationToken: string | undefined;
+    do {
+      const out = await safeS3Send<{ CommonPrefixes?: { Prefix?: string }[]; IsTruncated?: boolean; NextContinuationToken?: string }>(
+        new ListObjectsV2Command({ Bucket: storageConfig.bucket, Prefix: prefix, Delimiter: "/", ContinuationToken: continuationToken })
+      );
+      dirs.push(
+        ...(out?.CommonPrefixes || [])
+          .map((item) => String(item.Prefix || ""))
+          .filter(Boolean)
+          .map((value) => value.replace(`${diskPrefix(disk)}/`, "").replace(/\/$/, ""))
+      );
+      continuationToken = out?.IsTruncated ? out?.NextContinuationToken : undefined;
+    } while (continuationToken);
+    return dirs;
   }
 
   const base = abs(disk, dir || ".");
@@ -478,9 +529,15 @@ async function writeStream(disk: Disk, file: string, stream: Readable) {
   if (driver === "s3") {
     await new Promise<void>((resolve, reject) => {
       const passThrough = new PassThrough();
-      stream.pipe(passThrough);
+      const onSourceError = (error: unknown) => {
+        const err = error instanceof Error ? error : new Error(String(error));
+        if (typeof (passThrough as any)?.destroy === "function") (passThrough as any).destroy(err);
+        reject(err);
+      };
+      if (typeof (stream as any)?.on === "function") stream.on("error", onSourceError);
       passThrough.on("error", reject);
-      safeS3Send(
+      stream.pipe(passThrough);
+      void safeS3Send(
         new PutObjectCommand({
           Bucket: storageConfig.bucket,
           Key: objectKey(disk, file),
@@ -489,7 +546,11 @@ async function writeStream(disk: Disk, file: string, stream: Readable) {
         })
       )
         .then(() => resolve())
-        .catch(reject);
+        .catch((error) => {
+          const err = error instanceof Error ? error : new Error(String(error));
+          if (typeof (passThrough as any)?.destroy === "function") (passThrough as any).destroy(err);
+          reject(err);
+        });
     });
     return clean(file);
   }
@@ -499,9 +560,15 @@ async function writeStream(disk: Disk, file: string, stream: Readable) {
     fs.mkdir(path.dirname(filePath), { recursive: true })
       .then(() => {
         const ws = createWriteStream(filePath);
-        stream.pipe(ws);
+        const onSourceError = (error: unknown) => {
+          const err = error instanceof Error ? error : new Error(String(error));
+          if (typeof (ws as any)?.destroy === "function") (ws as any).destroy(err);
+          reject(err);
+        };
+        if (typeof (stream as any)?.on === "function") stream.on("error", onSourceError);
         ws.on("error", reject);
-        ws.on("close", resolve);
+        ws.on("close", () => resolve());
+        stream.pipe(ws);
       })
       .catch(reject);
   });
@@ -587,6 +654,7 @@ export const storage = {
    * How: Returns thin wrappers around internal helpers bound to one disk.
    */
   disk(disk: Disk) {
+    assertDisk(disk);
     return {
       put: (file: string, data: FileData) => put(disk, file, data),
       putFile: (directory: string, file: File, name?: string) => putFile(disk, directory, file, name),
@@ -704,11 +772,12 @@ export const storage = {
    */
   async download(_c: any, file: string, filename?: string) {
     const body = await storage.get(file);
-    return new Response(body, {
+    const name = (filename || path.posix.basename(clean(file))).replace(/[\r\n"]/g, "_");
+    return new Response(new Uint8Array(body), {
       status: 200,
       headers: {
         "content-type": await storage.mime(file),
-        "content-disposition": `attachment; filename=${filename || path.posix.basename(clean(file))}`
+        "content-disposition": `attachment; filename="${name}"; filename*=UTF-8''${encodeURIComponent(name)}`
       }
     });
   },

@@ -10,10 +10,16 @@ let missingProviderWarned = false;
 /** Turn the public target argument into the polymorphic owner pair. */
 function normalizeTarget(target: NotificationTarget): NormalizedTarget {
   if (target !== null && typeof target === "object") {
-    return {
-      type: String(target.type || "user").trim() || "user",
-      id: target.id
-    };
+    const type = String(target.type || "user").trim() || "user";
+    const id = target.id as unknown;
+    if (id === null || id === undefined || (typeof id === "string" && !id.trim())) {
+      throw new Error("Notification target id is required");
+    }
+    return { type, id: id as number | string };
+  }
+
+  if (target === null || target === undefined || (typeof target === "string" && !target.trim())) {
+    throw new Error("Notification target id is required");
   }
   return { type: "user", id: target as number | string };
 }
