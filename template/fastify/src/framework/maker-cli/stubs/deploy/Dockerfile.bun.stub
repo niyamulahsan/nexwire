@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
 COPY package.json bun.lockb* bun.lock* package-lock.json* ./
-RUN bun install --frozen-lockfile
+RUN if [ -f bun.lockb ] || [ -f bun.lock ] || [ -f package-lock.json ]; then bun install --frozen-lockfile; else bun install; fi
 
 COPY . .
 RUN cp deploy/.env .env || true

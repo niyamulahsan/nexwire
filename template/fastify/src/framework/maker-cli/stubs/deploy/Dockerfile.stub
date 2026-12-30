@@ -18,6 +18,7 @@ COPY package.json package-lock.json* ./
 RUN if [ -f package-lock.json ]; then npm ci --legacy-peer-deps || npm install --legacy-peer-deps; else npm install --legacy-peer-deps; fi
 
 COPY . .
+RUN cp deploy/.env .env || true
 RUN node src/framework/maker-cli/index.mjs db:schema
 RUN npm run build
 

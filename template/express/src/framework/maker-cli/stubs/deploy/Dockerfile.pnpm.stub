@@ -22,6 +22,7 @@ COPY package.json pnpm-lock.yaml* ./
 RUN if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi
 
 COPY . .
+RUN cp deploy/.env .env || true
 RUN node src/framework/maker-cli/index.mjs db:schema
 RUN pnpm run build
 

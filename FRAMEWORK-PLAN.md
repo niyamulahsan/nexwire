@@ -33,7 +33,7 @@ Checklist (review + tests + small safe refactors only):
 - [x] Security middleware (rate limit, headers, CORS) - audited all engines. Added infra-path skip to Express/Hono global rate limiters (health/ready/live/metrics/docs/queues/storage/socket.io) for Fastify parity; small Hono key fallback hardening. CORS/security headers verified.
 - [x] Logging/error handling - audited all engines. Hono onError no longer leaks 500 internals (safe message/stack only non-prod, status logged); Hono request-log skips aligned (favicon/OpenAPI). Fastify structured JSON 404 notFound handler added. All-engine tests/typecheck pass.
 - [x] CLI/maker (core commands used by runtime) - audited commands/stubs/runtime/db flows (maker-cli tests 139 passed + temp smoke generation + isolated DB smoke). Cleaned DB CLI to canonical commands only (`db:fresh`,`db:status`,`db:reset`); removed duplicate/unused unsupported command surface and aligned help/docs.
-- [ ] Deploy/runtime scripts (basic sanity)
+- [x] Deploy/runtime scripts (basic sanity) - audited dockerignore/deploy stubs/runtime adapters. Hardened .dockerignore (ignore root env/sqlite/logs, keep deploy/.env), aligned Dockerfile stubs (env copy before db:schema/build; bun lockfile install tolerant). Auto-migrate/supervisor/runtime commands sanity-checked. All-engine tests pass.
 
 For each item record:
 - current behavior
