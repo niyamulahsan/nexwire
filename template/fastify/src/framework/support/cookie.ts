@@ -23,10 +23,15 @@ function baseOptions() {
   const sameSite: "none" | "lax" = crossSiteCookie ? "none" : "lax";
   return {
     httpOnly: true,
-    secure: crossSiteCookie,
+    secure: crossSiteCookie || appConfig.environment === "production",
     sameSite,
     path: "/"
   };
+}
+
+function clearOptions() {
+  const { httpOnly: _httpOnly, ...options } = baseOptions();
+  return options;
 }
 
 /** Reads a signed cookie, returning the value only when the signature is valid. */
@@ -64,10 +69,10 @@ export const cookie = {
   },
 
   deleteAuth(reply: FastifyReply) {
-    reply.clearCookie(`${cookieConfig.name}_access`, { path: "/" });
+    reply.clearCookie(`${cookieConfig.name}_access`, clearOptions());
   },
 
   deleteRefresh(reply: FastifyReply) {
-    reply.clearCookie(`${cookieConfig.name}_refresh`, { path: "/" });
+    reply.clearCookie(`${cookieConfig.name}_refresh`, clearOptions());
   }
 };

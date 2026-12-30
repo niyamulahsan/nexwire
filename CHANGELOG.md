@@ -20,6 +20,9 @@
 - **Scaffolder (frontend apply)**: `applyFrontend()` no longer copies frontend `public/` into engine `src/resources/`; preserves the engine's existing `src/resources/public/` when applying a non-Vue frontend.
 
 ### Fixed
+- **Template/Env (config validation hardening)**: hardened `src/env.ts` across express/hono/fastify templates (byte-identical) — trim/require non-empty `APP_NAME`; validate `APP_PORT` as integer `1-65535`; reject whitespace-only secrets (`JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECRET`); require non-empty `REDIS_PREFIX` after trim.
+- **Template/HTTP (session/cors/security hardening)**: set session cookie `secure` in production (or cross-site) across express/hono/fastify templates; aligned Express CORS to parse CSV allowlists and use credentialed CORS consistently; aligned Hono HSTS HTTPS detection with direct-HTTPS/proxy cases.
+- **Template/Auth (cookie/middleware hardening)**: set auth access/refresh cookies `secure` in production (or cross-site) and clear cookies with matching `sameSite/secure/path` options across express/hono/fastify templates; fixed auth middleware silent-refresh to preserve `remember` and keep normalized `role/roleId` fields from being overwritten; removed duplicate logout cookie-clear in Express/Fastify controllers (Hono already clean); refresh-token endpoint now accepts body token or cookie fallback (supports both client types).
 - **Template/UI (React/Preact DataTable typing)**: fixed `loop` prop handling/type narrowing for `false | Row[]`.
 - **Template/UI (Preact sidebar active state)**: fixed active menu detection to use pathname (not full URL with query params), so active state remains correct on paginated/search URL changes.
 - **Template/UI (Textarea floating label)**: fixed missing `placeholder=" "` on React/Preact/Solid/Vue TextArea components so Bootstrap floating labels animate correctly (template + scaffolder synced).

@@ -29,8 +29,9 @@ export type RefreshTokenResult =
     };
 
 export const refreshTokenService = {
-  async refreshToken(body: RefreshTokenType): Promise<RefreshTokenResult> {
-    const payload = await jwt.verifyToken(body.refresh_token, "refresh");
+  async refreshToken(body: RefreshTokenType, refreshTokenValue?: string): Promise<RefreshTokenResult> {
+    const token = refreshTokenValue || body.refresh_token;
+    const payload = await jwt.verifyToken(token || "", "refresh");
 
     if (!payload?.jti || typeof payload.jti !== "string") {
       return { kind: "invalid_token", message: "Invalid refresh token" };

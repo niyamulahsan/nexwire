@@ -14,7 +14,8 @@ export const securityMiddleware: MiddlewareHandler = async (c, next) => {
   if (securityConfig.enabled) {
     c.header("Content-Security-Policy", securityConfig.csp);
     const proto = c.req.header("x-forwarded-proto");
-    if (securityConfig.hsts && proto === "https") {
+    const isHttps = proto === "https" || new URL(c.req.url).protocol === "https:";
+    if (securityConfig.hsts && isHttps) {
       c.header("Strict-Transport-Security", securityConfig.hstsMaxAge);
     }
     c.header("X-Frame-Options", securityConfig.xFrame);

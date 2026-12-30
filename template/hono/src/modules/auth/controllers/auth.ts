@@ -191,7 +191,8 @@ export const verifyEmail: Handler = async (c: any) => {
 export const refreshToken: Handler = async (c: any) => {
   try {
     const body = c.req.valid("json") as RefreshTokenType;
-    const result = await refreshTokenService.refreshToken(body);
+    const refreshTokenValue = body.refresh_token || (await cookie.getRefresh(c));
+    const result = await refreshTokenService.refreshToken(body, refreshTokenValue);
 
     switch (result.kind) {
       case "invalid_token":

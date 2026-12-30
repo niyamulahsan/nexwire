@@ -112,18 +112,11 @@ export const me = async (_req: Request, res: Response, _next: NextFunction) => {
 export const logout = async (req: Request, res: Response, _next: NextFunction) => {
   try {
     const result = await logoutService.logout(req, res);
-
-    // cookie cleanup is an HTTP concern — stays in the controller
-    cookie.deleteAuth(res);
-    cookie.deleteRefresh(res);
-
     return res.status(HttpStatusCodes.OK).json({ message: result.message });
   } catch (error) {
     console.error("Logout error:", error);
-
     cookie.deleteAuth(res);
     cookie.deleteRefresh(res);
-
     return res.status(HttpStatusCodes.INTERNAL_SERVER_ERROR).json({ message: "Failed to logout" });
   }
 };
@@ -203,7 +196,8 @@ export const verifyEmail = async (req: Request, res: Response, _next: NextFuncti
 export const refreshToken = async (req: Request, res: Response, _next: NextFunction) => {
   try {
     const body = req.body as RefreshTokenType;
-    const result = await refreshTokenService.refreshToken(body);
+    const refreshTokenValue = body.refresh_token || (await cookie.getRefresh(req));
+    const result = await refreshTokenService.refreshToken(body, refreshTokenValue);
 
     switch (result.kind) {
       case "invalid_token":

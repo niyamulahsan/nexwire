@@ -1,0 +1,92 @@
+﻿# Framework Improvement Plan
+
+Status: draft (discussion plan)
+Branch rule: all work on release branch, no direct commit to `main`.
+
+## 1) Goal
+Improve Nexwire as a framework (not app-specific/frontend-specific) while keeping:
+- backward compatibility (no breaking defaults)
+- opt-in behavior for new capabilities
+- human-readable code (optimize only when clear/measured)
+- express/hono parity where framework scaffolds are shared
+
+## 2) Principles
+- Default OFF / safe defaults for new features.
+- Add framework primitives/hooks; do not force product/business rules.
+- Prefer facade/public APIs over internal imports.
+- Keep multi-engine support in mind (express/hono/fastify differences explicit).
+- One change at a time, with verification and changelog entry.
+
+## 3) Phase A - Core Framework Audit (one-by-one)
+Audit existing core modules before adding new features.
+
+Checklist (review + tests + small safe refactors only):
+- [ ] Config/env (`env.ts`, defaults, validation)
+- [ ] HTTP app/bootstrap (express/hono/fastify parity)
+- [ ] Auth (JWT/cookies/refresh/role middleware)
+- [ ] DB/Drizzle (connection, migrations, transactions)
+- [ ] Cache/Redis/session fallback
+- [ ] Queue/jobs/events (`shouldQueue`, dispatch, worker flow)
+- [ ] Scheduler/cron
+- [ ] Mail/storage/notifications
+- [ ] Realtime/socket
+- [ ] Security middleware (rate limit, headers, CORS)
+- [ ] Logging/error handling
+- [ ] CLI/maker (core commands used by runtime)
+- [ ] Deploy/runtime scripts (basic sanity)
+
+For each item record:
+- current behavior
+- issues/risks
+- optimization opportunity (if any)
+- decision: keep / refactor / defer
+- tests/verification
+
+## 4) Phase B - Reliability/Production Primitives (opt-in)
+Implement after audit, in small steps.
+
+### B1. Health conventions
+- [ ] Standardize `/health/live` and `/health/ready` (keep `/health` compatible)
+- [ ] Readiness checks configurable (DB/Redis/mail optional)
+- [ ] Docs + `.env.example`
+
+### B2. Timeout conventions
+- [ ] Central timeout config (safe defaults)
+- [ ] Apply at boundaries (HTTP/external calls/jobs where applicable)
+- [ ] Clear timeout errors/logs
+- [ ] Docs + `.env.example`
+
+### B3. Idempotency primitives
+- [ ] Idempotency helper/middleware (opt-in per route)
+- [ ] Storage strategy (Redis/DB) via pluggable provider
+- [ ] Job/webhook dedupe helper pattern
+- [ ] Docs + examples
+
+### B4. Observability hooks
+- [ ] Keep structured logging as base
+- [ ] Improve metrics (latency/duration histogram, p95-ready)
+- [ ] Optional tracing adapter (OpenTelemetry/no-op)
+- [ ] Request/job correlation IDs
+- [ ] Docs + `.env.example`
+
+## 5) Phase C - Optional Multi-Tenant Primitives (later, opt-in)
+Only if/when needed.
+- [ ] Tenant provider contract (global/local provider)
+- [ ] `withTenant` / `withBypassTenant` helpers (Postgres RLS path)
+- [ ] Portable tenant-scope helper pattern for non-RLS DBs
+- [ ] `DB_RLS_ENABLED=false` default; PG-only enforcement when enabled
+- [ ] Docs + warnings (NOBYPASSRLS/no superuser for PG RLS)
+
+## 6) Implementation Rules
+- No breaking behavior when feature flags are off.
+- Add/update docs in same change.
+- Add/update tests where practical.
+- Update CHANGELOG for user-visible changes.
+- For template/scaffolder/shared framework changes: verify express/hono sync/byte-identity as required by AGENTS.
+
+## 7) Definition of Done (per item)
+- [ ] Code implemented (opt-in)
+- [ ] Tests/verification passed
+- [ ] Docs updated
+- [ ] Changelog updated (if user-visible)
+- [ ] Sync/byte-identity checks done (if applicable)

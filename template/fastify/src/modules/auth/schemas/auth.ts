@@ -90,7 +90,7 @@ export const ResetPasswordSchema = z
 export type ResetPasswordType = z.input<typeof ResetPasswordSchema>;
 
 export const RefreshTokenSchema = z.object({
-  refresh_token: z.string().min(1)
+  refresh_token: z.string().min(1).optional()
 });
 
 export type RefreshTokenType = z.input<typeof RefreshTokenSchema>;

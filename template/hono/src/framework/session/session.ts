@@ -49,10 +49,11 @@ export async function sessionMiddleware(c: Context, next: Next) {
   if (!sessionId) {
     sessionId = randomUUID();
     const crossSiteCookie = needsCrossSiteCookie();
+    const secureCookie = crossSiteCookie || appConfig.environment === "production";
     setCookie(c, sessionConfig.cookieName, sessionId, {
       httpOnly: true,
       sameSite: crossSiteCookie ? "None" : "Lax",
-      secure: crossSiteCookie,
+      secure: secureCookie,
       path: "/",
       maxAge: sessionConfig.ttlSeconds
     });

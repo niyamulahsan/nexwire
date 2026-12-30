@@ -106,12 +106,17 @@ export async function authMiddleware(req: Request, res: Response, next: NextFunc
     };
   }
 
+  const remember = !!(refreshPayload as any)?.remember;
+  const roleId = baseCtx?.roleId ?? (user as any).role?.id ?? (user as any).roleId ?? null;
+  const role = baseCtx?.role ?? (user as any).role?.name ?? (user as any).role ?? null;
+
   const newAccessToken = await jwt.generateToken(
     {
       id: (user as any).id,
       email: (user as any).email,
-      roleId: baseCtx?.roleId ?? (user as any).role?.id ?? (user as any).roleId ?? null,
-      role: baseCtx?.role ?? (user as any).role?.name ?? (user as any).role ?? null
+      roleId,
+      role,
+      remember
     },
     "access"
   );
@@ -119,12 +124,13 @@ export async function authMiddleware(req: Request, res: Response, next: NextFunc
   await cookie.setAuth(res, newAccessToken.token);
   res.locals.auth = {
     ...(baseCtx || {}),
+    ...(user as any),
     id: (user as any).id,
     email: (user as any).email,
-    roleId: baseCtx?.roleId ?? (user as any).role?.id ?? (user as any).roleId ?? null,
-    role: baseCtx?.role ?? (user as any).role?.name ?? (user as any).role ?? null,
-    type: "access",
-    ...(user as any)
+    roleId,
+    role,
+    remember,
+    type: "access"
   };
   return next();
 }

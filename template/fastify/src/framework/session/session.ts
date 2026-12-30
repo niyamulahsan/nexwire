@@ -45,10 +45,11 @@ export async function sessionMiddleware(request: FastifyRequest, reply: FastifyR
   if (!sessionId) {
     sessionId = randomUUID();
     const crossSiteCookie = needsCrossSiteCookie();
+    const secureCookie = crossSiteCookie || appConfig.environment === "production";
     reply.setCookie(sessionConfig.cookieName, sessionId, {
       httpOnly: true,
       sameSite: crossSiteCookie ? "none" : "lax",
-      secure: crossSiteCookie,
+      secure: secureCookie,
       path: "/",
       // @fastify/cookie expects maxAge in seconds.
       maxAge: sessionConfig.ttlSeconds

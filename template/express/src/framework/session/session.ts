@@ -41,10 +41,11 @@ export async function sessionMiddleware(req: Request, res: Response, next: NextF
   if (!sessionId) {
     sessionId = randomUUID();
     const crossSiteCookie = needsCrossSiteCookie();
+    const secureCookie = crossSiteCookie || appConfig.environment === "production";
     res.cookie(sessionConfig.cookieName, sessionId, {
       httpOnly: true,
       sameSite: crossSiteCookie ? "none" : "lax",
-      secure: crossSiteCookie,
+      secure: secureCookie,
       path: "/",
       maxAge: sessionConfig.ttlSeconds * 1000
     });

@@ -112,18 +112,11 @@ export const me = async (request: FastifyRequest, reply: FastifyReply) => {
 export const logout = async (request: FastifyRequest, reply: FastifyReply) => {
   try {
     const result = await logoutService.logout(request, reply);
-
-    // cookie cleanup is an HTTP concern — stays in the controller
-    cookie.deleteAuth(reply);
-    cookie.deleteRefresh(reply);
-
     return reply.code(HttpStatusCodes.OK).send({ message: result.message });
   } catch (error) {
     console.error("Logout error:", error);
-
     cookie.deleteAuth(reply);
     cookie.deleteRefresh(reply);
-
     return reply.code(HttpStatusCodes.INTERNAL_SERVER_ERROR).send({ message: "Failed to logout" });
   }
 };
@@ -199,7 +192,8 @@ export const verifyEmail = async (request: Body<VerifyEmailType>, reply: Fastify
  */
 export const refreshToken = async (request: Body<RefreshTokenType>, reply: FastifyReply) => {
   try {
-    const result = await refreshTokenService.refreshToken(request.body);
+    const refreshTokenValue = request.body.refresh_token || (await cookie.getRefresh(request));
+    const result = await refreshTokenService.refreshToken(request.body, refreshTokenValue);
 
     switch (result.kind) {
       case "invalid_token":
