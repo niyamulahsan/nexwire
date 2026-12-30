@@ -70,6 +70,20 @@ function zodIssues(error: FastifyError) {
  * How: Zod failures become 422 with `{ success:false, error:{ name, issues } }`;
  *      response serialization failures stay 500; everything else uses statusCode.
  */
+export function registerNotFoundHandler(app: FastifyInstance) {
+  app.setNotFoundHandler((request, reply) => {
+    logger.warn("404 Not Found", {
+      requestId: request.id,
+      method: request.method,
+      path: (request.url || "").split("?")[0],
+      url: request.url,
+      ip: requestIp(request),
+      userAgent: request.headers["user-agent"] || null
+    });
+    reply.code(404).send({ message: "Not Found" });
+  });
+}
+
 export function registerErrorHandler(app: FastifyInstance) {
   app.setErrorHandler((error: FastifyError, request: FastifyRequest, reply: FastifyReply) => {
     if (hasZodFastifySchemaValidationErrors(error)) {

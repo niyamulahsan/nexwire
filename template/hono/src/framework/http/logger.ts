@@ -1,7 +1,7 @@
 // ./src/framework/http/logger.ts
 
 import type { Context, Next } from "hono";
-import { loggingConfig } from "@/config/index.js";
+import { loggingConfig, openApiConfig } from "@/config/index.js";
 import { logger } from "@/framework/support/logger.js";
 
 function ip(c: Context) {
@@ -14,7 +14,14 @@ function ip(c: Context) {
 const PROBE_PATHS = new Set(["/health", "/ready", "/live"]);
 
 function shouldSkipHttpLog(pathname: string) {
-  return PROBE_PATHS.has(pathname) || pathname.startsWith("/queues");
+  return (
+    PROBE_PATHS.has(pathname) ||
+    pathname.startsWith("/queues") ||
+    pathname === "/favicon.ico" ||
+    pathname === openApiConfig.scalar.specUrl ||
+    pathname === openApiConfig.scalar.docsPath ||
+    pathname.startsWith(`${openApiConfig.scalar.docsPath}/`)
+  );
 }
 
 /**
@@ -72,11 +79,16 @@ export function notFound(c: Context) {
  * How: Logs stack + request context and returns status/message JSON.
  */
 export function onError(error: any, c: Context) {
+  const status = typeof error?.status === "number" ? error.status : typeof error?.statusCode === "number" ? error.statusCode : 500;
+  const message = status >= 500 && !error?.expose ? "Internal Server Error" : (error?.message || "Internal Server Error");
+  const stack = process.env.NODE_ENV === "production" ? undefined : error?.stack;
+
   logger.error("Unhandled Application Error", {
     requestId: c.get("requestId") || null,
     name: error?.name || "Error",
     message: error?.message,
     stack: error?.stack,
+    status,
     method: c.req.method,
     path: c.req.path,
     url: c.req.url,
@@ -84,5 +96,5 @@ export function onError(error: any, c: Context) {
     userAgent: c.req.header("user-agent") || null
   });
 
-  return c.json({ message: error?.message || "Internal Server Error" }, error?.status || 500);
+  return c.json({ message, ...(stack ? { stack } : {}) }, status);
 }

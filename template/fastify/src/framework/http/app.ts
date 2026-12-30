@@ -10,7 +10,7 @@ import { z } from "zod";
 import { appConfig, cookieConfig, loggingConfig, rateLimitConfig, redisConfig } from "@/config/index.js";
 import { database } from "@/framework/database/connection.js";
 import { corsOrigins } from "@/framework/http/cors.js";
-import { registerErrorHandler, registerRequestLogger } from "@/framework/http/logger.js";
+import { registerErrorHandler, registerNotFoundHandler, registerRequestLogger } from "@/framework/http/logger.js";
 import { getMetrics, incrementRequestCount } from "@/framework/http/metrics.js";
 import { configureOpenApi } from "@/framework/http/openapi.js";
 import { registerRateLimit } from "@/framework/http/ratelimiter.js";
@@ -76,6 +76,7 @@ export function createHttpApp() {
   // Error handling must exist before child route scopes are created, otherwise
   // those scopes inherit Fastify's default handler and return 400 for Zod errors.
   registerErrorHandler(app);
+  registerNotFoundHandler(app);
 
   app.register(cookie, { secret: cookieConfig.secret });
   app.register(cors, { origin: corsOrigins, credentials: true });

@@ -31,7 +31,7 @@ Checklist (review + tests + small safe refactors only):
 - [x] Mail/storage/notifications — storage: segment-safe key normalization (blocks traversal/NUL/Windows drive segments, no false-positive on `file..txt`), validates disk/default disk+driver, paginates S3 list/delete operations; notification: validates target id; mail channel keeps redis-aware queue/direct path (fixed accidental unused-import removal). Tests/typecheck pass.
 - [x] Realtime/socket - audited auth/room-join/broadcast relay/adapter lifecycle across express/hono/fastify. Fixed Redis adapter subclient leak on attach failure and hardened broadcast relay subscription boot (warn when Redis not ready; no boot crash on subscribe failure, cleanup). Realtime + full template tests/typecheck pass.
 - [x] Security middleware (rate limit, headers, CORS) - audited all engines. Added infra-path skip to Express/Hono global rate limiters (health/ready/live/metrics/docs/queues/storage/socket.io) for Fastify parity; small Hono key fallback hardening. CORS/security headers verified.
-- [ ] Logging/error handling
+- [x] Logging/error handling - audited all engines. Hono onError no longer leaks 500 internals (safe message/stack only non-prod, status logged); Hono request-log skips aligned (favicon/OpenAPI). Fastify structured JSON 404 notFound handler added. All-engine tests/typecheck pass.
 - [x] CLI/maker (core commands used by runtime) - audited commands/stubs/runtime/db flows (maker-cli tests 139 passed + temp smoke generation + isolated DB smoke). Cleaned DB CLI to canonical commands only (`db:fresh`,`db:status`,`db:reset`); removed duplicate/unused unsupported command surface and aligned help/docs.
 - [ ] Deploy/runtime scripts (basic sanity)
 
