@@ -20,6 +20,7 @@ import { redisClientIfReady } from "@/framework/redis/client.js";
 import { sessionMiddleware } from "@/framework/session/session.js";
 
 const HealthSchema = z.object({
+  status: z.literal("ok"),
   message: z.string()
 });
 
@@ -97,7 +98,7 @@ export function createHttpApp() {
         response: { 200: HealthSchema }
       }
     },
-    async () => ({ message: "Application is healthy" })
+    async () => ({ status: "ok" as const, message: "Application is healthy" })
   );
 
   app.get(

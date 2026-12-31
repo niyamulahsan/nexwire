@@ -32,7 +32,7 @@ export function createHttpApp() {
         description: "Application health status",
         content: {
           "application/json": {
-            schema: z.object({ message: z.string() })
+            schema: z.object({ status: z.string(), message: z.string() })
           }
         }
       }
@@ -41,7 +41,7 @@ export function createHttpApp() {
 
   if (appConfig.openApiEnabled) {
     configureOpenApi(app);
-    app.api(healthRoute, (c: any) => c.json({ message: "Application is healthy" }));
+    app.api(healthRoute, (c: any) => c.json({ status: "ok", message: "Application is healthy" }));
   }
 
   app.use("*", sessionMiddleware);
@@ -101,7 +101,7 @@ export function createHttpApp() {
   }
 
   if (!appConfig.openApiEnabled) {
-    app.get("/health", (c: any) => c.json({ message: "Application is healthy" }));
+    app.get("/health", (c: any) => c.json({ status: "ok", message: "Application is healthy" }));
   }
 
   app.notFound(notFound);

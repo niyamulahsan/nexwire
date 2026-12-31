@@ -46,7 +46,7 @@ export function createHttpApp() {
     );
 
     app.get("/health", (_req, res) => {
-      res.json({ message: "Application is healthy" });
+      res.json({ status: "ok", message: "Application is healthy" });
     });
   }
 
@@ -99,7 +99,7 @@ export function createHttpApp() {
 
   if (!appConfig.openApiEnabled) {
     app.get("/health", (_req, res) => {
-      res.json({ message: "Application is healthy" });
+      res.json({ status: "ok", message: "Application is healthy" });
     });
   }
 
