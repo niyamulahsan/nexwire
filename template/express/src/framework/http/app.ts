@@ -15,6 +15,7 @@ import { securityMiddleware } from "@/framework/http/security.js";
 import { hasUiBuild, storageStaticMiddleware } from "@/framework/http/static.js";
 import { redisClientIfReady } from "@/framework/redis/client.js";
 import { sessionMiddleware } from "@/framework/session/session.js";
+import { mail } from "@/framework/support/mail.js";
 
 export function createHttpApp() {
   const app = express();
@@ -56,33 +57,49 @@ export function createHttpApp() {
 
   app.use(rateLimiterMiddleware);
 
-  app.get("/ready", (_req, res) => {
+  const readyHandler = async (_req: any, res: any) => {
     const checks: Record<string, string> = {};
     let allOk = true;
-    try {
-      database();
-      checks.database = "ok";
-    } catch {
-      checks.database = "error";
-      allOk = false;
-    }
-    if (redisConfig.enabled) {
-      if (redisClientIfReady()) {
-        checks.redis = "ok";
-      } else {
-        checks.redis = "error";
+    if (appConfig.health.readyCheckDb) {
+      try {
+        database();
+        checks.database = "ok";
+      } catch {
+        checks.database = "error";
         allOk = false;
       }
     } else {
-      checks.redis = "disabled";
+      checks.database = "skipped";
+    }
+    if (appConfig.health.readyCheckRedis && redisConfig.enabled) {
+      checks.redis = redisClientIfReady() ? "ok" : "error";
+      if (checks.redis === "error") allOk = false;
+    } else {
+      checks.redis = redisConfig.enabled ? "skipped" : "disabled";
+    }
+    if (appConfig.health.readyCheckMail) {
+      try {
+        await mail.verify();
+        checks.mail = "ok";
+      } catch {
+        checks.mail = "error";
+        allOk = false;
+      }
+    } else {
+      checks.mail = "skipped";
     }
     const status = allOk ? 200 : 503;
     res.status(status).json({ status: allOk ? "ready" : "not_ready", checks });
-  });
+  };
 
-  app.get("/live", (_req, res) => {
+  const liveHandler = (_req: any, res: any) => {
     res.json({ status: "alive" });
-  });
+  };
+
+  app.get("/ready", readyHandler);
+  app.get("/health/ready", readyHandler);
+  app.get("/live", liveHandler);
+  app.get("/health/live", liveHandler);
 
   app.get("/metrics", (_req, res) => {
     const m = getMetrics();

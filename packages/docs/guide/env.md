@@ -46,6 +46,14 @@ There is nothing to copy on a fresh project. If you ever need to recreate the fi
 | ------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SECURITY_HEADERS` | `true`  | Enables browser security headers (CSP, HSTS, X-Frame-Options, nosniff). Works in **both** dev and prod. Set `false` to disable **all** security headers — useful when a CSP/HSTS/X-Frame setting fights a CDN, HMR, or third-party iframe you must support |
 
+## Health / Readiness
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `READY_CHECK_DB` | `true` | Include database check in `/ready` and `/health/ready` (set `false` to skip DB readiness check) |
+| `READY_CHECK_REDIS` | `true` | Include Redis check in `/ready` and `/health/ready` when Redis is enabled (set `false` to skip Redis readiness check) |
+| `READY_CHECK_MAIL` | `false` | Include SMTP mail transport check in `/ready` and `/health/ready` (set `true` to verify mail connectivity) |
+
 ## Mail
 
 | Variable        | Default | Description   |

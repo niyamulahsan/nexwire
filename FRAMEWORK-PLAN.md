@@ -46,9 +46,9 @@ For each item record:
 Implement after audit, in small steps.
 
 ### B1. Health conventions
-- [ ] Standardize `/health/live` and `/health/ready` (keep `/health` compatible)
-- [ ] Readiness checks configurable (DB/Redis/mail optional)
-- [ ] Docs + `.env.example`
+- [x] Standardize `/health/live` and `/health/ready` (keep `/health`, `/live`, `/ready` compatible aliases)
+- [x] Readiness checks configurable (DB/Redis/mail optional via `READY_CHECK_DB/REDIS/MAIL`; defaults preserve behavior)
+- [x] Docs + `.env.example`
 
 ### B2. Timeout conventions
 - [ ] Central timeout config (safe defaults)

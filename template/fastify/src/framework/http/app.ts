@@ -18,6 +18,7 @@ import { securityHook } from "@/framework/http/security.js";
 import { hasUiBuild, registerStatic } from "@/framework/http/static.js";
 import { redisClientIfReady } from "@/framework/redis/client.js";
 import { sessionMiddleware } from "@/framework/session/session.js";
+import { mail } from "@/framework/support/mail.js";
 
 const HealthSchema = z.object({
   status: z.literal("ok"),
@@ -101,18 +102,10 @@ export function createHttpApp() {
     async () => ({ status: "ok" as const, message: "Application is healthy" })
   );
 
-  app.get(
-    "/ready",
-    {
-      schema: {
-        tags: ["System"],
-        description: "Readiness probe",
-        response: { 200: ReadySchema, 503: ReadySchema }
-      }
-    },
-    async (_request, reply) => {
-      const checks: Record<string, string> = {};
-      let allOk = true;
+  const readyHandler = async (_request: any, reply: any) => {
+    const checks: Record<string, string> = {};
+    let allOk = true;
+    if (appConfig.health.readyCheckDb) {
       try {
         database();
         checks.database = "ok";
@@ -120,32 +113,50 @@ export function createHttpApp() {
         checks.database = "error";
         allOk = false;
       }
-      if (redisConfig.enabled) {
-        if (redisClientIfReady()) {
-          checks.redis = "ok";
-        } else {
-          checks.redis = "error";
-          allOk = false;
-        }
-      } else {
-        checks.redis = "disabled";
-      }
-      reply.code(allOk ? 200 : 503);
-      return { status: allOk ? "ready" : "not_ready", checks } as const;
+    } else {
+      checks.database = "skipped";
     }
-  );
-
-  app.get(
-    "/live",
-    {
-      schema: {
-        tags: ["System"],
-        description: "Liveness probe",
-        response: { 200: z.object({ status: z.literal("alive") }) }
+    if (appConfig.health.readyCheckRedis && redisConfig.enabled) {
+      checks.redis = redisClientIfReady() ? "ok" : "error";
+      if (checks.redis === "error") allOk = false;
+    } else {
+      checks.redis = redisConfig.enabled ? "skipped" : "disabled";
+    }
+    if (appConfig.health.readyCheckMail) {
+      try {
+        await mail.verify();
+        checks.mail = "ok";
+      } catch {
+        checks.mail = "error";
+        allOk = false;
       }
-    },
-    async () => ({ status: "alive" as const })
-  );
+    } else {
+      checks.mail = "skipped";
+    }
+    reply.code(allOk ? 200 : 503);
+    return { status: allOk ? "ready" : "not_ready", checks } as const;
+  };
+
+  const liveHandler = async () => ({ status: "alive" as const });
+  const readyOpts = {
+    schema: {
+      tags: ["System"],
+      description: "Readiness probe",
+      response: { 200: ReadySchema, 503: ReadySchema }
+    }
+  };
+  const liveOpts = {
+    schema: {
+      tags: ["System"],
+      description: "Liveness probe",
+      response: { 200: z.object({ status: z.literal("alive") }) }
+    }
+  };
+
+  app.get("/ready", readyOpts, readyHandler);
+  app.get("/health/ready", readyOpts, readyHandler);
+  app.get("/live", liveOpts, liveHandler);
+  app.get("/health/live", liveOpts, liveHandler);
 
   app.get("/metrics", async (_request, reply) => {
     const m = getMetrics();

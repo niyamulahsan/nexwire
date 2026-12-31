@@ -23,6 +23,17 @@ const mailBreaker = createCircuitBreaker({ name: "SMTP Mail" });
 
 export const mail = {
   /**
+   * Why: Verifies SMTP transport connectivity for readiness checks.
+   * When: Readiness probe is configured to check mail.
+   * Where: Health/readiness endpoints.
+   * How: Uses nodemailer's transport.verify() and surfaces errors to caller.
+   */
+  async verify() {
+    await transport.verify();
+    return true;
+  },
+
+  /**
    * Why: Sends transactional email through configured SMTP transport.
    * When: Features need notifications/password reset/signup email.
    * Where: Jobs and event handlers.
