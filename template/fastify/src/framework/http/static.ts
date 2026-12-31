@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import fastifyStatic from "@fastify/static";
 import type { FastifyInstance } from "fastify";
+import { logger } from "@/framework/support/logger.js";
 
 const publicDir = path.resolve(process.cwd(), "public");
 const storageDir = path.resolve(process.cwd(), "src/storage/app/public");
@@ -79,6 +80,15 @@ export function registerSpaFallback(app: FastifyInstance) {
     if (resolveSpaFallback(request.method, pathname, hasUiBuild()) === "spa") {
       return reply.sendFile("index.html");
     }
+
+    logger.warn("404 Not Found", {
+      requestId: request.id,
+      method: request.method,
+      path: pathname,
+      url: request.url,
+      ip: request.ip,
+      userAgent: request.headers["user-agent"] || null
+    });
 
     return reply.code(404).send({ message: `Route not found: ${request.method} ${pathname}` });
   });

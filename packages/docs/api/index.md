@@ -36,6 +36,8 @@ import {
   cookie, // auth cookie helpers
   mail, // SMTP transport
   logger, // structured logging
+  withTimeout, // local timeout helper
+  createTimeoutError,
   urls, // absolute URL building
   lodash, // full Lodash library
 } from "@/framework/facade.js";
@@ -73,6 +75,8 @@ import {
   cookie, // auth cookie helpers
   mail, // SMTP transport
   logger, // structured logging
+  withTimeout, // local timeout helper
+  createTimeoutError,
   urls, // absolute URL building
   lodash, // full Lodash library
   fields, // multer-driven multipart fields
@@ -108,6 +112,8 @@ import {
   cookie, // auth cookie helpers
   mail, // SMTP transport
   logger, // structured logging
+  withTimeout, // local timeout helper
+  createTimeoutError,
   urls, // absolute URL building
   lodash, // full Lodash library
   fields, // @fastify/multipart field parsing
@@ -158,6 +164,7 @@ Each facade function has its own page. Every export below is a documented part o
 | [`cookie`](./cookie)                   | `{name}_access` / `{name}_refresh` cookie helpers    | [Cookie](./../guide/support/cookie)                           |
 | [`mail`](./mail)                       | SMTP `sendMail` transport                            | [Mail](./../guide/support/mail)                               |
 | [`logger`](./logger)                   | Leveled structured logging + rotating files          | [Logger](./../guide/support/logger)                           |
+| [`withTimeout`](./withTimeout)         | Local timeout wrapper for special-case async work    | -                                                             |
 | [`urls`](./urls)                       | Absolute URL building from `APP_URL`                 | [URL](./../guide/support/url)                                 |
 | [`upload`](./upload)                   | File upload middleware (Express/Fastify)             | [Upload](./../guide/support/upload)                           |
 | [`lodash`](./lodash)                   | Full Lodash re-export                                | [libraries](./../guide/others/string)                         |

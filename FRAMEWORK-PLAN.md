@@ -47,8 +47,8 @@ Implement after audit, in small steps.
 
 ### B1. Health conventions
 - [x] Standardize `/health/live` and `/health/ready` (keep `/health`, `/live`, `/ready` compatible aliases)
-- [x] Readiness checks configurable (DB/Redis/mail optional via `READY_CHECK_DB/REDIS/MAIL`; defaults preserve behavior)
-- [x] Docs + `.env.example`
+- [x] Readiness inferred from existing config (DB on, Redis when `REDIS=true`, mail off by default; optional mail probe via `config/mail.ts` `readyCheck`)
+- [x] Docs updated (no extra env vars)
 
 ### B2. Timeout conventions
 - [ ] Central timeout config (safe defaults)

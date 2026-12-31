@@ -408,6 +408,7 @@ const config = defineConfig({
             { text: mi("cookie", "cookie"), link: "/api/cookie" },
             { text: mi("letter", "mail"), link: "/api/mail" },
             { text: mi("fileText", "logger"), link: "/api/logger" },
+            { text: mi("clock", "withTimeout"), link: "/api/withTimeout" },
             { text: mi("link", "urls"), link: "/api/urls" },
             { text: mi("boxes", "lodash"), link: "/api/lodash" },
           ],

@@ -96,4 +96,6 @@ export { jwt } from "@/framework/support/jwt.js";
 export { logger } from "@/framework/support/logger.js";
 export { mail } from "@/framework/support/mail.js";
 export { password } from "@/framework/support/password.js";
+export { createTimeoutError, withTimeout } from "@/framework/support/timeout.js";
+export type { TimeoutError } from "@/framework/support/timeout.js";
 export { urls } from "@/framework/support/url.js";

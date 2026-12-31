@@ -7,10 +7,10 @@ import Fastify from "fastify";
 import fastifyPlugin from "fastify-plugin";
 import { serializerCompiler, validatorCompiler, type ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { appConfig, cookieConfig, loggingConfig, rateLimitConfig, redisConfig } from "@/config/index.js";
+import { appConfig, cookieConfig, loggingConfig, mailConfig, rateLimitConfig, redisConfig } from "@/config/index.js";
 import { database } from "@/framework/database/connection.js";
 import { corsOrigins } from "@/framework/http/cors.js";
-import { registerErrorHandler, registerNotFoundHandler, registerRequestLogger } from "@/framework/http/logger.js";
+import { registerErrorHandler, registerRequestLogger } from "@/framework/http/logger.js";
 import { getMetrics, incrementRequestCount } from "@/framework/http/metrics.js";
 import { configureOpenApi } from "@/framework/http/openapi.js";
 import { registerRateLimit } from "@/framework/http/ratelimiter.js";
@@ -67,6 +67,8 @@ const infrastructure = fastifyPlugin(async (app) => {
 export function createHttpApp() {
   const app = Fastify({
     logger: false,
+    // Match Hono and Express: accept /health and /health/ the same way.
+    ignoreTrailingSlash: true,
     // Match Hono and Express: a UUID per request instead of Fastify's `req-1`
     // counter, so request ids are comparable across engines and log sinks.
     genReqId: () => crypto.randomUUID()
@@ -78,7 +80,6 @@ export function createHttpApp() {
   // Error handling must exist before child route scopes are created, otherwise
   // those scopes inherit Fastify's default handler and return 400 for Zod errors.
   registerErrorHandler(app);
-  registerNotFoundHandler(app);
 
   app.register(cookie, { secret: cookieConfig.secret });
   app.register(cors, { origin: corsOrigins, credentials: true });
@@ -105,24 +106,20 @@ export function createHttpApp() {
   const readyHandler = async (_request: any, reply: any) => {
     const checks: Record<string, string> = {};
     let allOk = true;
-    if (appConfig.health.readyCheckDb) {
-      try {
-        database();
-        checks.database = "ok";
-      } catch {
-        checks.database = "error";
-        allOk = false;
-      }
-    } else {
-      checks.database = "skipped";
+    try {
+      database();
+      checks.database = "ok";
+    } catch {
+      checks.database = "error";
+      allOk = false;
     }
-    if (appConfig.health.readyCheckRedis && redisConfig.enabled) {
+    if (redisConfig.enabled) {
       checks.redis = redisClientIfReady() ? "ok" : "error";
       if (checks.redis === "error") allOk = false;
     } else {
-      checks.redis = redisConfig.enabled ? "skipped" : "disabled";
+      checks.redis = "disabled";
     }
-    if (appConfig.health.readyCheckMail) {
+    if (mailConfig.readyCheck) {
       try {
         await mail.verify();
         checks.mail = "ok";

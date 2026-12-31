@@ -50,18 +50,6 @@ const envSchema = z.object({
   SECURITY_HEADERS: z
     .string()
     .default("true")
-    .transform((value) => value.trim().toLowerCase() !== "false" && value.trim() !== "0"),
-  READY_CHECK_DB: z
-    .string()
-    .default("true")
-    .transform((value) => value.trim().toLowerCase() !== "false" && value.trim() !== "0"),
-  READY_CHECK_REDIS: z
-    .string()
-    .default("true")
-    .transform((value) => value.trim().toLowerCase() !== "false" && value.trim() !== "0"),
-  READY_CHECK_MAIL: z
-    .string()
-    .default("false")
     .transform((value) => value.trim().toLowerCase() !== "false" && value.trim() !== "0")
 });
 

@@ -17,6 +17,7 @@ export const mailConfig = {
   password: env.MAIL_PASSWORD,
   fromAddress: "no-reply@example.com",
   failSilent: true,
+  readyCheck: false,
   maildev: {
     smtpPort: 1089,
     webPort: 1080

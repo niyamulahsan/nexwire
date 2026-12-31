@@ -3,7 +3,7 @@
 import cookieParser from "cookie-parser";
 import express from "express";
 import { z } from "zod";
-import { appConfig, cookieConfig, loggingConfig, redisConfig } from "@/config/index.js";
+import { appConfig, cookieConfig, loggingConfig, mailConfig, redisConfig } from "@/config/index.js";
 import { database } from "@/framework/database/connection.js";
 import { corsMiddleware } from "@/framework/http/cors.js";
 import { loggerMiddleware } from "@/framework/http/logger.js";
@@ -60,24 +60,20 @@ export function createHttpApp() {
   const readyHandler = async (_req: any, res: any) => {
     const checks: Record<string, string> = {};
     let allOk = true;
-    if (appConfig.health.readyCheckDb) {
-      try {
-        database();
-        checks.database = "ok";
-      } catch {
-        checks.database = "error";
-        allOk = false;
-      }
-    } else {
-      checks.database = "skipped";
+    try {
+      database();
+      checks.database = "ok";
+    } catch {
+      checks.database = "error";
+      allOk = false;
     }
-    if (appConfig.health.readyCheckRedis && redisConfig.enabled) {
+    if (redisConfig.enabled) {
       checks.redis = redisClientIfReady() ? "ok" : "error";
       if (checks.redis === "error") allOk = false;
     } else {
-      checks.redis = redisConfig.enabled ? "skipped" : "disabled";
+      checks.redis = "disabled";
     }
-    if (appConfig.health.readyCheckMail) {
+    if (mailConfig.readyCheck) {
       try {
         await mail.verify();
         checks.mail = "ok";

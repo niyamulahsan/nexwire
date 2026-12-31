@@ -37,12 +37,7 @@ export const appConfig = {
    * How: kernel.ts gates ensurePublicDir() and the static/SPA middlewares;
    *      server.ts logs the enabled/disabled status.
    */
-  uiEnabled: env.UI,
-  health: {
-    readyCheckDb: env.READY_CHECK_DB,
-    readyCheckRedis: env.READY_CHECK_REDIS,
-    readyCheckMail: env.READY_CHECK_MAIL
-  }
+  uiEnabled: env.UI
 };
 
 export type AppConfig = typeof appConfig;

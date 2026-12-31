@@ -48,11 +48,10 @@ There is nothing to copy on a fresh project. If you ever need to recreate the fi
 
 ## Health / Readiness
 
-| Variable | Default | Description |
-| --- | --- | --- |
-| `READY_CHECK_DB` | `true` | Include database check in `/ready` and `/health/ready` (set `false` to skip DB readiness check) |
-| `READY_CHECK_REDIS` | `true` | Include Redis check in `/ready` and `/health/ready` when Redis is enabled (set `false` to skip Redis readiness check) |
-| `READY_CHECK_MAIL` | `false` | Include SMTP mail transport check in `/ready` and `/health/ready` (set `true` to verify mail connectivity) |
+No extra env vars. `/ready` and `/health/ready` infer checks from existing config:
+- DB is checked when the app is running with a configured database.
+- Redis is checked only when `REDIS=true`.
+- Mail is skipped by default; enable mail readiness verification via `mailConfig.readyCheck` in `src/config/mail.ts` when needed.
 
 ## Mail
 
