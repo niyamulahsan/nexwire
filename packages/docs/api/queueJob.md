@@ -18,6 +18,7 @@ Options:
 | `delay`            | `number` | `0`                                    | Delay in seconds before the job is visible to workers |
 | `attempts`         | `number` | `3`                                    | Maximum retries if the job fails                      |
 | `jobId`            | `string` | auto                                   | Custom ID for idempotency (duplicates prevented)      |
+| `requestId`        | `string` | auto (current HTTP request)            | Correlation ID attached to job payload (`__requestId`) and worker logs |
 | `priority`         | `number` | —                                      | Higher number processed first                         |
 | `backoff`          | `object` | `{ type: "exponential", delay: 3000 }` | Retry strategy: `"exponential"` or `"fixed"`          |
 | `removeOnComplete` | `number` | `1000`                                 | Keep at most N completed jobs                         |

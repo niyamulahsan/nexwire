@@ -2,8 +2,10 @@
 
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { hasZodFastifySchemaValidationErrors, isResponseSerializationError } from "fastify-type-provider-zod";
-import { openApiConfig } from "@/config/index.js";
+import { loggingConfig, openApiConfig } from "@/config/index.js";
+import { incrementErrorCount } from "@/framework/http/metrics.js";
 import { logger } from "@/framework/support/logger.js";
+import { enterRequestContext } from "@/framework/support/request-context.js";
 
 function requestIp(request: FastifyRequest) {
   const forwarded = request.headers["x-forwarded-for"];
@@ -36,11 +38,12 @@ function shouldSkipHttpLog(pathname: string) {
 export function registerRequestLogger(app: FastifyInstance) {
   app.addHook("onRequest", async (request, reply) => {
     reply.header("X-Request-ID", request.id);
+    enterRequestContext({ requestId: String(request.id) });
   });
 
   app.addHook("onResponse", async (request, reply) => {
     const pathname = (request.url || "").split("?")[0];
-    if (shouldSkipHttpLog(pathname)) return;
+    if (!loggingConfig.httpRequests || shouldSkipHttpLog(pathname)) return;
 
     logger.info("HTTP Request", {
       requestId: request.id,
@@ -103,6 +106,7 @@ export function registerErrorHandler(app: FastifyInstance) {
 
     const status =
       typeof error.statusCode === "number" ? error.statusCode : typeof (error as any).status === "number" ? (error as any).status : 500;
+    if (status >= 500) incrementErrorCount();
 
     const applicationError = error as any;
     if (applicationError.success === false && applicationError.error?.issues) {

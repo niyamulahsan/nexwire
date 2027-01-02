@@ -5,7 +5,7 @@ import { appConfig, mailConfig, redisConfig } from "@/config/index.js";
 import { database } from "@/framework/database/connection.js";
 import { corsMiddleware } from "@/framework/http/cors.js";
 import { loggerMiddleware, notFound, onError } from "@/framework/http/logger.js";
-import { getMetrics, incrementRequestCount } from "@/framework/http/metrics.js";
+import { getMetrics, incrementRequestCount, observeRequest } from "@/framework/http/metrics.js";
 import { configureOpenApi } from "@/framework/http/openapi.js";
 import { rateLimiterMiddleware } from "@/framework/http/ratelimiter.js";
 import { createRouter } from "@/framework/http/router.js";
@@ -40,20 +40,24 @@ export function createHttpApp() {
     }
   });
 
+  app.use("*", loggerMiddleware);
+  app.use("*", async (c, next) => {
+    incrementRequestCount();
+    const startedAt = Date.now();
+    await next();
+    const route = c.req.routePath || new URL(c.req.url, "http://localhost").pathname || "unknown";
+    observeRequest(c.req.method, route, c.res.status, Date.now() - startedAt);
+  });
+  app.use("*", sessionMiddleware);
+  app.use("*", corsMiddleware);
+  app.use("*", securityMiddleware);
+  app.use("*", rateLimiterMiddleware);
+
   if (appConfig.openApiEnabled) {
     configureOpenApi(app);
     app.api(healthRoute, (c: any) => c.json({ status: "ok", message: "Application is healthy" }));
   }
 
-  app.use("*", sessionMiddleware);
-  app.use("*", corsMiddleware);
-  app.use("*", securityMiddleware);
-  app.use("*", async (_c, next) => {
-    incrementRequestCount();
-    await next();
-  });
-  app.use("*", loggerMiddleware);
-  app.use("*", rateLimiterMiddleware);
   app.use("/storage/*", storageStaticMiddleware);
 
   const readyHandler = async (c: any) => {
@@ -96,15 +100,34 @@ export function createHttpApp() {
 
   app.get("/metrics", (c) => {
     const m = getMetrics();
-    const output = [
+    const lines = [
       "# HELP http_requests_total Total HTTP requests",
       "# TYPE http_requests_total counter",
       `http_requests_total ${m.requestCount}`,
       "# HELP http_errors_total Total HTTP errors",
       "# TYPE http_errors_total counter",
-      `http_errors_total ${m.errorCount}`
-    ].join("\n");
-    return c.body(output, 200, { "content-type": "text/plain" });
+      `http_errors_total ${m.errorCount}`,
+      "# HELP http_request_duration_ms HTTP request duration in milliseconds",
+      "# TYPE http_request_duration_ms histogram",
+    ];
+    for (let i = 0; i < m.durationBucketsMs.length; i++) {
+      lines.push(`http_request_duration_ms_bucket{le="${m.durationBucketsMs[i]}"} ${m.durationBucketCounts[i]}`);
+    }
+    lines.push(`http_request_duration_ms_bucket{le="+Inf"} ${m.requestDurationCount}`);
+    lines.push(`http_request_duration_ms_sum ${m.requestDurationMsSum}`);
+    lines.push(`http_request_duration_ms_count ${m.requestDurationCount}`);
+    lines.push("# HELP http_route_requests_total Total HTTP requests by route");
+    lines.push("# TYPE http_route_requests_total counter");
+    for (const r of m.routes) {
+      const [method, ...rest] = r.key.split(" ");
+      const route = rest.join(" ") || "unknown";
+      const labels = `method="${method}",route="${route.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+      lines.push(`http_route_requests_total{${labels}} ${r.count}`);
+      lines.push(`http_route_errors_total{${labels}} ${r.errors}`);
+      lines.push(`http_route_request_duration_ms_sum{${labels}} ${r.sum}`);
+      lines.push(`http_route_request_duration_ms_count{${labels}} ${r.count}`);
+    }
+    return c.body(lines.join("\n"), 200, { "content-type": "text/plain" });
   });
 
   if (!hasUiBuild()) {

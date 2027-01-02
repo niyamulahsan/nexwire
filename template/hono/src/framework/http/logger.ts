@@ -2,7 +2,9 @@
 
 import type { Context, Next } from "hono";
 import { loggingConfig, openApiConfig } from "@/config/index.js";
+import { incrementErrorCount } from "@/framework/http/metrics.js";
 import { logger } from "@/framework/support/logger.js";
+import { runWithRequestContext } from "@/framework/support/request-context.js";
 
 function ip(c: Context) {
   return c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || c.req.header("x-real-ip") || null;
@@ -35,7 +37,8 @@ export async function loggerMiddleware(c: Context, next: Next) {
   const requestId = crypto.randomUUID();
 
   c.set("requestId", requestId);
-  await next();
+  c.header("x-request-id", requestId);
+  await runWithRequestContext({ requestId }, () => next());
 
   if (!loggingConfig.httpRequests || shouldSkipHttpLog(c.req.path)) {
     return;
@@ -80,6 +83,7 @@ export function notFound(c: Context) {
  */
 export function onError(error: any, c: Context) {
   const status = typeof error?.status === "number" ? error.status : typeof error?.statusCode === "number" ? error.statusCode : 500;
+  if (status >= 500) incrementErrorCount();
   const message = status >= 500 && !error?.expose ? "Internal Server Error" : (error?.message || "Internal Server Error");
   const stack = process.env.NODE_ENV === "production" ? undefined : error?.stack;
 

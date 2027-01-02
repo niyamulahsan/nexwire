@@ -141,6 +141,7 @@ const config = defineConfig({
             { text: mi("cookie", "Cookie"), link: "/guide/support/cookie" },
             { text: mi("key", "JWT"), link: "/guide/support/jwt" },
             { text: mi("fileText", "Logger"), link: "/guide/support/logger" },
+            { text: mi("gauge", "Observability"), link: "/guide/support/observability" },
             { text: mi("letter", "Mail"), link: "/guide/support/mail" },
             { text: mi("shield", "Password"), link: "/guide/support/password" },
             { text: mi("link", "URL"), link: "/guide/support/url" },

@@ -51,23 +51,19 @@ Implement after audit, in small steps.
 - [x] Docs updated (no extra env vars)
 
 ### B2. Timeout conventions
-- [ ] Central timeout config (safe defaults)
-- [ ] Apply at boundaries (HTTP/external calls/jobs where applicable)
-- [ ] Clear timeout errors/logs
-- [ ] Docs + `.env.example`
+- [~] Skipped as global framework feature (global request timeout is not a good default; special-case only)
+- [x] Local helper added: `withTimeout()` / `createTimeoutError()` (facade + API docs)
 
 ### B3. Idempotency primitives
-- [ ] Idempotency helper/middleware (opt-in per route)
-- [ ] Storage strategy (Redis/DB) via pluggable provider
-- [ ] Job/webhook dedupe helper pattern
-- [ ] Docs + examples
+- [~] Skipped as generic framework built-in (idempotency is mostly project/domain-specific: tenant/scope/transaction/response semantics vary; wallet/SaaS cases need app-owned policy)
+- [ ] If revisited later: keep only tiny opt-in primitives (no tenant/schema hardcoding)
 
 ### B4. Observability hooks
-- [ ] Keep structured logging as base
-- [ ] Improve metrics (latency/duration histogram, p95-ready)
-- [ ] Optional tracing adapter (OpenTelemetry/no-op)
-- [ ] Request/job correlation IDs
-- [ ] Docs + `.env.example`
+- [x] Keep structured logging as base
+- [x] Improve metrics (latency/duration histogram, p95-ready) in `/metrics` + per-route route-template metrics
+- [ ] Optional tracing adapter (OpenTelemetry/no-op) (defer; keep lightweight)
+- [x] Request ID correlation (`x-request-id`) + request-context auto propagation to queue/job logs/metadata
+- [x] Basic tests + logger/observability guide docs (no new env vars)
 
 ## 5) Phase C - Optional Multi-Tenant Primitives (later, opt-in)
 Only if/when needed.

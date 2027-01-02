@@ -13,6 +13,7 @@
           class="form-control mb-0 h-100"
           :maxlength="maxLengthAttr"
           :aria-describedby="`${inputId}Help`"
+          :placeholder="placeholderText || ' '"
           v-bind="$attrs"
           rows="3"
           @input="updateModel"

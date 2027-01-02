@@ -7,7 +7,7 @@ import { appConfig, cookieConfig, loggingConfig, mailConfig, redisConfig } from 
 import { database } from "@/framework/database/connection.js";
 import { corsMiddleware } from "@/framework/http/cors.js";
 import { loggerMiddleware } from "@/framework/http/logger.js";
-import { getMetrics, incrementRequestCount } from "@/framework/http/metrics.js";
+import { getMetrics, incrementRequestCount, observeRequest } from "@/framework/http/metrics.js";
 import { configureOpenApi, registerOpenApiRoute } from "@/framework/http/openapi.js";
 import { rateLimiterMiddleware } from "@/framework/http/ratelimiter.js";
 import { createRoute, jsonContent } from "@/framework/http/router.js";
@@ -28,10 +28,17 @@ export function createHttpApp() {
   app.use(sessionMiddleware);
   app.use(securityMiddleware);
 
-  app.use((_req, _res, next) => {
+  app.use((req, res, next) => {
     incrementRequestCount();
+    const startedAt = Date.now();
+    res.on("finish", () => {
+      const routePath = req.route?.path ? `${req.baseUrl || ""}${req.route.path}` : (req.path || "unknown");
+      observeRequest(req.method, routePath, res.statusCode, Date.now() - startedAt);
+    });
     next();
   });
+
+  app.use(loggerMiddleware);
 
   if (appConfig.openApiEnabled) {
     configureOpenApi(app);
@@ -49,10 +56,6 @@ export function createHttpApp() {
     app.get("/health", (_req, res) => {
       res.json({ status: "ok", message: "Application is healthy" });
     });
-  }
-
-  if (loggingConfig.httpRequests) {
-    app.use(loggerMiddleware);
   }
 
   app.use(rateLimiterMiddleware);
@@ -99,15 +102,34 @@ export function createHttpApp() {
 
   app.get("/metrics", (_req, res) => {
     const m = getMetrics();
-    const output = [
+    const lines = [
       "# HELP http_requests_total Total HTTP requests",
       "# TYPE http_requests_total counter",
       `http_requests_total ${m.requestCount}`,
       "# HELP http_errors_total Total HTTP errors",
       "# TYPE http_errors_total counter",
-      `http_errors_total ${m.errorCount}`
-    ].join("\n");
-    res.type("text/plain").status(200).send(output);
+      `http_errors_total ${m.errorCount}`,
+      "# HELP http_request_duration_ms HTTP request duration in milliseconds",
+      "# TYPE http_request_duration_ms histogram",
+    ];
+    for (let i = 0; i < m.durationBucketsMs.length; i++) {
+      lines.push(`http_request_duration_ms_bucket{le="${m.durationBucketsMs[i]}"} ${m.durationBucketCounts[i]}`);
+    }
+    lines.push(`http_request_duration_ms_bucket{le="+Inf"} ${m.requestDurationCount}`);
+    lines.push(`http_request_duration_ms_sum ${m.requestDurationMsSum}`);
+    lines.push(`http_request_duration_ms_count ${m.requestDurationCount}`);
+    lines.push("# HELP http_route_requests_total Total HTTP requests by route");
+    lines.push("# TYPE http_route_requests_total counter");
+    for (const r of m.routes) {
+      const [method, ...rest] = r.key.split(" ");
+      const route = rest.join(" ") || "unknown";
+      const labels = `method="${method}",route="${route.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+      lines.push(`http_route_requests_total{${labels}} ${r.count}`);
+      lines.push(`http_route_errors_total{${labels}} ${r.errors}`);
+      lines.push(`http_route_request_duration_ms_sum{${labels}} ${r.sum}`);
+      lines.push(`http_route_request_duration_ms_count{${labels}} ${r.count}`);
+    }
+    res.type("text/plain").status(200).send(lines.join("\n"));
   });
 
   if (!appConfig.openApiEnabled) {

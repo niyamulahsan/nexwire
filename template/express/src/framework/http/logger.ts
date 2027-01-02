@@ -2,8 +2,10 @@
 
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import createError from "http-errors";
-import { openApiConfig } from "@/config/index.js";
+import { loggingConfig, openApiConfig } from "@/config/index.js";
+import { incrementErrorCount } from "@/framework/http/metrics.js";
 import { logger } from "@/framework/support/logger.js";
+import { runWithRequestContext } from "@/framework/support/request-context.js";
 
 function requestIp(req: Parameters<RequestHandler>[0]) {
   const forwarded = req.headers["x-forwarded-for"];
@@ -33,12 +35,12 @@ export const loggerMiddleware: RequestHandler = (req, res, next) => {
   res.setHeader("X-Request-ID", requestId);
 
   res.on("finish", () => {
-    // req.originalUrl ব্যবহার করুন, কারণ req.url রাউটারের ভেতরে বদলে যায়
     const pathname = (req.originalUrl || req.url || "").split("?")[0];
+    if (!loggingConfig.httpRequests || shouldSkipHttpLog(pathname)) {
+      return;
+    }
 
-    // shouldSkipHttpLog চেক করুন
-    if (!shouldSkipHttpLog(pathname)) {
-      logger.info("HTTP Request", {
+    logger.info("HTTP Request", {
         requestId,
         method: req.method,
         path: pathname,
@@ -47,11 +49,10 @@ export const loggerMiddleware: RequestHandler = (req, res, next) => {
         duration_ms: Date.now() - startedAt,
         ip: requestIp(req),
         userAgent: req.headers["user-agent"] || null
-      });
-    }
+    });
   });
 
-  next();
+  runWithRequestContext({ requestId }, () => next());
 };
 
 export const notFound: RequestHandler = (req, _res, next) => {
@@ -60,6 +61,7 @@ export const notFound: RequestHandler = (req, _res, next) => {
 
 export const onError: ErrorRequestHandler = (error, _req, res, _next) => {
   const status = typeof error?.status === "number" ? error.status : 500;
+  if (status >= 500) incrementErrorCount();
 
   if (error?.success === false && error?.error?.issues) {
     logger.warn("Request validation failed", {

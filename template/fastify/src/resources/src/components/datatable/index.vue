@@ -1,7 +1,7 @@
 <!-- ./src/resources/src/components/datatable/index.vue -->
 
 <template>
-  <DataTableSkeleton v-if="props.loading || !props.data" :row="props.skeletonRows" :col="props.skeletonCols" />
+  <DataTableSkeleton v-if="!props.data" :row="props.skeletonRows" :col="props.skeletonCols" />
   <div v-else class="card border">
     <div
       class="card-header pb-0 border-bottom-0 bg-transparent"
@@ -120,7 +120,6 @@ interface DataTableProps {
   disabled?: boolean;
   filters?: Record<string, unknown>;
   fetcher?: (params: Record<string, unknown>) => Promise<unknown>;
-  loading?: boolean;
   skeletonRows?: number | string;
   skeletonCols?: number | string;
   emptyText?: string;
@@ -136,7 +135,6 @@ const props = withDefaults(defineProps<DataTableProps>(), {
   optionable: true,
   disabled: false,
   filters: () => ({}),
-  loading: false,
   skeletonRows: 5,
   skeletonCols: 4,
   emptyText: "No records found."

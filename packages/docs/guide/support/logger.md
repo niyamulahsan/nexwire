@@ -52,3 +52,9 @@ Logging settings are in `src/config/logging.ts`:
 | `httpRequests` | `true`   | Log per-request HTTP access lines                                      |
 
 Health, readiness and liveness probes (`/health`, `/ready`, `/live`) and the queue dashboard (`/queues*`) are skipped by the access log on every engine, so boot polling and dashboards do not bury application requests. Express and Fastify also skip the OpenAPI spec/docs pages and `favicon.ico`.
+
+## Request correlation and metrics
+
+- Every HTTP response includes `X-Request-ID` (also available in request context/logs).
+- `/metrics` exposes Prometheus-style counters and `http_request_duration_ms` histogram (`bucket/sum/count`) for basic latency monitoring.
+- When a queued job is enqueued during a request, Nexwire auto-attaches the current `requestId` to object payloads (as `__requestId`) and worker logs include `requestId`/`jobId` for API -> queue -> worker tracing. You can also pass `requestId` explicitly to `queueJob(...)`.

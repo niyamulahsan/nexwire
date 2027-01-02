@@ -6,6 +6,7 @@ import { queueConfig, redisConfig } from "@/config/index.js";
 import { discoverModuleFiles, importFile } from "@/framework/modules/discover.js";
 import { redisClientIfReady } from "@/framework/redis/client.js";
 import { logger } from "@/framework/support/logger.js";
+import { getRequestId } from "@/framework/support/request-context.js";
 
 export type QueueJob = {
   name: string;
@@ -199,6 +200,7 @@ export async function queueJob(
     removeOnComplete?: JobsOptions["removeOnComplete"];
     removeOnFail?: JobsOptions["removeOnFail"];
     backoff?: JobsOptions["backoff"];
+    requestId?: string;
   } = {}
 ) {
   const queueName = options.queue || "default";
@@ -208,8 +210,13 @@ export async function queueJob(
     return null;
   }
 
+  const requestId = options.requestId ?? getRequestId();
+  const payload = requestId && data && typeof data === "object" && !Array.isArray(data)
+    ? { __requestId: requestId, ...data }
+    : data;
+
   try {
-    return await queue.add(job, data, {
+    return await queue.add(job, payload, {
       delay: options.delay ? options.delay * 1000 : 0,
       attempts: options.attempts ?? 3,
       jobId: options.jobId,
@@ -348,7 +355,8 @@ export async function startQueueWorker(queueNames = ["default"]) {
     const worker = new Worker(
       queueName,
       async (job) => {
-        logger.info(`Processing: ${job.name} (${queueName})`);
+        const requestId = (job.data as any)?.__requestId;
+        logger.info(`Processing: ${job.name} (${queueName})`, requestId ? { requestId, jobId: job.id, queue: queueName } : { jobId: job.id, queue: queueName });
         const handler = handlers.get(key(queueName, job.name));
         if (!handler) throw new Error(`No handler registered for ${queueName}:${job.name}`);
         return await handler(job);
@@ -356,8 +364,8 @@ export async function startQueueWorker(queueNames = ["default"]) {
       { connection: connectionOptions(), prefix: queuePrefix(), concurrency: queueConfig.concurrency }
     );
 
-    worker.on("completed", (job) => logger.info(`Processed: ${job.name} (${queueName})`));
-    worker.on("failed", (job, error) => logger.warn(`Failed: ${job?.name ?? "unknown"} (${queueName}) - ${error.message}`));
+    worker.on("completed", (job) => logger.info(`Processed: ${job.name} (${queueName})`, { jobId: job?.id, queue: queueName, requestId: (job?.data as any)?.__requestId }));
+    worker.on("failed", (job, error) => logger.warn(`Failed: ${job?.name ?? "unknown"} (${queueName}) - ${error.message}`, { jobId: job?.id, queue: queueName, requestId: (job?.data as any)?.__requestId }));
 
     workers.push(worker);
   }
