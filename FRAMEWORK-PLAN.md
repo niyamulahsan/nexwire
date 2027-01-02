@@ -66,21 +66,26 @@ Implement after audit, in small steps.
 - [x] Basic tests + logger/observability guide docs (no new env vars)
 
 ## 5) Phase C - Optional Multi-Tenant Primitives (later, opt-in)
-Only if/when needed.
-- [ ] Tenant provider contract (global/local provider)
-- [ ] `withTenant` / `withBypassTenant` helpers (Postgres RLS path)
-- [ ] Portable tenant-scope helper pattern for non-RLS DBs
-- [ ] `DB_RLS_ENABLED=false` default; PG-only enforcement when enabled
-- [ ] Docs + warnings (NOBYPASSRLS/no superuser for PG RLS)
+Skipped for now.
+- [~] Deferred/not planned for framework core (multi-tenancy is project/DB-contract specific: tenant resolution, schema/RLS, query scoping, jobs/storage/cache isolation).
+- [ ] Revisit only if a very small neutral context primitive is clearly needed (docs-first, no opinionated tenant model).
 
-## 6) Implementation Rules
+## 6) Phase D - Security Default Improvements (generic)
+### D1. Password hashing (argon2id, migration-safe)
+- [ ] Default new password hashes to `argon2id` (Node/Bun-compatible implementation choice confirmed first)
+- [ ] `verify()` supports existing `bcrypt` hashes (no breaking login)
+- [ ] Optional rehash-on-login path when legacy bcrypt hash is detected
+- [ ] Tests (hash/verify/legacy bcrypt verify/rehash) across express/hono/fastify
+- [ ] Docs + changelog update
+
+## 7) Implementation Rules
 - No breaking behavior when feature flags are off.
 - Add/update docs in same change.
 - Add/update tests where practical.
 - Update CHANGELOG for user-visible changes.
 - For template/scaffolder/shared framework changes: verify express/hono sync/byte-identity as required by AGENTS.
 
-## 7) Definition of Done (per item)
+## 8) Definition of Done (per item)
 - [ ] Code implemented (opt-in)
 - [ ] Tests/verification passed
 - [ ] Docs updated
