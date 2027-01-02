@@ -61,7 +61,7 @@ Implement after audit, in small steps.
 ### B4. Observability hooks
 - [x] Keep structured logging as base
 - [x] Improve metrics (latency/duration histogram, p95-ready) in `/metrics` + per-route route-template metrics
-- [ ] Optional tracing adapter (OpenTelemetry/no-op) (defer; keep lightweight)
+- [~] Optional tracing adapter (OpenTelemetry/no-op) deferred/not planned (docs + lightweight built-ins are enough)
 - [x] Request ID correlation (`x-request-id`) + request-context auto propagation to queue/job logs/metadata
 - [x] Basic tests + logger/observability guide docs (no new env vars)
 

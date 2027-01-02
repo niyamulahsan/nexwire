@@ -58,3 +58,5 @@ Health, readiness and liveness probes (`/health`, `/ready`, `/live`) and the que
 - Every HTTP response includes `X-Request-ID` (also available in request context/logs).
 - `/metrics` exposes Prometheus-style counters and `http_request_duration_ms` histogram (`bucket/sum/count`) for basic latency monitoring.
 - When a queued job is enqueued during a request, Nexwire auto-attaches the current `requestId` to object payloads (as `__requestId`) and worker logs include `requestId`/`jobId` for API -> queue -> worker tracing. You can also pass `requestId` explicitly to `queueJob(...)`.
+
+See [Observability](./observability) for the full overview.
